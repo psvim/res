@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Drug Classification – Pharmacology Charts with 2D &amp; 3D Structures</title>
+<meta name="description" content="System-wise pharmacological classification of drugs with searchable, collapsible charts, 2D and 3D structures from PubChem, and study tools for quick revision.">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+<meta name="bingbot" content="index, follow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111110'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='%23f2f2ef' letter-spacing='-0.3'%3Evp%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Drug Classification – Pharmacology Charts with 2D &amp; 3D Structures">
+<meta property="og:description" content="System-wise pharmacological classification of drugs with searchable, collapsible charts, 2D and 3D structures from PubChem, and study tools for quick revision.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Drug Classification – Pharmacology Charts with 2D &amp; 3D Structures">
+<meta name="twitter:description" content="System-wise pharmacological classification of drugs with searchable, collapsible charts, 2D and 3D structures from PubChem, and study tools for quick revision.">
+<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111110'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='system-ui,sans-serif' font-size='13' font-weight='800' fill='%23f2f2ef' letter-spacing='-0.3'%3Evp%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0a09" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f4f8" media="(prefers-color-scheme: light)">
+<script>
+(function(){try{var t=localStorage.getItem('vps-theme')||(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','light')}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f4f4f8;--surface:#ffffff;--border:#e0dfd8;--ink:#111110;--ink3:#6a6a64;--ink4:#9a9a94;--accent:#0f172a;--accent-fg:#ffffff;--hi:#6366f1;--glass:rgba(255,255,255,.7);color-scheme:light}
+:root[data-theme="dark"]{--bg:#0a0a09;--surface:#161614;--border:rgba(255,255,255,.11);--ink:#f2f2ef;--ink3:#888880;--ink4:#555550;--accent:#f2f2ef;--accent-fg:#0a0a09;--hi:#818cf8;--glass:rgba(10,10,9,.62);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:170px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'DM Sans',system-ui,-apple-system,sans-serif;min-height:100dvh;position:relative}
+.orb{pointer-events:none;position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse 60% 50% at 50% 15%,rgba(99,102,241,.15) 0%,transparent 65%),radial-gradient(ellipse 45% 35% at 85% 85%,rgba(129,140,248,.09) 0%,transparent 60%)}
+:root[data-theme="dark"] .orb{background:radial-gradient(ellipse 60% 50% at 50% 15%,rgba(255,255,255,.07) 0%,rgba(255,255,255,.025) 45%,transparent 72%),radial-gradient(ellipse 45% 35% at 85% 85%,rgba(255,255,255,.045) 0%,transparent 65%)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}
+::view-transition-new(root){z-index:2}
+.theme-fade,.theme-fade *,.theme-fade *::before,.theme-fade *::after{transition:background-color .45s ease,color .45s ease,border-color .45s ease,fill .45s ease,stroke .45s ease,box-shadow .45s ease!important}
+header{position:sticky;top:0;z-index:20;background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid var(--border);padding-top:env(safe-area-inset-top,0px)}
+.bar{max-width:1080px;margin:auto;padding:10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{width:36px;height:36px;border-radius:9px;background:#111110;color:#f2f2ef;display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:-.3px;flex:none;text-decoration:none}
+h1{font:400 clamp(18px,3.4vw,24px)/1.2 'DM Serif Display',Georgia,serif;margin:0;flex:1;min-width:160px}
+h1 small{display:block;font:400 12px/1.3 'DM Sans',sans-serif;color:var(--ink3)}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:500;border-radius:999px;padding:8px 16px;border:1px solid var(--border);background:transparent;color:var(--ink);transition:opacity .15s,border-color .15s;white-space:nowrap}
+.btn:hover{border-color:var(--ink3)}
+.btn.on{background:var(--accent);color:var(--accent-fg);border-color:transparent}
+#theme{width:38px;height:38px;padding:0;font-size:16px;background:var(--surface)}
+.search{flex-basis:100%}
+.search input{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:10px 18px;color:var(--ink);font:inherit;outline:none;transition:border-color .15s,box-shadow .15s;text-overflow:ellipsis}
+.search input::placeholder{color:var(--ink4)}
+.search input:focus{border-color:var(--hi);box-shadow:0 0 0 3px rgba(99,102,241,.2)}
+.chips{max-width:1080px;margin:auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 10px;display:flex;gap:7px;overflow-x:auto;scrollbar-width:thin}
+main{max-width:1080px;margin:auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 40px;position:relative;z-index:1}
+.meta{color:var(--ink3);font-size:13px;margin:0 0 6px}
+.sys{font:400 clamp(20px,3.6vw,26px)/1.25 'DM Serif Display',Georgia,serif;margin:34px 0 10px;display:flex;gap:10px;align-items:baseline}
+.sys b{font:600 12px 'DM Sans',sans-serif;color:var(--ink4);letter-spacing:.08em}
+.cls{background:var(--surface);border:1px solid var(--border);border-radius:16px;margin:10px 0;overflow:hidden;transition:border-color .15s}
+.cls:hover,.cls.open{border-color:var(--ink4)}
+.ch{box-sizing:border-box;width:100%;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;font-weight:600;color:inherit;background:none;border:none}
+.ch:focus-visible{outline:2px solid var(--hi);outline-offset:-2px}
+.ch span{font-size:12px;color:var(--ink3);font-weight:400;margin-left:8px}
+.ch-row{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.ch-title-scroll{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.ch-title-scroll:hover,.ch-title-scroll:focus-within,.ch-title-scroll.scrolling{overflow-x:auto;text-overflow:clip}
+.ch-title-scroll::-webkit-scrollbar{height:4px}
+.ch-title-scroll::-webkit-scrollbar-thumb{background:var(--ink4);border-radius:4px}
+.ch-row .ch-title{display:inline-block;white-space:nowrap;font-size:inherit;color:var(--ink);font-weight:600;margin-left:0}
+.grp-count{flex:none;font-size:12px;color:var(--ink3);font-weight:400}
+.ch i{font-style:normal;color:var(--ink3);font-size:18px;line-height:1;font-weight:400}
+.ch i::before{content:"+"}
+.cls.open .ch i::before{content:"−"}
+.bd{display:none;padding:0 18px 18px}
+.cls.open .bd{display:block;animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(-4px)}}
+.def{margin:0 0 16px;color:var(--ink3);padding:2px 0 2px 14px;border-left:2px solid var(--border)}
+.def strong{color:var(--ink);font-weight:600}
+.tree-scroll{overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.tr{margin:0 0 0 20px;padding:0;list-style:none;border-left:1.5px solid var(--ink4)}
+.tr>li{position:relative;padding:12px 0 0 24px}
+.tr>li:before{content:"";position:absolute;left:0;top:28px;width:20px;border-top:1.5px solid var(--ink4)}
+.g{display:inline-block;border:1px solid var(--ink4);border-radius:999px;padding:3px 13px;font-size:13px;font-weight:600;background:var(--bg)}
+.g.lvl1{font-size:12.5px;font-weight:500;border-style:dashed}
+.g.lvl2{font-size:12px;font-weight:500;border-style:dotted;opacity:.85}
+.d{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0 16px;padding-left:16px;border-left:1.5px dotted var(--ink4)}
+.d em{font-style:normal;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:2px 10px;font-size:13px;transition:background .15s,color .15s,border-color .15s}
+.d em:hover{background:var(--hi);color:#fff;border-color:transparent}
+mark{background:#fde68a;color:#111110;border-radius:3px;padding:0 2px}
+.none{text-align:center;color:var(--ink3);padding:60px 0}
+.site-ft{text-align:center;color:var(--ink3);font-size:13px;padding:20px 0 36px;position:relative;z-index:1}
+.ft-ic{vertical-align:-2px;color:#ef4444;margin:0 1px}
+.site-ft a{color:var(--ink);font-weight:600;text-decoration:none}
+.site-ft a:hover{text-decoration:underline}
+@media(max-width:560px){.ch span{display:none}.btn{padding:8px 13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+html{scroll-padding-top:70px}
+.bar{flex-wrap:nowrap}
+h1{flex:0 1 auto;white-space:nowrap;margin-right:6px}
+.search{flex:1 1 auto;flex-basis:auto;min-width:0}
+.btn .ic{display:none;font-size:17px;line-height:1}
+.chips{padding:0 0 10px;margin:0 0 6px}
+.ch .add{background:var(--accent);color:var(--accent-fg);border-radius:999px;padding:0 8px;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+@media(max-width:860px){h1{display:none}.btn .tx{display:none}.btn .ic{display:inline}#exp,#col{width:38px;height:38px;padding:0}}
+@media(min-width:1400px){.bar,.chips,main{max-width:1320px}.sys{margin-top:40px}.cls{margin:12px 0}}
+@media(min-width:1800px){.bar,.chips,main{max-width:1520px}}
+@media(min-width:861px){.search{flex:0 1 260px;margin-left:auto}}
+@media(min-width:1400px){.search{flex-basis:300px}}
+@media(min-width:1000px){#out{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}#out .sys,#out .none{grid-column:1/-1}#out .cls{margin:10px 0}}
+html{overflow-x:hidden}
+main,.bar,.chips{min-width:0}
+.tree-scroll,.d{max-width:100%}
+
+#theme{width:38px;height:38px;padding:0;position:relative;overflow:hidden;border-radius:50%;background:var(--surface);color:var(--ink)}
+#theme svg{display:block;margin:auto;overflow:visible}
+#theme .sun,#theme .moon{transform-origin:12px 12px;transition:transform .5s cubic-bezier(.4,1.4,.5,1),opacity .3s}
+#theme .moon{fill:currentColor;fill-opacity:.12}
+:root[data-theme="light"] #theme .moon{opacity:0;transform:rotate(-70deg) scale(.4)}
+:root[data-theme="light"] #theme .sun{opacity:1;transform:none}
+:root[data-theme="dark"] #theme .sun{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-theme="dark"] #theme .moon{opacity:1;transform:none}
+#theme:hover{border-color:var(--hi);color:var(--hi)}
+#theme:active svg{transform:scale(.88)}
+#theme:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+
+.cls{border-radius:14px;transition:border-color .15s}
+.cls:hover{border-color:var(--ink4)}
+.cls.open{border-color:var(--ink4)}
+.ch{padding:16px 18px;gap:12px}
+.ch-row{gap:10px}
+.grp-count{background:none;padding:0;font-size:12px}
+.ch .chev{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:none;border:1px solid var(--border);color:var(--ink3);transition:transform .2s ease,background .15s,color .15s,border-color .15s}
+.ch i{display:none}
+.cls.open .ch .chev{transform:rotate(45deg);background:var(--hi);border-color:transparent;color:#fff}
+.ch:hover .chev{border-color:var(--hi);color:var(--hi)}
+.bd{padding:0 18px 18px}
+.def{margin:0 0 16px;color:var(--ink3);padding:0 0 0 14px;border-left:2px solid var(--border)}
+.def strong{color:var(--ink)}
+.g{transition:background .15s,color .15s,border-color .15s}
+.g.lvl0{font-weight:600}
+.g.lvl1,.g.lvl2{border-style:solid}
+.d{border-left-style:solid}
+.d em{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.d em::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ink4);flex:none;transition:background .15s}
+.d em:hover::before{background:#fff}
+
+.modal-backdrop{position:fixed;inset:0;z-index:100;background:rgba(10,10,9,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:flex-end;justify-content:center;padding:0;opacity:0;animation:fadeIn .18s ease forwards}
+.modal-backdrop[hidden]{display:none!important}
+.modal-backdrop:not([hidden]){display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@media(min-width:640px){.modal-backdrop{align-items:center;padding:24px}}
+.drug-modal{background:var(--surface);width:100%;max-width:560px;max-height:92dvh;border-radius:22px 22px 0 0;border:1px solid var(--border);display:flex;flex-direction:column;transform:translateY(24px);animation:slideUp .28s cubic-bezier(.2,.8,.3,1) forwards;overflow:hidden}
+@media(min-width:640px){.drug-modal{border-radius:22px;transform:translateY(10px) scale(.98)}}
+@keyframes slideUp{to{transform:none}}
+.dm-close{position:absolute;top:14px;right:14px;z-index:2;width:34px;height:34px;border-radius:50%;background:var(--glass);backdrop-filter:blur(8px);border:1px solid var(--border);color:var(--ink);font-size:18px;line-height:1;display:grid;place-items:center}
+.dm-close:hover{border-color:var(--hi);color:var(--hi)}
+.dm-scroll{overflow-y:auto;overscroll-behavior:contain}
+.dm-hero{position:relative;padding:26px 24px 16px;border-bottom:1px solid var(--border)}
+.dm-name{font:400 clamp(19px,4vw,24px)/1.2 'DM Serif Display',Georgia,serif;margin:0 0 4px;word-break:break-word;padding-right:40px}
+.dm-sub{color:var(--ink3);font-size:13px;word-break:break-word}
+.dm-idrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dm-cid{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;color:var(--ink3);border:1px solid var(--border);border-radius:999px;padding:3px 10px}
+.dm-stat b sub{font-size:.72em}
+.dm-3d{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11.5px;color:var(--ink3);text-decoration:none;padding:9px 0 2px}
+.dm-3d:hover{color:var(--hi)}
+.dm-copyfield{display:flex;align-items:stretch;border:1px solid var(--border);border-radius:10px;overflow:hidden;background:var(--bg)}
+.dm-copyfield code{flex:1;min-width:0;padding:9px 12px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;word-break:break-all;color:var(--ink3);line-height:1.5}
+.dm-copy{flex:none;width:36px;display:grid;place-items:center;border:none;border-left:1px solid var(--border);background:none;color:var(--ink3)}
+.dm-copy:hover{color:var(--hi)}
+.dm-copy.copied{color:#22c55e}
+.dm-structure{padding:18px 24px 0}
+.dm-structure-box{position:relative;border:1px solid var(--border);border-radius:14px;background:#fff;overflow:hidden;cursor:zoom-in;display:flex;align-items:center;justify-content:center;min-height:170px}
+.dm-structure-box img{width:100%;max-height:260px;object-fit:contain;padding:16px;display:block}
+.dm-structure-box.loading img{opacity:0}
+.dm-structure-box .sk{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 25%,var(--border) 37%,var(--bg) 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite}
+.dm-structure-box:hover .dm-zoom-badge{background:rgba(17,17,16,.86)}
+.dm-zoom-badge{position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:5px;background:rgba(17,17,16,.7);color:#fff;font-size:11px;font-weight:600;padding:4px 9px;border-radius:999px;backdrop-filter:blur(4px);transition:background .15s}
+.dm-zoom-badge svg{flex:none}
+.dm-structure-fallback{min-height:140px;color:var(--ink4);cursor:default;background:var(--bg)!important}
+.dm-structure-noimg{display:none;font-size:12.5px;color:var(--ink4)}
+.dm-structure-fallback .dm-zoom-badge{display:none}
+.dm-structure-fallback .dm-structure-noimg{display:block}
+.dm-content{padding:18px 24px 26px}
+.dm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 18px}
+@media(min-width:420px){.dm-grid{grid-template-columns:repeat(3,1fr)}}
+.dm-stat{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px 12px}
+.dm-stat b{display:block;font-size:14.5px;font-weight:600;color:var(--ink)}
+.dm-stat span{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.dm-section{margin:0 0 18px}
+.dm-section h4{margin:0 0 7px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:600}
+.dm-desc{margin:0;color:var(--ink);line-height:1.65;font-size:14px}
+.dm-desc .src{display:block;margin-top:8px;color:var(--ink3);font-size:12px}
+.dm-syn{display:flex;flex-wrap:wrap;gap:6px}
+.dm-syn span{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:3px 10px;font-size:12.5px;color:var(--ink3)}
+.dm-foot{display:flex;justify-content:flex-end;padding-top:4px}
+.dm-foot a{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink3);text-decoration:none}
+.dm-foot a:hover{color:var(--hi)}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+.dm-skel-head{padding:26px 24px 18px}
+.dm-skel-struct{margin:0 24px;height:170px;border-radius:14px}
+.dm-skel-body{padding:18px 24px 26px}
+.dm-skel .sk{background:linear-gradient(90deg,var(--bg) 25%,var(--border) 37%,var(--bg) 63%);background-size:400% 100%;animation:shimmer 1.4s ease infinite;border-radius:10px}
+.dm-skel .sk2{height:22px;width:60%;margin-bottom:10px}
+.dm-skel .sk3{height:13px;width:40%}
+.dm-skel .sk4{height:70px;margin-bottom:12px}
+.dm-skel .sk5{height:13px;width:100%;margin-bottom:8px}
+.dm-skel .sk6{height:13px;width:82%}
+.dm-err{padding:46px 24px;text-align:center;color:var(--ink3)}
+.dm-err .ico{display:flex;align-items:center;justify-content:center;width:52px;height:52px;margin:0 auto 14px;border-radius:50%;background:var(--bg);border:1px solid var(--border);color:var(--ink4)}
+.dm-err a{display:inline-flex;align-items:center;gap:4px;color:var(--hi);text-decoration:none;font-weight:600}
+.ext-ic{flex:none}
+@media(prefers-reduced-motion:reduce){.modal-backdrop,.drug-modal,.lightbox{animation:none!important}}
+
+.lightbox{position:fixed;inset:0;z-index:300;background:rgba(5,5,5,.94);align-items:center;justify-content:center;padding:32px;cursor:zoom-out;opacity:0;animation:fadeIn .15s ease forwards}
+.lightbox[hidden]{display:none!important}
+.lightbox:not([hidden]){display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:14px;padding:22px;animation:lbIn .22s cubic-bezier(.2,.8,.3,1) forwards;cursor:default}
+@keyframes lbIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.lb-close{position:absolute;top:18px;right:18px;z-index:2;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;display:grid;place-items:center;cursor:pointer}
+.lb-close:hover{background:rgba(255,255,255,.22)}
+
+:root{--bg:#f5f5f2;--surface:#ffffff;--border:#e2e1da;--glass:rgba(245,245,242,.78)}
+:root[data-theme="dark"]{--bg:#0e0e0d;--surface:#171715;--border:rgba(255,255,255,.1);--glass:rgba(14,14,13,.72)}
+.orb{background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(99,102,241,.05) 0%,transparent 70%)}
+:root[data-theme="dark"] .orb{background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(255,255,255,.03) 0%,transparent 70%)}
+:root[data-theme="dark"] mark{background:#facc15;color:#111}
+#chips .btn{background:var(--surface)}
+#chips .btn.on{background:var(--accent)}
+
+.dm-structure{padding:18px 20px 0}
+.dm-structure-box{background:#fff;min-height:240px;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(15,20,40,.04)}
+.dm-structure-box img{max-height:380px;min-height:240px;padding:10px;image-rendering:auto}
+:root[data-theme="dark"] .dm-structure-box{background:#0d1018;box-shadow:inset 0 0 0 1px rgba(140,155,255,.08)}
+:root[data-theme="dark"] .dm-structure-box img{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
+.dm-tag2d{position:absolute;top:10px;left:10px;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;padding:3px 9px;border-radius:999px;color:#475069;background:rgba(15,20,40,.06)}
+:root[data-theme="dark"] .dm-tag2d{color:#a0a9c2;background:rgba(255,255,255,.07)}
+.dm-structure-fallback .dm-tag2d{display:none}
+.dm-structure-box.loading{min-height:240px}
+.drug-modal{max-width:620px}
+.lightbox img{max-width:min(96vw,1400px);max-height:92vh;padding:28px;background:#fff}
+:root[data-theme="dark"] .lightbox img{filter:invert(1) hue-rotate(180deg)}
+
+.dm-structure-box{min-height:300px}
+.dm-structure-box img{width:100%;height:320px;max-height:none;min-height:0;padding:14px;object-fit:contain}
+.lightbox img{width:min(94vw,1000px);height:min(86vh,1000px);object-fit:contain;max-width:none;max-height:none;padding:24px}
+
+:root{--bg:#f2f7f4;--surface:#ffffff;--border:#dbe6e0;--ink3:#5a665f;--ink4:#8d9a92;--hi:#059669;--accent:#065f46;--accent-fg:#ffffff;--glass:rgba(242,247,244,.8);--tintg:rgba(5,150,105,.07);--shadow:0 1px 2px rgba(16,60,40,.05),0 8px 22px -14px rgba(16,60,40,.22)}
+:root[data-theme="dark"]{--bg:#0c1110;--surface:#141b19;--border:rgba(170,255,214,.11);--ink3:#9aaba3;--ink4:#64746c;--hi:#34d399;--accent:#34d399;--accent-fg:#052e1f;--glass:rgba(12,17,16,.74);--tintg:rgba(52,211,153,.09);--shadow:0 1px 2px rgba(0,0,0,.4),0 10px 26px -14px rgba(0,0,0,.75)}
+.orb{background:radial-gradient(ellipse 80% 45% at 50% 0%,rgba(16,185,129,.13) 0%,transparent 70%),radial-gradient(ellipse 50% 35% at 100% 100%,rgba(45,212,191,.08) 0%,transparent 65%)}
+:root[data-theme="dark"] .orb{background:radial-gradient(ellipse 80% 45% at 50% 0%,rgba(52,211,153,.10) 0%,transparent 70%),radial-gradient(ellipse 50% 35% at 100% 100%,rgba(45,212,191,.05) 0%,transparent 65%)}
+.search input:focus{box-shadow:0 0 0 3px rgba(5,150,105,.2)}
+.btn:hover{border-color:var(--hi);color:var(--hi)}
+.btn.on:hover{color:var(--accent-fg)}
+#chips .btn{background:var(--surface)}
+#chips .btn.on{background:var(--accent);color:var(--accent-fg);border-color:transparent}
+
+.cls{position:relative;border-radius:16px;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--tintg) 0%,var(--surface) 42%);transition:border-color .2s,box-shadow .2s,transform .2s}
+.cls::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--hi);opacity:0;transition:opacity .2s}
+.cls:hover{transform:translateY(-1px);border-color:color-mix(in srgb,var(--hi) 45%,var(--border))}
+.cls.open{border-color:color-mix(in srgb,var(--hi) 55%,var(--border))}
+.cls.open::before,.cls:hover::before{opacity:1}
+.ch{padding:17px 20px}
+.bd{padding:0 20px 20px}
+.grp-count{color:var(--hi);background:color-mix(in srgb,var(--hi) 12%,transparent);padding:2px 10px;border-radius:999px;font-weight:600}
+.ch:hover .chev{border-color:var(--hi);color:var(--hi)}
+.cls.open .ch .chev{background:var(--hi);color:#fff;border-color:transparent}
+:root[data-theme="dark"] .cls.open .ch .chev{color:#052e1f}
+.ch:focus-visible{outline-color:var(--hi)}
+.def{border-left-color:color-mix(in srgb,var(--hi) 55%,var(--border));background:linear-gradient(90deg,var(--tintg),transparent 70%);padding:8px 12px 8px 14px;border-radius:0 10px 10px 0}
+.tr,.tr>li:before{border-color:color-mix(in srgb,var(--hi) 35%,var(--ink4))}
+.d{border-left-color:color-mix(in srgb,var(--hi) 30%,var(--ink4))}
+.g{background:color-mix(in srgb,var(--hi) 9%,var(--surface));border-color:color-mix(in srgb,var(--hi) 35%,var(--border))}
+.g.lvl2{background:transparent}
+.d em{background:var(--surface);border-color:var(--border);padding:3px 11px}
+.d em:hover{background:var(--hi);color:#fff;border-color:transparent}
+:root[data-theme="dark"] .d em:hover{color:#052e1f}
+.d em:hover::before{background:currentColor}
+.sys{position:relative;padding-left:14px}
+.sys::before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:4px;background:var(--hi)}
+:root[data-theme="dark"] mark{background:#facc15;color:#111}
+
+.dm-hero{background:linear-gradient(180deg,var(--tintg),transparent)}
+.dm-stat{background:color-mix(in srgb,var(--hi) 5%,var(--bg))}
+.dm-close:hover,.dm-3d:hover,.dm-copy:hover,.dm-foot a:hover,.dm-err a{color:var(--hi)}
+.dm-close:hover{border-color:var(--hi)}
+
+.cls::before,.cls:hover::before,.cls.open::before{content:none;display:none}
+.def{border-left-color:var(--border);background:none;padding:0 0 0 14px;border-radius:0}
+.dm-structure-box{cursor:default;touch-action:pan-y}
+.dm-structure-box.zoomed{cursor:grab;touch-action:none}
+.dm-structure-box.zoomed:active{cursor:grabbing}
+.dm-structure-box img,.lightbox img{transform-origin:center center;will-change:transform;user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+.dm-structure-box img.smooth,.lightbox img.smooth{transition:transform .2s cubic-bezier(.2,.8,.3,1)}
+.dm-zoom-badge{display:none!important}
+.zbar{position:absolute;bottom:10px;right:10px;z-index:4;display:flex;align-items:center;gap:1px;padding:3px;border-radius:999px;background:rgba(17,17,16,.74);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;cursor:default;touch-action:manipulation}
+.zbtn{width:30px;height:30px;border-radius:50%;border:none;background:transparent;color:#fff;display:grid;place-items:center;padding:0;transition:background .15s,opacity .15s}
+.zbtn:hover:not(:disabled){background:rgba(255,255,255,.2)}
+.zbtn:disabled{opacity:.35;cursor:default}
+.zbtn:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.zlvl{min-width:46px;text-align:center;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.dm-structure-fallback .zbar{display:none}
+.zbar.lb{position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:4px}
+.zbar.lb .zbtn{width:36px;height:36px}
+.lightbox{touch-action:none}
+.lightbox.zoomed img{cursor:grab}
+.lightbox.zoomed:active img{cursor:grabbing}
+.lightbox img{animation:lbFade .22s ease!important}
+@keyframes lbFade{from{opacity:0}}
+
+:root{--bg:#f4f4f8;--surface:#ffffff;--border:#e0dfd8;--ink3:#6a6a64;--ink4:#9a9a94;--hi:#15915f;--accent:#0f172a;--accent-fg:#ffffff;--glass:rgba(244,244,248,.78);--tintg:transparent;--shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px -14px rgba(0,0,0,.18)}
+:root[data-theme="dark"]{--bg:#0a0a09;--surface:#161614;--border:rgba(255,255,255,.11);--ink3:#8a8a82;--ink4:#585852;--hi:#3fcf95;--accent:#f2f2ef;--accent-fg:#0a0a09;--glass:rgba(10,10,9,.72);--tintg:transparent;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 22px -16px rgba(0,0,0,.7)}
+.orb{background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(0,0,0,.035) 0%,transparent 70%)}
+:root[data-theme="dark"] .orb{background:radial-gradient(ellipse 70% 40% at 50% 0%,rgba(255,255,255,.035) 0%,transparent 70%)}
+.cls{background:var(--surface);border-color:var(--border)}
+.cls:hover,.cls.open{border-color:var(--ink4)}
+.grp-count{color:var(--ink3);background:none;padding:0;font-weight:400}
+.def{border-left-color:var(--border)}
+.tr,.tr>li:before{border-color:var(--ink4)}
+.d{border-left-color:var(--ink4)}
+.g{background:var(--bg);border-color:var(--ink4)}
+.g.lvl2{background:transparent}
+.d em{background:var(--bg);border-color:var(--border)}
+.sys::before{content:none}
+.sys{padding-left:0}
+#chips .btn.on{background:var(--accent);color:var(--accent-fg)}
+.dm-hero{background:none}
+.dm-stat{background:var(--bg)}
+.btn:hover{color:inherit;border-color:var(--ink3)}
+.btn.on:hover{color:var(--accent-fg)}
+.ch:hover .chev{border-color:var(--hi);color:var(--hi)}
+
+.dm-actions{display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.dm-actions .sp{flex:1}
+.dm-act{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);transition:border-color .15s,color .15s,opacity .15s}
+.dm-act:hover:not(:disabled){border-color:var(--hi);color:var(--hi)}
+.dm-act.on{border-color:var(--hi);color:var(--hi)}
+.dm-act.on svg{fill:currentColor}
+.dm-act:disabled{opacity:.35;cursor:default}
+.dm-nav{padding:6px 9px}
+.dm-act:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.d em.sv::before{background:var(--hi)}
+#toTop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;width:42px;height:42px;padding:0;border-radius:50%;border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);display:grid;place-items:center;opacity:0;pointer-events:none;transform:translateY(8px);transition:opacity .2s,transform .2s,border-color .15s,color .15s;box-shadow:var(--shadow)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{border-color:var(--hi);color:var(--hi)}
+@media print{header,.chips,#toTop,.modal-backdrop,.lightbox,.orb,.site-ft{display:none!important}.bd{display:block!important}.cls{break-inside:avoid;box-shadow:none;transform:none}#out{display:block!important}body{background:#fff;color:#000}}
+
+.btn .ic{display:inline-flex;align-items:center;margin-right:7px;line-height:0}
+.btn .tx{line-height:1}
+@media(max-width:860px){.btn .ic{margin-right:0}}
+.cls.open .ch .chev{transform:rotate(180deg)}
+.ch .chev svg{transition:transform .2s ease}
+
+.dm-structure-box{height:340px;min-height:340px}
+.dm-structure-box img{height:340px;padding:10px}
+.dm-structure-box.loading{min-height:340px}
+.dm-tabs{display:inline-flex;padding:3px;border:1px solid var(--border);border-radius:999px;margin:0 0 10px;background:var(--bg)}
+.dm-tabs button{border:none;background:transparent;padding:5px 18px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink3);transition:background .15s,color .15s}
+.dm-tabs button:hover:not(.on){color:var(--ink)}
+.dm-tabs button.on{background:var(--accent);color:var(--accent-fg)}
+.dm-3dwrap{position:relative;height:340px;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff}
+:root[data-theme="dark"] .dm-3dwrap{background:#0d1018}
+.dm-3dview{position:absolute;inset:0;touch-action:none;cursor:grab}
+.dm-3dview:active{cursor:grabbing}
+.dm-3dmsg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--ink3);font-size:13px;padding:20px}
+.dm-3dmsg a{color:var(--hi);text-decoration:none;font-weight:600}
+.zbtn.on{background:rgba(255,255,255,.28)}
+.dm-act[data-act="learn"].on svg{fill:none}
+.d em.lr{color:var(--ink3)}
+.d em.lr::after{content:"\2713";color:var(--hi);font-size:11px;font-weight:700;margin-left:2px}
+.prog{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:13px;color:var(--ink3)}
+.prog-bar{flex:1 1 140px;min-width:120px;max-width:240px;height:6px;border-radius:6px;background:var(--border);overflow:hidden}
+.prog-bar i{display:block;height:100%;width:0;background:var(--hi);border-radius:6px;transition:width .3s}
+.prog-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;padding:5px 12px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--ink);transition:border-color .15s,color .15s}
+.prog-btn:hover{border-color:var(--hi);color:var(--hi)}
+.disc{max-width:760px;margin:0 auto 14px;padding:12px 16px;font-size:12px;line-height:1.6;color:var(--ink3);border:1px solid var(--border);border-radius:12px;background:var(--surface);text-align:left}
+.disc strong{color:var(--ink)}
+.dm-disc{margin:0 0 10px;font-size:11.5px;color:var(--ink4);line-height:1.5}
+.dm-foot{justify-content:flex-end}
+@media print{.prog{display:none!important}.disc{border:none;padding:0}}
+
+html{scroll-padding-top:56px}
+.bar{padding:6px max(16px,env(safe-area-inset-left,0px));gap:8px}
+.logo{width:32px;height:32px;border-radius:8px;font-size:13px}
+.btn{padding:6px 14px;font-size:13px}
+.search input{padding:7px 16px;font-size:14px}
+#theme,#menuBtn{width:34px;height:34px;padding:0}
+@media(max-width:860px){#exp,#col{width:34px;height:34px;padding:0}}
+main{padding-top:14px}
+.menu-wrap{position:relative;flex:none}
+#menuBtn{border-radius:50%;background:var(--surface);display:inline-flex;align-items:center;justify-content:center}
+#menuBtn:hover,#menuBtn.on{border-color:var(--hi);color:var(--hi)}
+.menu-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(290px,calc(100vw - 24px));padding:8px;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 40px -16px rgba(0,0,0,.35);z-index:50;animation:in .18s}
+.menu-panel[hidden]{display:none}
+.mn-prog{padding:10px 10px 12px;border-bottom:1px solid var(--border);margin-bottom:6px}
+.mn-ttl{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:4px}
+#progTxt{display:block;font-size:13.5px;color:var(--ink);margin-bottom:8px;font-weight:500}
+.mn-prog .prog-bar{max-width:none;flex:none;width:100%}
+.mn-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px;border-radius:10px;border:none;background:transparent;color:var(--ink);font-size:14px;font-weight:500}
+.mn-item:hover{background:var(--bg)}
+.mn-item svg{flex:none;color:var(--ink3)}
+.mn-item:hover svg{color:var(--hi)}
+.mn-item small{display:block;font-size:12px;color:var(--ink3);font-weight:400}
+.mn-item:focus-visible{outline:2px solid var(--hi);outline-offset:-2px}
+@media print{.menu-wrap{display:none!important}}
+
+.dm-structure-box{height:360px;min-height:360px;padding:0;background:#fff}
+.dm-structure-box.loading{min-height:360px}
+.dm-structure-box img{width:100%;height:100%;max-height:none;min-height:0;padding:6px;object-fit:contain;will-change:auto;image-rendering:auto}
+.dm-3dwrap{height:360px}
+
+.site-ft{text-align:left;color:var(--ink3);font-size:13px;padding:34px 16px 40px;margin-top:44px;border-top:1px solid var(--border);background:var(--surface)}
+.ft-in{max-width:1100px;margin:0 auto}
+@media(min-width:1400px){.ft-in{max-width:1320px}}
+@media(min-width:1800px){.ft-in{max-width:1520px}}
+.ft-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:28px}
+.ft-brand{display:flex;gap:12px;align-items:flex-start}
+.ft-brand strong{display:block;color:var(--ink);font-size:15px}
+.ft-brand p{margin:4px 0 0;max-width:340px;font-size:13px;line-height:1.55;color:var(--ink3)}
+.ft-col h4{margin:0 0 10px;font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.site-ft .ft-col a{display:block;padding:3px 0;font-size:13.5px;color:var(--ink);font-weight:500;text-decoration:none;word-break:break-all}
+.site-ft .ft-col a:hover{color:var(--hi);text-decoration:none}
+.site-ft .disc{max-width:none;margin:26px 0 16px;background:var(--bg)}
+.ft-bottom{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--ink3)}
+.site-ft .logo{color:#f2f2ef}
+@media(max-width:700px){.ft-grid{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media print{.site-ft{display:block!important;border:none;background:none;padding:12px 0}.ft-grid,.ft-bottom{display:none!important}.site-ft .disc{margin:0}}
+
+.dm-structure-box{height:auto!important;min-height:0!important;background:#fff!important;box-shadow:none!important;padding:0}
+.dm-structure-box.loading{min-height:240px!important}
+.dm-structure-box img{width:100%!important;height:auto!important;max-height:480px;min-height:0!important;padding:8px!important;object-fit:contain;display:block;filter:none!important;mix-blend-mode:normal!important}
+.dm-tag2d{color:#475069!important;background:rgba(15,20,40,.06)!important}
+.dm-structure-box .zbar{top:10px;bottom:auto;right:10px}
+
+#menuBtn svg .l1,#menuBtn svg .l2{transition:transform .25s cubic-bezier(.4,0,.2,1)}
+#menuBtn svg .l1{transform-origin:12px 9px}
+#menuBtn svg .l2{transform-origin:12px 15px}
+#menuBtn.on svg .l1{transform:translateY(3px) rotate(45deg)}
+#menuBtn.on svg .l2{transform:translateY(-3px) rotate(-45deg)}
+#exp svg,#col svg{display:block}
+@media(max-width:860px){
+ #exp,#col,#menuBtn{width:36px;height:36px;padding:0;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--surface)}
+ #exp:active,#col:active,#menuBtn:active{transform:scale(.94)}
+}
+#themeItem{margin-top:8px;position:relative}
+#themeItem::before{content:"";position:absolute;left:10px;right:10px;top:-5px;height:1px;background:var(--border)}
+
+.site-ft .disc{border:0;background:none;padding:0;border-radius:0;margin:24px 0 16px;font-size:12px;line-height:1.65;color:var(--ink3);max-width:none}
+.site-ft .disc strong{color:var(--ink)}
+
+body.selftest .d em:not(.rv){filter:blur(6px);cursor:pointer;user-select:none;-webkit-user-select:none}
+body.selftest .d em:not(.rv):hover{filter:blur(4px)}
+.mn-sw{margin-left:auto;flex:none;width:34px;height:20px;border-radius:999px;background:var(--border);position:relative;transition:background .2s}
+.mn-sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s}
+.mn-item.on .mn-sw{background:var(--hi)}
+.mn-item.on .mn-sw::after{transform:translateX(14px)}
+
+body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+main{flex:1 0 auto;width:100%;padding-bottom:44px}
+.site-ft{margin-top:auto}
+
+#savedChip{display:inline-flex;align-items:center;gap:6px}
+</style>
+</head>
+<body>
+<div class="orb" aria-hidden="true"></div>
+<header>
+ <div class="bar">
+  <a class="logo" href="/" aria-label="Home">vp</a>
+  <h1>Drug classification</h1>
+  <div class="search"><input id="q" type="search" placeholder="Search a drug, class or definition...  ( / )" aria-label="Search drugs"></div>
+  <button class="btn" id="exp" title="Expand all"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span><span class="tx">Expand all</span></button>
+  <button class="btn" id="col" title="Collapse all"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span><span class="tx">Collapse all</span></button>
+  <div class="menu-wrap">
+   <button class="btn" id="menuBtn" type="button" aria-label="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="menuPanel" title="Menu">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M5 9h14"/><path class="l2" d="M5 15h14"/></svg>
+   </button>
+   <div class="menu-panel" id="menuPanel" role="menu" hidden>
+    <div class="mn-prog">
+     <span class="mn-ttl">Your progress</span>
+     <span id="progTxt"></span>
+     <div class="prog-bar" aria-hidden="true"><i id="progFill"></i></div>
+    </div>
+    <button class="mn-item" id="rand" type="button" role="menuitem">
+     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1" fill="currentColor"/><circle cx="15" cy="15" r="1" fill="currentColor"/><circle cx="15" cy="9" r="1" fill="currentColor"/><circle cx="9" cy="15" r="1" fill="currentColor"/></svg>
+     <span>Random drug<small>Pick one you haven't learned yet</small></span>
+    </button>
+    <button class="mn-item" id="selfTest" type="button" role="menuitemcheckbox" aria-checked="false">
+     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 6.1A9.9 9.9 0 0 1 12 6c5 0 8.5 4 9.5 6a14 14 0 0 1-2.9 3.6M6.5 7.5C4.3 9 2.9 11 2.5 12c1 2 4.5 6 9.5 6 1.3 0 2.5-.3 3.6-.8M9.9 10a3 3 0 0 0 4.1 4.1"/></svg>
+     <span>Self-test mode<small>Blur drug names, tap to reveal</small></span><i class="mn-sw" aria-hidden="true"></i>
+    </button>
+    <button class="mn-item" id="copySaved" type="button" role="menuitem">
+     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
+     <span id="copySavedTxt">Copy saved list</span>
+    </button>
+    <button class="mn-item" id="resetLr" type="button" role="menuitem">
+     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-15-6.7L3 8M3 3v5h5M3 12a9 9 0 0 0 15 6.7L21 16M21 21v-5h-5"/></svg>
+     <span>Reset progress</span>
+    </button>
+    <button class="mn-item" id="themeItem" type="button" role="menuitem"></button>
+   </div>
+  </div>
+ </div>
+</header>
+<main><div class="chips" id="chips"></div><p class="meta" id="meta"></p><div id="out"></div></main>
+<footer class="site-ft">
+ <div class="ft-in">
+  <div class="ft-grid">
+   <div class="ft-brand">
+    <a class="logo" href="/" aria-label="Home">vp</a>
+    <div><strong>Drug classification</strong><p>System-wise pharmacological classification of drugs for quick revision, with 2D and 3D structures.</p></div>
+   </div>
+   <nav class="ft-col" aria-label="Links">
+    <h4>Links</h4>
+    <a href="https://psv.im" target="_blank" rel="noopener">Portfolio</a>
+    <a href="https://pubchem.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubChem</a>
+   </nav>
+   <div class="ft-col">
+    <h4>Contact</h4>
+    <a href="mailto:ci.vps@protn.me">ci.vps@protn.me</a>
+    <a href="mailto:ci.vps@protn.me?subject=Drug%20classification%20page%20-%20correction">Report a mistake</a>
+   </div>
+  </div>
+  <p class="disc"><strong>Disclaimer:</strong> For education and quick revision only. This page is not medical advice and does not replace official prescribing information, current clinical guidelines or the judgment of a qualified doctor or pharmacist. Classifications are adapted from K.D. Tripathi, <em>Essentials of Medical Pharmacology</em>; structures and compound data come from PubChem (NCBI / NLM) and may not match every salt, formulation or brand. Always verify indications, doses and safety in a current, authoritative source before any clinical use.</p>
+  <div class="ft-bottom">
+   <span>&copy; <span id="ftYear"></span> Vineet Pratap Singh &middot; Educational use only</span>
+   <span>Made with <svg class="ft-ic" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M12 21s-6.7-4.3-9.6-8.1C.6 10.3 1 6.9 3.6 5.1 6 3.5 9 4.3 12 7.6c3-3.3 6-4.1 8.4-2.5 2.6 1.8 3 5.2 1.2 7.8C18.7 16.7 12 21 12 21z"/></svg> by <a href="https://psv.im" target="_blank" rel="noopener">Vineet Pratap Singh</a></span>
+  </div>
+ </div>
+</footer>
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+<div class="modal-backdrop" id="dmBackdrop" hidden>
+ <div class="drug-modal" role="dialog" aria-modal="true" aria-labelledby="dmName">
+  <button class="dm-close" id="dmClose" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="dm-scroll" id="dmScroll"></div>
+ </div>
+</div>
+<div class="lightbox" id="lbBackdrop" hidden>
+ <button class="lb-close" id="lbClose" aria-label="Close image"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ <img id="lbImg" src="" alt="">
+ <div class="zbar lb" role="group" aria-label="Zoom">
+  <button class="zbtn" data-z="out" aria-label="Zoom out" title="Zoom out (-)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+  <span class="zlvl">100%</span>
+  <button class="zbtn" data-z="in" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="zbtn" data-z="reset" aria-label="Reset zoom" title="Reset (0)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button>
+ </div>
+</div>
+<script>
+const HUE=[245,335,190,282,28,215,350,168,6,96,152,44,312,228];
+function dkey(x){const k=String(x).toLowerCase().replace(/\([^)]*\)/g," ").replace(/\s+/g," ").trim();return k||String(x).toLowerCase().trim()}
+const GENERIC=/^(others?|etc\.?|other .*)$/;
+const saved=new Set();
+try{JSON.parse(localStorage.getItem('vps-saved-drugs')||'[]').forEach(x=>saved.add(dkey(x)))}catch(e){}
+function persistSaved(){try{localStorage.setItem('vps-saved-drugs',JSON.stringify([...saved]))}catch(e){}}
+const learned=new Set();
+try{JSON.parse(localStorage.getItem('vps-learned-drugs')||'[]').forEach(x=>learned.add(dkey(x)))}catch(e){}
+function persistLearned(){try{localStorage.setItem('vps-learned-drugs',JSON.stringify([...learned]))}catch(e){}}
+let ALL=null,DISP=null;
+function allDrugs(){
+ if(!ALL){
+  DISP=new Map();
+  D.forEach(c=>c[3].forEach(g=>splitDrugs(g[1]).forEach(x=>{
+   const k=dkey(x);if(GENERIC.test(k))return;
+   const o=DISP.get(k);if(o===undefined||x.length<o.length)DISP.set(k,x);
+  })));
+  ALL=[...DISP.values()];
+ }
+ return ALL;
+}
+function updateProgress(){
+ const all=allDrugs();let n=0;all.forEach(x=>{if(learned.has(dkey(x)))n++});
+ const f=document.getElementById('progFill'),t=document.getElementById('progTxt');
+ if(f)f.style.width=(all.length?n/all.length*100:0)+'%';
+ if(t)t.textContent=n+' / '+all.length+' unique drugs learned';
+}
+function updateSavedChip(){const c=document.getElementById('savedChip');if(c)c.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg><span>Saved'+(saved.size?' ('+saved.size+')':'')+'</span>'}
+const SYS=["Autonomic NS","Autacoids","Respiratory","Hormones","Somatic NS","Central NS","Cardiovascular","Kidney","Blood","Gastrointestinal","Antibacterial","Antifungal, Antiviral & Parasitic","Anticancer","Miscellaneous"];
+const D=[
+[0,"Cholinergic drugs (cholinomimetic, parasympathomimetic)","Drugs that mimic acetylcholine, either by activating cholinergic receptors directly (agonists) or by inhibiting acetylcholinesterase.",[["Agonists › Choline esters","Acetylcholine, Methacholine, Carbachol, Bethanechol"],["Agonists › Alkaloids","Muscarine, Pilocarpine, Arecoline"],["Anticholinesterases › Reversible › Carbamates","Physostigmine (Eserine), Neostigmine, Pyridostigmine, Edrophonium, Ambenonium, Rivastigmine, Donepezil, Galantamine"],["Anticholinesterases › Reversible › Acridine","Tacrine"],["Anticholinesterases › Irreversible › Carbamates","Carbaryl (Sevin), Propoxur (Baygon)"],["Anticholinesterases › Irreversible › Organophosphates","Dyflos (DFP), Echothiophate, Malathion, Parathion, Diazinon (TIK-20), Tabun, Sarin, Soman"],["Cholinesterase reactivator","Pralidoxime"]]],
+[0,"Anticholinergic drugs (muscarinic antagonists, atropinic, parasympatholytics)","Drugs that block acetylcholine at muscarinic receptors and so reduce parasympathetic activity.",[["Natural alkaloids","Atropine, Hyoscine (Scopolamine), Hyoscyamine"],["Semisynthetic derivatives","Atropine methonitrate, Homatropine, Hyoscine butyl bromide, Ipratropium bromide, Tiotropium bromide"],["Synthetic › Mydriatics","Cyclopentolate, Tropicamide"],["Synthetic › Vasicoselective","Oxybutynin, Flavoxate, Tolterodine"],["Synthetic › Antiparkinsonian","Trihexyphenidyl (Benzhexol), Procyclidine, Biperiden, Benztropine"],["Synthetic › Antiparkinsonian › Phenothiazine-type","Ethopropazine (Profenamine)"],["Synthetic › Antisecretory-antispasmodics › Quaternary compounds","Propantheline, Oxyphenonium, Clidinium, Pipenzolate methyl bromide, Isopropamide, Glycopyrrolate, Methantheline, Tridihexethyl"],["Synthetic › Antisecretory-antispasmodics › Tertiary amines","Dicyclomine, Valethamate, Pirenzepine"]]],
+[0,"Ganglionic stimulants and blocking agents","Drugs acting at autonomic ganglia: stimulants activate ganglionic nicotinic receptors, blockers prevent transmission through the ganglia.",[["Stimulants › Selective nicotinic agonists","Nicotine (small dose), Lobeline, Dimethyl phenyl piperazinium (DMPP), Tetramethyl ammonium (TMA), Varenicline"],["Stimulants › Nonselective/muscarinic agonists","Acetylcholine, Carbachol, Pilocarpine, Anticholinesterases, MCN 343-A"],["Blockers › Competitive › Quaternary ammonium compounds","Hexamethonium, Pentolinium"],["Blockers › Competitive › Amines","Mecamylamine, Pempidine"],["Blockers › Competitive › Monosulfonium compound","Trimethaphan camforsulfonate"],["Blockers › Persistent depolarizing","Nicotine (large dose), Anticholinesterases (large dose)"]]],
+[0,"Adrenergic drugs (sympathomimetics)","Drugs that mimic the actions of noradrenaline and adrenaline by acting on adrenergic receptors.",[["Pressor agents","Noradrenaline (Norepinephrine), Ephedrine, Dopamine, Phenylephrine, Methoxamine, Mephentermine, Metaraminol"],["Cardiac stimulants","Adrenaline, Isoprenaline, Dobutamine"],["Bronchodilators","Isoprenaline, Salbutamol (Albuterol), Terbutaline, Salmeterol, Formoterol, Bambuterol, Bitolterol"],["Nasal decongestants","Xylometazoline, Oxymetazoline, Naphazoline, Phenylephrine, Phenylpropanolamine, Pseudoephedrine, Propylhexedrine"],["Mydriatic (indirect acting)","Hydroxyamphetamine"],["CNS stimulants","Amphetamine, Dexamphetamine, Methamphetamine, Methylphenidate"],["Anorectics","Amphetamine, Fenfluramine, Dexfenfluramine, Sibutramine"],["Uterine relaxants","Ritodrine, Isoxsuprine, Salbutamol, Terbutaline"]]],
+[0,"α-adrenergic blocking drugs","Drugs that block α receptors, causing vasodilation and a fall in blood pressure; used in hypertension, BPH and pheochromocytoma.",[["Non-equilibrium type › β-haloalkylamine","Phenoxybenzamine"],["Equilibrium type › Non-selective › Ergot alkaloids","Ergotamine, Ergotoxine"],["Equilibrium type › Non-selective › Hydrogenated ergot alkaloids","Dihydroergotamine (DHE), Dihydroergotoxine (Codergocrine)"],["Equilibrium type › Non-selective › Imidazoline","Phentolamine, Tolazoline"],["Equilibrium type › Non-selective › Miscellaneous","Chlorpromazine"],["Equilibrium type › α1 selective","Prazosin, Terazosin, Doxazosin, Alfuzosin, Tamsulosin"],["Equilibrium type › α2 selective","Yohimbine"]]],
+[0,"β-adrenergic blocking drugs","Competitive antagonists at β receptors that reduce heart rate, contractility, renin release and intraocular pressure. ISA = intrinsic sympathomimetic activity.",[["Non-selective (β1+β2) › Without ISA","Propranolol, Sotalol, Timolol, Metipranolol"],["Non-selective (β1+β2) › With ISA","Pindolol"],["Non-selective (β1+β2) › With α blocking property","Labetalol, Carvedilol"],["Cardioselective (β1)","Metoprolol, Atenolol, Acebutolol, Bisoprolol, Esmolol, Betaxolol, Celiprolol, Nebivolol"],["First generation (older, nonselective)","Propranolol, Timolol, Sotalol, Pindolol"],["Second generation (β1 or cardioselective)","Metoprolol, Atenolol, Acebutolol, Bisoprolol, Esmolol"],["Third generation (α blocking and/or vasodilator)","Labetalol, Carvedilol, Celiprolol, Nebivolol, Betaxolol"]]],
+[0,"Topical drugs for glaucoma","Eye drops that lower intraocular pressure by reducing aqueous humour production or increasing its outflow.",[["β-Adrenergic blockers","Timolol, Betaxolol, Levobunolol, Carteolol"],["α-Adrenergic agonists","Dipivefrine, Apraclonidine, Brimonidine"],["Prostaglandin analogues","Latanoprost, Travoprost, Bimatoprost"],["Carbonic anhydrase inhibitors","Dorzolamide, Brinzolamide"],["Miotics","Pilocarpine, Physostigmine, Echothiophate"]]],
+
+[1,"Histaminergic agonists","Drugs that activate histamine receptors (H1, H2, H3).",[["Nonselective (H1+H2+H3)","Histamine, Betahistine"],["Selective H1 agonists","2-Methyl histamine, 2-Pyridyl ethylamine, 2-Thiazolyl ethylamine"],["Selective H2 agonists","Dimaprit, Impromidine"],["Selective H3 agonists","(R) α-Methylhistamine, Imetit"]]],
+[1,"H1 antagonists (conventional antihistaminics)","Drugs that block histamine H1 receptors; used in allergies, motion sickness and as sedatives. Second-generation agents are non-sedating.",[["Highly sedative","Diphenhydramine, Diphenylpyraline, Dimenhydrinate, Promethazine, Trimeprazine, Hydroxyzine"],["Moderately sedative","Pheniramine, Cyproheptadine, Meclozine, Cinnarizine, Chlorcyclizine, Buclizine, Azatadine, Tripelennamine"],["Mildly sedative","Chlorpheniramine, Dexchlorpheniramine, Triprolidine, Clemastine, Phenindamine"],["Second generation (nonsedating)","Fexofenadine, Loratadine, Desloratadine, Cetirizine, Levocetirizine, Azelastine, Mizolastine, Ebastine, Astemizole"]]],
+[1,"5-Hydroxytryptamine (5-HT) antagonists","Drugs that block serotonin receptors, used in migraine, nausea and vomiting, and psychiatric illness.",[["Nonselective antagonists & partial agonists/antagonists","Ergotamine, Lysergic acid diethylamide (LSD), 2-Bromo LSD, Methysergide, Cyproheptadine, Cinnarizine"],["5-HT2 antagonists","Ketanserin, Ritanserin, Clozapine, Risperidone"],["5-HT3 antagonists","Ondansetron, Granisetron, Tropisetron, Palonosetron, Ramosetron"]]],
+[1,"Drugs for migraine","Agents used to abort an acute migraine attack or to prevent its recurrence.",[["Treat attacks › Simple analgesics","Paracetamol, Aspirin, Metamizol, Codeine"],["Treat attacks › NSAIDs","Ibuprofen, Naproxen, Diclofenac, Mephenamic acid"],["Treat attacks › Antiemetics","Metoclopramide, Domperidone, Prochlorperazine, Promethazine"],["Treat attacks › Ergot alkaloids","Ergotamine, Dihydroergotamine (DHE)"],["Treat attacks › Selective 5-HT1B/1D agonists","Sumatriptan, Rizatriptan, Naratriptan, Zolmitriptan, Frovatriptan"],["Treat attacks › CGRP-receptor antagonists (gepants)","Ubrogepant, Rimegepant, Zavegepant (intranasal)"],["To prevent attacks › Older drugs","Propranolol (other β blockers), Amitriptyline (other TCAs), Flunarizine, Valproic acid, Gabapentin, Topiramate, Cyproheptadine"],["To prevent attacks › CGRP-receptor antagonists (gepants)","Atogepant, Rimegepant"],["To prevent attacks › Anti-CGRP monoclonal antibodies","Erenumab (CGRP-receptor), Fremanezumab, Galcanezumab, Eptinezumab (CGRP-ligand)"]]],
+[1,"Prostaglandins (PGs)","Locally acting lipid autacoids (eicosanoids) and their analogues, used in obstetrics, glaucoma, peptic ulcer and vascular disease.",[["Natural PGs","Dinoprostone (PGE2), Gemeprost, Dinoprost (PGF2α), Alprostadil (PGE1), Prostacyclin (PGI2) (Epoprostenol)"],["Prostaglandin analogues","Carboprost (15-methyl PGF2α), Misoprostol (methyl PGE1 ester), Latanoprost (PGE2 analogue), Travoprost, Bimatoprost"]]],
+[1,"Nonsteroidal antiinflammatory drugs (NSAIDs) / antipyretic-analgesics","Drugs that inhibit cyclooxygenase (COX) to reduce prostaglandin synthesis, giving analgesic, antipyretic and (mostly) anti-inflammatory effects.",[["Nonselective COX inhibitors › Salicylates","Aspirin"],["Nonselective COX inhibitors › Propionic acid derivatives","Ibuprofen, Naproxen, Ketoprofen, Flurbiprofen"],["Nonselective COX inhibitors › Fenamate","Mephenamic acid (Mefenamic acid), Meclofenamate"],["Nonselective COX inhibitors › Enolic acid derivatives","Piroxicam, Tenoxicam"],["Nonselective COX inhibitors › Acetic acid derivatives","Ketorolac, Indomethacin, Nabumetone, Sulindac, Tolmetin, Zomepirac"],["Nonselective COX inhibitors › Pyrazolone derivatives","Phenylbutazone, Oxyphenbutazone, Antipyrine (Phenazone)"],["Preferential COX-2 inhibitors","Nimesulide, Diclofenac, Aceclofenac, Meloxicam, Etodolac"],["Selective COX-2 inhibitors","Celecoxib, Etoricoxib, Parecoxib"],["Analgesic-antipyretics (poor antiinflammatory) › Para aminophenol derivative","Paracetamol (Acetaminophen), Phenacetin"],["Analgesic-antipyretics (poor antiinflammatory) › Pyrazolone derivatives","Metamizol (Dipyrone), Propiphenazone"],["Analgesic-antipyretics (poor antiinflammatory) › Benzoxazocine derivative","Nefopam"]]],
+[1,"Antirheumatoid drugs","Drugs that slow the progression of rheumatoid arthritis (DMARDs) plus adjuvant steroids.",[["DMARDs › Nonbiological › Immunosuppressants","Methotrexate, Azathioprine, Cyclosporine"],["DMARDs › Nonbiological › Others","Sulfasalazine, Chloroquine, Hydroxychloroquine, Leflunomide"],["DMARDs › Biological › TNF α-inhibitors","Etanercept, Infliximab, Adalimumab"],["DMARDs › Biological › IL-1 antagonist","Anakinra"],["DMARDs › Biological › IL-6 receptor antagonists","Tocilizumab, Sarilumab"],["DMARDs › Biological › T-cell costimulation blocker","Abatacept"],["DMARDs › Biological › Anti-CD20 monoclonal antibody","Rituximab"],["DMARDs › Biological › IL-17 inhibitors (spondyloarthropathy/psoriatic arthritis)","Secukinumab, Ixekizumab"],["DMARDs › Biological › IL-23 inhibitors","Guselkumab, Risankizumab"],["DMARDs › Targeted synthetic › Janus kinase (JAK) inhibitors","Tofacitinib, Baricitinib, Upadacitinib, Filgotinib"],["Adjuvant drugs","Prednisolone and other glucocorticoids"]]],
+[1,"Drugs for gout","Drugs that relieve acute gouty inflammation or lower uric acid in chronic gout.",[["Acute gout","NSAIDs, Colchicine, Glucocorticoids"],["Chronic gout › Uricosurics","Probenecid, Sulfinpyrazone"],["Chronic gout › Synthesis inhibitors","Allopurinol, Febuxostat"]]],
+
+[2,"Drugs for cough","Agents that relieve cough by soothing the pharynx, thinning or loosening secretions, or suppressing the cough centre.",[["Pharyngeal demulcents","Lozenges, Syrups, Glycerine, Liquorice"],["Expectorants › Secretion enhancers","Pot. citrate, Pot. iodide, Guaiphenesin, Tolu balsam, Vasaka, Ammon. chloride"],["Expectorants › Mucolytics","Bromhexine, Ambroxol, Acetyl cysteine, Carbocisteine"],["Antitussives › Opioids","Codeine, Ethylmorphine, Pholcodine"],["Antitussives › Nonopioids","Noscapine, Dextromethorphan, Chlophedianol"],["Antitussives › Antihistaminics","Chlorpheniramine, Diphenhydramine, Promethazine"],["Antitussives › Pulmonary receptor desensitizer","Prenoxdiazine"],["Adjuvant antitussives › Bronchodilators","Salbutamol, Terbutaline"]]],
+[2,"Drugs for bronchial asthma","Drugs that relax bronchial smooth muscle or suppress airway inflammation, to treat and prevent asthma.",[["Bronchodilators › β2 sympathomimetics","Salbutamol, Terbutaline, Bambuterol, Salmeterol, Formoterol"],["Bronchodilators › Methylxanthines","Theophylline, Aminophylline, Choline theophyllinate, Hydroxyethyl theophylline, Doxophylline"],["Bronchodilators › Anticholinergics","Ipratropium Br., Tiotropium Br."],["Leukotriene antagonists","Montelukast, Zafirlukast"],["Mast cell stabilizers","Sod. cromoglycate, Ketotifen"],["Corticosteroids › Systemic","Hydrocortisone, Prednisolone, Other glucocorticoids"],["Corticosteroids › Inhalational","Beclomethasone dipropionate, Budesonide, Fluticasone propionate, Flunisolide, Ciclesonide"],["Anti-IgE antibody","Omalizumab"]]],
+
+[3,"Anterior pituitary hormones","Hormones secreted by the anterior pituitary gland, classified by the cell type that produces them.",[["From acidophil cells","Growth hormone (GH), Prolactin"],["From basophil cells","Thyroid stimulating hormone (TSH), Adrenocorticotropic hormone (ACTH), Follicle stimulating hormone (FSH), Luteinizing hormone (LH)"]]],
+[3,"Drugs altering anterior pituitary hormone secretion","Drugs that raise or lower the release of anterior pituitary hormones.",[["Inhibit GH release","Somatostatin, Octreotide, Lanreotide"],["Inhibit prolactin release","Bromocriptine, Cabergoline, Apomorphine"],["Enhance prolactin release","Chlorpromazine (other neuroleptics), Metoclopramide, Reserpine"],["Inhibit gonadotropin release › Superactive GnRH agonists (initially enhance Gn release)","Nafarelin, Goserelin, Triptorelin, Leuprolide"],["Inhibit gonadotropin release › GnRH antagonists","Ganirelix, Cetrorelix"]]],
+[3,"Thyroid hormone and thyroid inhibitors","Thyroid hormones treat hypothyroidism; thyroid inhibitors reduce hormone synthesis, iodide trapping or release, or destroy tissue in hyperthyroidism.",[["Thyroid hormone","Thyroxine (T4), Triiodothyronine (T3, Liothyronine)"],["Inhibit hormone synthesis (antithyroid drugs)","Propylthiouracil, Methimazole, Carbimazole"],["Inhibit iodide trapping (ionic inhibitors)","Thiocyanates (–SCN), Perchlorates (–ClO4), Nitrates (–NO3)"],["Inhibit hormone release","Iodine, Iodides of Na, K, Organic iodide"],["Destroy thyroid tissue","Radioactive iodine (131I)"]]],
+[3,"Insulins","Pancreatic hormone preparations that lower blood glucose; classified by onset and duration of action.",[["Rapid acting (insulin analogues)","Insulin lispro, Insulin aspart, Insulin glulisine"],["Short acting","Regular (soluble) insulin"],["Intermediate acting","Insulin zinc suspension (Lente insulin), Neutral protamine hagedorn (NPH) or Isophane insulin"],["Long acting (insulin analogues)","Insulin glargine, Insulin detemir"]]],
+[3,"Oral antidiabetic drugs (and injectable incretin-based agents)","Agents, oral and injectable, that lower blood glucose in type 2 diabetes by enhancing insulin secretion, overcoming insulin resistance, incretin-pathway effects, or other mechanisms.",[["Enhance insulin secretion › KATP channel blockers › Sulfonylureas","Tolbutamide, Glibenclamide, Glipizide, Gliclazide, Glimepiride"],["Enhance insulin secretion › KATP channel blockers › Meglitinide/Phenylalanine analogues","Repaglinide, Nateglinide"],["Enhance insulin secretion › DPP-4 inhibitors","Sitagliptin, Vildagliptin, Saxagliptin, Alogliptin, Linagliptin"],["Enhance insulin secretion › GLP-1 receptor agonists (injectable/oral)","Exenatide, Liraglutide, Dulaglutide, Semaglutide (injectable and oral), Lixisenatide"],["Enhance insulin secretion › Dual GIP/GLP-1 receptor agonist (injectable)","Tirzepatide"],["Overcome insulin resistance › Biguanide (AMPK activator)","Metformin"],["Overcome insulin resistance › Thiazolidinedione (PPARγ activator)","Pioglitazone, Rosiglitazone"],["Renal glucose excretion › SGLT-2 inhibitors (gliflozins)","Dapagliflozin, Canagliflozin, Empagliflozin, Ertugliflozin"],["Miscellaneous › α-Glucosidase inhibitors","Acarbose, Miglitol, Voglibose"],["Miscellaneous › Amylin analogue","Pramlintide"],["Miscellaneous › Dopamine D2 agonist","Bromocriptine"]]],
+[3,"Corticosteroids","Adrenal cortex hormones and analogues with anti-inflammatory, immunosuppressive and metabolic (gluco-) or salt-retaining (mineralo-) actions.",[["Glucocorticoids › Short acting","Hydrocortisone (Cortisol)"],["Glucocorticoids › Intermediate acting","Prednisolone, Methyl prednisolone, Triamcinolone, Deflazacort"],["Glucocorticoids › Long acting","Dexamethasone, Betamethasone"],["Mineralocorticoids","Desoxycorticosterone acetate (DOCA), Fludrocortisone, Aldosterone"]]],
+[3,"Topical steroids","Corticosteroid creams and ointments graded by potency (concentration in brackets).",[["Potent","Beclomethasone dipropionate (0.025%), Betamethasone benzoate (0.025%), Betamethasone valerate (0.12%), Halcinonide (0.1%), Clobetasol propionate (0.05%), Fluocinolone acetonide (0.025%), Fluocortolone (0.5%), Triamcinolone acetonide (0.1%), Dexamethasone sod. phos. (0.1%)"],["Moderately potent","Fluocinolone acetonide (0.01%), Fluocortolone (0.025%), Clobetasol butyrate (0.05%), Mometasone (0.1%), Fluticasone propionate (0.05%), Hydrocortisone acetate (2.5%)"],["Mild","Hydrocortisone acetate (0.1–1.0%), Hydrocortisone butyrate (0.001%)"]]],
+[3,"Androgens and related drugs","Male sex hormones and drugs that mimic or oppose their action.",[["Androgens › Natural","Testosterone, Dihydrotestosterone, Androsterone"],["Androgens › Synthetic","Methyl testosterone, Fluoxymesterone, Mesterolone"],["Anabolic steroids","Methandienone, Nandrolone phenylpropionate, Nandrolone decanoate, Oxymetholone, Stanozolol"],["Antiandrogens","Cyproterone acetate, Flutamide, Bicalutamide"],["5α-Reductase inhibitors","Finasteride, Dutasteride"]]],
+[3,"Drugs for erectile dysfunction","Agents that restore erectile function by hormonal replacement, PDE-5 inhibition or direct penile injection.",[["Androgens","Testosterone (and others)"],["Phosphodiesterase-5 inhibitors","Sildenafil, Tadalafil, Vardenafil"],["Intracavernosal vasodilators","Papaverine-phentolamine, Alprostadil (PGE1)"]]],
+[3,"Estrogens and related drugs","Female sex hormones and drugs that mimic, oppose or modulate their action.",[["Estrogens › Natural","Estradiol, Estrone, Estriol"],["Estrogens › Synthetic › Steroidal","Ethinylestradiol, Mestranol, Tibolone"],["Estrogens › Synthetic › Nonsteroidal","Diethylstilbestrol, Hexestrol, Dienestrol"],["Antiestrogen","Clomiphene citrate"],["Selective estrogen receptor down regulator","Fulvestrant"],["Selective estrogen receptor modulators","Tamoxifen citrate, Toremifene, Raloxifene"],["Aromatase inhibitors","Letrozole, Anastrozole, Exemestane"]]],
+[3,"Progestins","Progesterone and its derivatives, and drugs that antagonise or modulate progesterone receptors.",[["Progesterone derivatives","Medroxyprogesterone acetate, Megestrol acetate, Dydrogesterone, Hydroxyprogesterone caproate, Nomegestrol acetate"],["19-Nortestosterone derivatives › Estranes","Norethindrone (Norethisterone), Lynestrenol (Ethinylestrenol), Allylestrenol"],["19-Nortestosterone derivatives › Gonanes","Levonorgestrel, Desogestrel, Norgestimate, Gestodene"],["Antiprogestin","Mifepristone"],["Selective progesterone receptor modulator","Ulipristal"]]],
+[3,"Hormonal contraceptives","Hormonal preparations containing estrogen and/or progestin, used to prevent pregnancy.",[["Oral › Combined pills","Norgestrel (0.5 mg) + Ethinylestradiol (50 µg); Levonorgestrel (0.1–0.25 mg) + Ethinylestradiol (20–50 µg); Desogestrel (0.15 mg) + Ethinylestradiol (20–30 µg)"],["Oral › Phased pills","Triphasic levonorgestrel (50 µg – 75 µg – 125 µg) + Ethinylestradiol (30 µg – 40 µg – 30 µg); Triphasic norethindrone (0.5 mg – 0.75 mg – 1.0 mg) + Ethinylestradiol (35 µg)"],["Oral › Emergency contraceptive pills","Levonorgestrel (1.5 mg single dose); Ulipristal acetate (30 mg single dose); Yuzpe regimen: Levonorgestrel (0.5 mg) + Ethinylestradiol (100 µg) × 2 doses (12 hours apart)"],["Oral › Progestin-only pills (mini-pills)","Norethindrone (0.35 mg); Norgestrel (75 µg); Desogestrel (75 µg); Drospirenone (4 mg)"],["Injectable › Progestin-only","Depot medroxyprogesterone acetate (DMPA); Norethisterone enanthate (NET-EN)"],["Injectable › Combined","Medroxyprogesterone acetate (25 mg) + Estradiol cypionate (5 mg); Norethisterone enanthate (50 mg) + Estradiol valerate (5 mg)"],["Transdermal › Combined contraceptive patch","Ethinylestradiol + Norelgestromin; Ethinylestradiol + Gestodene"],["Vaginal › Combined contraceptive ring","Ethinylestradiol + Etonogestrel"],["Implants › Progestin-only","Levonorgestrel implants; Etonogestrel implant"],["Intrauterine › Hormonal system","Levonorgestrel-releasing intrauterine system (LNG-IUS)"]]],
+[3,"Uterine stimulants (oxytocics)","Drugs that stimulate uterine contractions, used to induce labour, control postpartum bleeding or cause abortion.",[["Posterior pituitary hormone","Oxytocin, Desamino-oxytocin"],["Ergot alkaloids","Ergometrine (Ergonovine), Methylergometrine"],["Prostaglandins","PGE2 (Dinoprostone), PGF2α (Dinoprost), 15-methyl PGF2α (Carboprost), Misoprostol + Mifepristone"],["Miscellaneous","Ethacridine, Quinine"]]],
+[3,"Uterine relaxants (tocolytics)","Drugs that relax the uterus to delay premature labour.",[["Adrenergic agonists","Ritodrine, Salbutamol, Terbutaline, Isoxsuprine"],["Calcium channel blockers","Nifedipine (other dihydropyridines)"],["Oxytocin antagonist","Atosiban"],["Miscellaneous","Magnesium sulfate, Progesterone, Nitrates, Halothane"]]],
+
+[4,"Skeletal muscle relaxants","Drugs that reduce skeletal muscle tone or cause paralysis, acting at the neuromuscular junction, directly on muscle, or centrally.",[["Peripherally acting › NM blockers › Nondepolarizing › Long acting","d-Tubocurarine, Pancuronium, Doxacurium, Pipecuronium"],["Peripherally acting › NM blockers › Nondepolarizing › Intermediate acting","Vecuronium, Atracurium, Cisatracurium, Rocuronium, Rapacuronium"],["Peripherally acting › NM blockers › Nondepolarizing › Short acting","Mivacurium"],["Peripherally acting › NM blockers › Depolarizing","Succinylcholine (suxamethonium), Decamethonium"],["Peripherally acting › Directly acting","Dantrolene sodium, Quinine"],["Centrally acting › Mephenesin congeners","Carisoprodol, Chlorzoxazone, Chlormezanone, Methocarbamol"],["Centrally acting › Benzodiazepines","Diazepam, etc."],["Centrally acting › GABA mimetic","Baclofen, Thiocolchicoside"],["Centrally acting › Central α2 agonist","Tizanidine"]]],
+[4,"Local anaesthetics","Drugs that reversibly block nerve conduction, causing loss of sensation in a localised area.",[["Injectable › Benzoic acid esters","Cocaine, Hexylcaine, Meprylcaine, Cyclomethycaine, Piperocaine"],["Injectable › Amino-benzoic acid (PABA) esters","Procaine, Chloroprocaine, Butacaine, Propoxycaine, Tetracaine, Benoxinate"],["Injectable › Intermediate potency and duration (amides)","Lidocaine (Lignocaine), Prilocaine, Mepivacaine, Etidocaine"],["Injectable › High potency, long duration","Tetracaine, Bupivacaine, Ropivacaine, Dibucaine"],["Surface › Soluble","Cocaine, Lidocaine, Tetracaine, Proparacaine, Phenacaine"],["Surface › Insoluble","Benzocaine, Butamben, Butylaminobenzoate, Oxethazaine, Diperodon"]]],
+
+[5,"General anaesthetics","Drugs that produce reversible loss of consciousness and sensation, allowing surgery.",[["Inhalational › Gas","Nitrous oxide"],["Inhalational › Volatile liquids","Ether, Halothane, Isoflurane, Desflurane, Sevoflurane, Methoxyflurane, Enflurane"],["Intravenous › Fast acting","Thiopentone sod., Methohexitone sod., Propofol, Etomidate"],["Intravenous › Slower acting › Benzodiazepines","Diazepam, Lorazepam, Midazolam"],["Intravenous › Slower acting › Dissociative anaesthetic","Ketamine"],["Intravenous › Slower acting › Opioid analgesic","Fentanyl"]]],
+[5,"Preanaesthetic medication drugs","Drugs given before anaesthesia to allay anxiety, reduce secretions, prevent nausea and aspiration, and smooth induction.",[["Sedative-antianxiety drugs","Diazepam, Lorazepam, Promethazine"],["Opioids","Morphine, Pethidine"],["Anticholinergic drugs","Atropine, Hyoscine, Glycopyrrolate"],["Neuroleptics","Chlorpromazine, Triflupromazine, Haloperidol"],["Antiemetics","Metoclopramide, Domperidone, Ondansetron"],["Gastric acid suppressant drugs","Ranitidine, Famotidine, Omeprazole, Pantoprazole"]]],
+[5,"Sedative-hypnotic drugs","CNS depressants that calm (sedate) at low dose and induce sleep (hypnosis) at higher dose.",[["Benzodiazepines › Hypnotic","Diazepam, Flurazepam, Nitrazepam, Alprazolam, Temazepam, Triazolam"],["Benzodiazepines › Antianxiety","Diazepam, Chlordiazepoxide, Oxazepam, Lorazepam, Alprazolam"],["Benzodiazepines › Anticonvulsant","Diazepam, Lorazepam, Clonazepam, Clobazam"],["Barbiturates › Long acting","Phenobarbitone, Mephobarbitone (Methylphenobarbitone)"],["Barbiturates › Intermediate acting","Amobarbital (Amylobarbitone)"],["Barbiturates › Short acting","Butobarbitone, Pentobarbitone, Secobarbital (Quinalbarbitone)"],["Barbiturates › Ultra-short acting","Thiopentone, Methohexitone, Thiamylal"],["Non-benzodiazepines","Zopiclone, Eszopiclone, Zolpidem, Zaleplon"],["Other CNS depressants","Chloral hydrate, Triclophos, Paraldehyde, Glutethimide, Ethchlorvynol, Methaqualone, Meprobamate, Promethazine, Chlorpromazine, Amitriptyline, Morphine"]]],
+[5,"Antiepileptic drugs","Drugs that suppress or prevent seizures by stabilising neuronal membranes or enhancing GABA inhibition.",[["Barbiturate","Phenobarbitone, Metharbital"],["Deoxybarbiturate","Primidone"],["Hydantoin","Phenytoin, Fosphenytoin, Mephenytoin, Ethotoin"],["Oxazolidinedione","Trimethadione, Paramethadione"],["Ureide (acetylurea)","Phenacemide"],["Iminostilbene","Carbamazepine, Oxcarbazepine"],["Succinimide","Ethosuximide, Phensuximide, Methsuximide"],["Aliphatic carboxylic acid","Valproate sod. (Valproic acid), Divalproex"],["Benzodiazepines","Clonazepam, Diazepam, Lorazepam, Clobazam"],["Phenyltriazine","Lamotrigine"],["Cyclic GABA analogues","Gabapentin, Pregabalin"],["Newer drugs","Topiramate, Zonisamide, Levetiracetam, Vigabatrin, Tiagabine, Lacosamide, Felbamate"]]],
+[5,"Antiparkinsonian drugs","Drugs that restore the dopamine-acetylcholine balance in the basal ganglia to relieve parkinsonism.",[["Dopaminergic system › Dopamine precursor","Levodopa"],["Dopaminergic system › Peripheral decarboxylase inhibitors","Carbidopa, Benserazide"],["Dopaminergic system › Dopaminergic agonists","Bromocriptine, Ropinirole, Pramipexole"],["Dopaminergic system › MAO-B inhibitors","Selegiline, Rasagiline"],["Dopaminergic system › COMT inhibitors","Entacapone, Tolcapone"],["Dopaminergic system › Glutamate (NMDA) agonist (dopamine facilitator)","Amantadine"],["Cholinergic system › Central anticholinergics","Trihexyphenidyl, Procyclidine, Biperiden"],["Cholinergic system › Antihistaminics","Orphenadrine, Promethazine"]]],
+[5,"Antipsychotic drugs (neuroleptics)","Drugs that control psychosis, mainly by blocking dopamine D2 receptors; atypical agents also block 5-HT2.",[["Phenothiazines › Aliphatic side chain","Chlorpromazine, Triflupromazine"],["Phenothiazines › Piperidine side chain","Thioridazine, Piperacetazine"],["Phenothiazines › Piperazine side chain","Trifluoperazine, Fluphenazine"],["Butyrophenones","Haloperidol, Trifluperidol, Penfluridol, Droperidol"],["Thioxanthenes","Flupenthixol, Chlorprothixene, Thiothixene"],["Other heterocyclic compounds","Pimozide, Loxapine, Molindone"],["Atypical antipsychotics","Clozapine, Risperidone, Olanzapine, Quetiapine, Aripiprazole, Ziprasidone, Amisulpiride, Zotepine"]]],
+[5,"Drugs for mania and bipolar disorder","Mood stabilisers that control mania and prevent mood swings of bipolar disorder.",[["Lithium","Lithium carbonate"],["Anticonvulsants","Sodium valproate, Carbamazepine, Lamotrigine"],["Atypical antipsychotics","Olanzapine, Risperidone, Quetiapine, Aripiprazole"]]],
+[5,"Hallucinogens (psychotomimetics, psychedelics, psychodysleptics)","Substances that distort perception, mood and thought; they have no therapeutic use and are drugs of abuse.",[["Indole alkylamines","Lysergic acid diethylamide (LSD), Lysergic acid amide, Psilocybin, Harmine, Dimethyl tryptamine"],["Phenylalkylamines","Mescaline, Ecstasy (Methylene dioxymethamphetamine), YABA (Methamphetamine + methylhexanamine)"],["Arylcyclohexylamine","Phencyclidine"],["Cannabinoids","Tetrahydrocannabinol (Δ9 THC)"]]],
+[5,"Antidepressants","Drugs that elevate mood in depression, usually by raising synaptic serotonin and/or noradrenaline.",[["Reversible inhibitors of MAO-A (RIMAs)","Moclobemide, Clorgyline"],["Selective serotonin reuptake inhibitors (SSRIs)","Fluoxetine, Fluvoxamine, Paroxetine, Sertraline, Citalopram, Escitalopram, Dapoxetine"],["Tricyclics (TCAs) › NA + 5-HT reuptake inhibitors","Imipramine, Amitriptyline, Trimipramine, Doxepin, Dothiepin, Clomipramine"],["Tricyclics (TCAs) › Predominantly NA reuptake inhibitors","Desipramine, Nortriptyline, Amoxapine, Reboxetine"],["Serotonin and noradrenaline reuptake inhibitors (SNRIs)","Venlafaxine, Duloxetine"],["Atypical antidepressants","Trazodone, Mianserin, Mirtazapine, Bupropion, Tianeptine, Amineptine, Atomoxetine"]]],
+[5,"Antianxiety drugs","Anxiolytics that relieve anxiety with less sedation than hypnotics.",[["Benzodiazepines","Diazepam, Oxazepam, Lorazepam, Chlordiazepoxide, Alprazolam"],["Azapirones","Buspirone, Gepirone, Ispapirone"],["Sedative-antihistaminic","Hydroxyzine"],["β-adrenergic blocker","Propranolol"]]],
+[5,"Opioid analgesics and antagonists","Drugs acting on opioid receptors to relieve pain; antagonists reverse their effects.",[["Opioid µ receptor agonists › Natural opium alkaloids","Morphine, Codeine"],["Opioid µ receptor agonists › Semisynthetic opioids","Diacetylmorphine (Heroin), Pholcodine, Ethylmorphine"],["Opioid µ receptor agonists › Synthetic opioids","Pethidine (Meperidine), Anileridine, Methadone, Fentanyl, Dextropropoxyphene, Tramadol"],["Opioid µ receptor agonists › Morphinan","Levorphanol"],["Complex action › Agonist-antagonists (κ analgesics)","Nalorphine, Levallorphan, Pentazocine, Butorphanol"],["Complex action › Partial µ agonist + κ antagonist","Buprenorphine"],["Pure opioid antagonists","Naloxone, Naltrexone, Nalmefene"]]],
+[5,"CNS stimulants","Drugs that excite the central nervous system, from convulsants to psychostimulants.",[["Convulsants","Strychnine, Picrotoxin, Bicuculline, Pentylenetetrazole"],["Analeptic","Doxapram"],["Psychostimulants","Amphetamines, Methyl phenidate, Atomoxetine, Modafinil, Armodafinil, Pemoline, Cocaine, Caffeine"]]],
+[5,"Cognition enhancers (cerebroactive drugs)","Drugs used to improve memory and cognition, mainly in dementia.",[["Cholinergic activators","Rivastigmine, Donepezil, Galantamine, Tacrine"],["Glutamate (NMDA) antagonist","Memantine"],["Miscellaneous drugs","Piracetam, Pyritinol (Pyrithioxine), Dihydroergotoxine (Codergocrine), Citicoline, Piribedil, Ginkgo biloba"]]],
+
+[6,"Antihypertensive drugs","Drugs that lower elevated blood pressure through diuresis, vasodilation, renin-angiotensin inhibition, sympathetic blockade or calcium channel blockade.",[["Diuretics › Thiazides","Hydrochlorothiazide, Chlorthalidone, Indapamide"],["Diuretics › High ceiling","Furosemide (others)"],["Diuretics › Pot. sparing","Spironolactone, Eplerenone, Amiloride"],["Renin-angiotensin inhibitors › ACE inhibitors","Captopril, Enalapril, Lisinopril, Perindopril, Ramipril, Fosinopril, Quinapril, Trandolapril, Benazepril"],["Renin-angiotensin inhibitors › Angiotensin (AT1) receptor blockers","Losartan, Candesartan, Valsartan, Telmisartan, Irbesartan, Olmesartan"],["Renin-angiotensin inhibitors › Direct renin inhibitor","Aliskiren"],["Sympathetic inhibitors › β-adrenergic blockers","Propranolol, Metoprolol, Atenolol (others)"],["Sympathetic inhibitors › α+β adrenergic blockers","Labetalol, Carvedilol"],["Sympathetic inhibitors › α-adrenergic blockers","Prazosin, Terazosin, Doxazosin, Phentolamine, Phenoxybenzamine"],["Sympathetic inhibitors › Central sympatholytics","Clonidine, Methyldopa, Guanabenz"],["Sympathetic inhibitors › Adrenergic neuron blockers","Guanethidine, Reserpine"],["Calcium channel blockers › Phenylalkylamine","Verapamil"],["Calcium channel blockers › Benzothiazepine","Diltiazem"],["Calcium channel blockers › Dihydropyridines","Nifedipine, Felodipine, Amlodipine, Nitrendipine, Nicardipine, Nimodipine, Lacidipine, Lercanidipine, Benidipine"],["Vasodilators › Arteriolar dilator","Hydralazine, Minoxidil, Diazoxide"],["Vasodilators › Arteriolar + venodilator","Nitroprusside sod."]]],
+[6,"Antianginal drugs","Drugs that relieve or prevent angina by reducing myocardial oxygen demand or improving supply.",[["Nitrates › Short acting","Glyceryl trinitrate, Isosorbide dinitrate (sublingual)"],["Nitrates › Long acting","Isosorbide dinitrate (oral), Isosorbide mononitrate, Erythritol tetranitrate, Pentaerythritol tetranitrate"],["β-blockers","Propranolol, Metoprolol, Atenolol (others)"],["Calcium channel blockers","Verapamil, Diltiazem, Amlodipine, Nitrendipine (others)"],["Calcium channel blockers › Diarylaminopropylamine ether","Bepridil"],["Pot. channel opener","Nicorandil"],["Other antianginal drugs","Trimetazidine, Ranolazine, Ivabradine, Oxyphedrine, Dipyridamole"]]],
+[6,"Drugs for peripheral vascular diseases","Drugs that improve blood flow in occlusive or spastic peripheral arterial disease.",[["Rheological agent","Pentoxiphylline (Oxpentifylline)"],["Phosphodiesterase-3 inhibitor","Cilostazol"],["Antiplatelet drugs","Aspirin, Clopidogrel, Ticlopidine"],["Antioxidants","Vitamin E"],["Vasodilators › Direct acting","Cyclandelate, Xanthinol nicotinate"],["Vasodilators › β-adrenergic agonists","Isoxsuprine"],["Vasodilators › α-adrenergic blockers","Prazosin, Phenoxybenzamine"],["Vasodilators › Calcium channel blockers","Nifedipine, Nitrendipine"],["Vasodilators › Prostacyclin","Prostacyclin (PGI2)"]]],
+[6,"Drugs for congestive heart failure","Drugs that improve cardiac output and relieve congestion, and reduce harmful neurohormonal activation in heart failure.",[["Inotropic drugs › Cardiac glycosides","Digoxin, Digitoxin, Ouabain"],["Inotropic drugs › Sympathomimetics","Dobutamine, Dopamine"],["Inotropic drugs › PDE 3 inhibitors","Inamrinone, Milrinone"],["Diuretics › High ceiling","Furosemide, Bumetanide"],["Diuretics › Thiazide like","Hydrochlorothiazide, Metolazone, Xipamide"],["Renin-angiotensin inhibitors › ACE inhibitors","Enalapril, Ramipril (others)"],["Renin-angiotensin inhibitors › Angiotensin AT1 receptor blockers","Losartan, Candesartan (others)"],["Aldosterone antagonists","Spironolactone, Eplerenone"],["β-adrenergic blockers","Metoprolol, Bisoprolol, Nebivolol, Carvedilol"],["Vasodilators › Venodilators","Glyceryl trinitrate, Isosorbide dinitrate"],["Vasodilators › Arteriolar dilator","Hydralazine"],["Vasodilators › Arteriolar + venodilator","Sod. nitroprusside"],["Natriuretic peptide (recombinant BNP)","Nesiritide"]]],
+[6,"Antiarrhythmic drugs","Drugs that correct abnormal cardiac rhythm (Vaughan-Williams classes I to IV). PSVT = paroxysmal supraventricular tachycardia.",[["Class I: Membrane stabilizing › (A) Moderately decrease dv/dt of 0 phase","Quinidine, Procainamide, Disopyramide"],["Class I: Membrane stabilizing › (B) Little decrease in dv/dt of 0 phase","Lidocaine, Mexiletine, Tocainide"],["Class I: Membrane stabilizing › (C) Marked decrease in dv/dt of 0 phase","Propafenone, Flecainide, Lorcainide"],["Class II: Antiadrenergic agents","Propranolol, Sotalol (class III property as well), Esmolol"],["Class III: Agents widening action potential","Amiodarone, Dronedarone, Dofetilide, Ibutilide"],["Class IV: Calcium channel blockers","Verapamil, Diltiazem"],["Drugs for PSVT","Adenosine, Digoxin"]]],
+
+[7,"Diuretics","Drugs that increase urine output by inhibiting renal tubular reabsorption of Na+ and water.",[["High ceiling (inhibitors of Na+-K+-2Cl– cotransport)","Furosemide (Frusemide), Bumetanide, Torasemide, Ethacrynic acid"],["Medium efficacy › Benzothiadiazines","Hydrochlorothiazide, Hydroflumethiazide, Benzthiazide, Cyclothiazide"],["Medium efficacy › Thiazide-like","Chlorthalidone, Metolazone, Xipamide, Indapamide, Clopamide"],["Weak/adjunctive › Carbonic anhydrase inhibitor","Acetazolamide, Methazolamide, Dichlorphenamide"],["Weak/adjunctive › Osmotic diuretic","Mannitol, Isosorbide, Glycerol"],["Weak/adjunctive › Potassium sparing › Aldosterone antagonists","Spironolactone, Eplerenone"],["Weak/adjunctive › Potassium sparing › Renal epithelial Na+ channel inhibitors","Amiloride, Triamterene"]]],
+[7,"Antidiuretics","Drugs that reduce urine volume, used in diabetes insipidus.",[["Antidiuretic hormone and its analogues","Vasopressin, Desmopressin, Lypressin, Terlipressin"],["Natriuretics","Thiazides, Amiloride"],["Miscellaneous","Carbamazepine, Chlorpropamide, Indomethacin"]]],
+
+[8,"Haematinics","Substances needed to form blood, used to treat anaemias.",[["Iron › Oral iron","Ferrous sulfate, Ferrous fumarate, Ferrous gluconate, Ferrous succinate, Ferrous aminoate, Ferric ammonium citrate, Ferric hydroxy polymaltose, Carbonyl iron, Iron-cal. complex"],["Iron › Parenteral iron","Iron-dextran, Iron-sorbitol-citric acid, Ferrous sucrose, Ferric carboxymaltose"],["Maturation factors › Vitamin B12","Cyanocobalamin, Hydroxocobalamin, Methylcobalamin"],["Maturation factors › Folic acid","Folinic acid (leucovorin, citrovorum factor)"],["Adjuvant haematinics","Copper, Pyridoxine, Riboflavin"]]],
+[8,"Coagulants","Drugs that promote blood clotting and control bleeding.",[["Vitamin K","K1: Phytonadione (Phylloquinone); K3: Menadione, Acetomenaphthone, Menadione sod. bisulfite, Menadione sod. diphosphate"],["Miscellaneous","Fibrinogen (human), Antihaemophilic factor, Desmopressin, Adrenochrome monosemicarbazone, Ethamsylate, Rutin"]]],
+[8,"Anticoagulants","Drugs that prevent clot formation by inhibiting clotting factors or thrombin.",[["Parenteral › Indirect thrombin inhibitors","Heparin (unfractionated), Low molecular weight heparins (Enoxaparin, Reviparin, Nadroparin, Dalteparin, Parnaparin, Ardeparin), Fondaparinux, Danaparoid"],["Parenteral › Direct thrombin inhibitors","Lepirudin, Bivalirudin, Argatroban"],["Oral › Coumarin derivatives","Bishydroxycoumarin (dicumarol), Warfarin sod., Acenocoumarol (Nicoumalone), Ethyl-biscoumacetate"],["Oral › Indanedione derivative","Anisindione"],["Oral › Direct factor Xa inhibitors","Rivaroxaban, Apixaban, Edoxaban, Betrixaban"],["Oral › Direct thrombin inhibitor","Dabigatran etexilate"],["In vitro anticoagulants","Heparin, Sod. edetate, Sod. citrate, Sod. oxalate"]]],
+[8,"Fibrinolytics, antifibrinolytics and antiplatelet drugs","Fibrinolytics dissolve existing clots; antifibrinolytics prevent clot breakdown; antiplatelet drugs stop platelet aggregation.",[["Fibrinolytics (thrombolytics)","Streptokinase, Urokinase, Alteplase (rt-PA), Reteplase, Tenecteplase"],["Antifibrinolytics (antithrombolytics)","Epsilon amino-caproic acid (EACA), Tranexamic acid"],["Antiplatelet › Thromboxane synthesis inhibitor","Aspirin"],["Antiplatelet › Platelet cAMP enhancer","Dipyridamole"],["Antiplatelet › P2Y12 receptor blockers","Ticlopidine, Clopidogrel, Prasugrel"],["Antiplatelet › GP IIb/IIIa antagonists","Abciximab, Eptifibatide, Tirofiban"]]],
+[8,"Hypolipidaemic drugs","Drugs that lower plasma cholesterol and/or triglycerides.",[["HMG-CoA reductase inhibitors (Statins)","Lovastatin, Simvastatin, Pravastatin, Atorvastatin, Rosuvastatin, Pitavastatin"],["Lipoprotein lipase activators (PPARα activators: Fibrates)","Clofibrate, Gemfibrozil, Bezafibrate, Fenofibrate"],["Bile acid sequestrants","Cholestyramine, Colestipol"],["Sterol absorption inhibitor","Ezetimibe"],["Lipolysis and triglyceride synthesis inhibitor","Nicotinic acid"],["PCSK9 inhibitor monoclonal antibodies","Evolocumab, Alirocumab"],["PCSK9-synthesis inhibitor (siRNA)","Inclisiran"],["ATP-citrate lyase inhibitor","Bempedoic acid"],["ANGPTL3 inhibitor monoclonal antibody","Evinacumab"],["Omega-3 fatty acid (triglyceride lowering)","Icosapent ethyl"]]],
+
+[8,"Plasma expanders","High molecular weight colloids that, when infused, exert oncotic pressure and hold fluid in the vessels; used to correct hypovolaemia. They do not carry oxygen.",[["Natural colloid","Human albumin"],["Polysaccharide","Dextran 70, Dextran 40"],["Gelatin polymer","Polygeline (degraded gelatin polymer)"],["Starch","Hydroxyethyl starch (Hetastarch)"],["Synthetic polymer","Polyvinyl pyrrolidone (PVP)"]],1],
+
+[9,"Drugs for peptic ulcer","Agents that reduce gastric acid, neutralise it, protect the mucosa, or eradicate H. pylori.",[["Gastric acid secretion inhibitors › H2 antihistamines","Cimetidine, Ranitidine, Famotidine, Roxatidine"],["Gastric acid secretion inhibitors › Proton pump inhibitors","Omeprazole, Esomeprazole, Pantoprazole, Lansoprazole, Rabeprazole, Dexrabeprazole"],["Gastric acid secretion inhibitors › Anticholinergics","Pirenzepine, Propantheline, Oxyphenonium"],["Gastric acid secretion inhibitors › Prostaglandin analogue","Misoprostol"],["Antacids › Systemic","Sod. bicarbonate, Sod. citrate"],["Antacids › Nonsystemic","Mag. hydroxide, Mag. trisilicate, Alumin. hydroxide, Magaldrate, Cal. carbonate"],["Ulcer protectives","Sucralfate, Colloidal bismuth subcitrate (CBS)"],["Anti H. pylori drugs","Amoxicillin, Clarithromycin, Metronidazole, Tinidazole, Tetracycline, CBS"]]],
+[9,"Antiemetics","Drugs that prevent or relieve nausea and vomiting.",[["Anticholinergics","Hyoscine, Dicyclomine"],["Neuroleptics (D2 blockers)","Chlorpromazine, Triflupromazine, Prochlorperazine (others)"],["Prokinetic drugs","Metoclopramide, Domperidone, Cisapride, Mosapride, Itopride"],["NK1 receptor antagonists","Aprepitant, Fosaprepitant"],["H1 antihistaminics","Promethazine, Diphenhydramine, Dimenhydrinate, Doxylamine, Meclozine (Meclizine)"],["5-HT3 antagonists","Ondansetron, Granisetron, Palonosetron, Ramosetron"],["Adjuvant antiemetics","Dexamethasone, Benzodiazepines, Dronabinol, Nabilone"]]],
+[9,"Laxatives (purgatives, cathartics)","Agents that promote evacuation of the bowels.",[["Bulk forming agents","Dietary fibre: bran, Psyllium (plantago), Ispaghula, Methyl cellulose"],["Stool softener","Docusates (DOSS), Liquid paraffin"],["Osmotic purgatives","Mag. sulfate, Mag. hydroxide, Sod. sulfate, Sod. phosphate, Sod. pot. tartrate, Lactulose"],["Stimulant › Diphenylmethanes","Phenolphthalein, Bisacodyl, Sod. picosulfate"],["Stimulant › Anthraquinones (emodins)","Senna, Cascara sagrada"],["Stimulant › 5-HT4 agonist","Prucalopride"],["Stimulant › Fixed oil","Castor oil"]]],
+[9,"Drugs for diarrhoea","Drugs that treat the cause of diarrhoea or reduce stool frequency, secretion and motility.",[["Antimicrobial drugs","Norfloxacin, Ciprofloxacin, Rifaximin, Cotrimoxazole, Ampicillin, Tetracycline, Erythromycin, Metronidazole"],["Probiotics","Lactobacillus sp., Bifidobacterium bifidum, Strep. faecalis, Enterococcus sp., Bacillus clausii, Saccharomyces boulardii"],["Nonspecific › Absorbants/adsorbants","Ispaghula, Methylcellulose, Kaolin, Pectin"],["Nonspecific › Antisecretory drugs","Racecadotril, Bismuth subsalicylate, Anticholinergics, Octreotide"],["Nonspecific › Antimotility drugs","Codeine, Diphenoxylate, Loperamide"],["Inflammatory bowel disease › 5-ASA compounds","Sulfasalazine, Mesalazine, Balsalazide, Olsalazine"],["Inflammatory bowel disease › Glucocorticoids","Prednisolone, Hydrocortisone (enema)"],["Inflammatory bowel disease › Immunosuppressants","Azathioprine, Methotrexate, Cyclosporine, Infliximab"]]],
+
+[10,"Antibacterial drugs (by mechanism of action)","Drugs that kill or inhibit bacteria, grouped by the bacterial process they disrupt.",[["Inhibit cell wall synthesis","Penicillins, Cephalosporins, Carbapenems, Monobactams, Vancomycin, Cycloserine, Bacitracin"],["Cause leakage from cell membranes","Polymyxin, Colistin, Bacitracin, Amphotericin B"],["Inhibit protein synthesis","Tetracyclines, Chloramphenicol, Erythromycin (other macrolides), Clindamycin, Linezolid"],["Cause misreading of m-RNA → affect permeability","Aminoglycosides: Streptomycin, Gentamicin, others"],["Inhibit DNA gyrase","Ciprofloxacin (other fluoroquinolones)"],["Interfere with DNA function","Rifampin"],["Interfere with intermediary metabolism","Sulfonamides, Sulfones, Trimethoprim, Pyrimethamine, Para amino-salicylic acid, Metronidazole"]]],
+[10,"Sulfonamides","Synthetic antibacterials that block folate synthesis, graded by duration of action.",[["Short acting","Sulfadiazine, Sulfamethizole, Sulfisoxazole"],["Intermediate acting","Sulfamethoxazole"],["Long acting","Sulfadoxine, Sulfamethopyrazine"],["Special purpose","Sulfacetamide sod., Sulfasalazine, Silver sulfadiazine, Mafenide, Sulfapyridine"]]],
+[10,"Quinolone antimicrobials","Synthetic antibacterials that inhibit bacterial DNA gyrase.",[["Nonfluorinated quinolone","Nalidixic acid"],["Fluoroquinolones › First generation","Norfloxacin, Ciprofloxacin, Ofloxacin, Pefloxacin, Enoxacin"],["Fluoroquinolones › Second generation","Levofloxacin, Moxifloxacin, Gatifloxacin, Gemifloxacin, Prulifloxacin, Lomefloxacin, Sparfloxacin"]]],
+[10,"Penicillins","β-lactam antibiotics that inhibit bacterial cell wall synthesis.",[["Natural penicillin","Benzyl penicillin (Penicillin G)"],["Semisynthetic › Acid-resistant alternative to penicillin G","Phenoxymethyl penicillin (Penicillin V)"],["Semisynthetic › Penicillinase resistant","Methicillin, Cloxacillin, Dicloxacillin"],["Semisynthetic › Extended spectrum › Aminopenicillins","Ampicillin, Bacampicillin, Amoxicillin"],["Semisynthetic › Extended spectrum › Carboxypenicillin","Carbenicillin"],["Semisynthetic › Extended spectrum › Ureidopenicillins","Piperacillin, Mezlocillin"],["β-lactamase inhibitors","Clavulanic acid, Sulbactam, Tazobactam"]]],
+[10,"Cephalosporins","β-lactam antibiotics classified into generations; later generations generally have broader Gram-negative activity.",[["First generation › Oral","Cephalexin, Cefadroxil"],["First generation › Parenteral","Cefazolin"],["Second generation › Oral","Cefaclor, Cefuroxime axetil, Cefprozil"],["Second generation › Parenteral","Cefuroxime, Cefoxitin"],["Third generation › Oral","Cefixime, Cefpodoxime proxetil, Cefdinir, Ceftibuten, Ceftamet pivoxil"],["Third generation › Parenteral","Cefotaxime, Ceftriaxone, Ceftizoxime, Ceftazidime, Cefoperazone"],["Fourth generation › Parenteral","Cefepime, Cefpirome"]]],
+[10,"Monobactams","β-lactam antibiotics with a single (monocyclic) ring; active only against aerobic Gram-negative bacilli.",[["Monobactam","Aztreonam"]],1],
+[10,"Carbapenems","β-lactam antibiotics with the broadest antibacterial spectrum, reserved for serious or resistant infections.",[["Carbapenems","Imipenem (with cilastatin), Meropenem, Ertapenem, Doripenem"]],1],
+[10,"Aminoglycoside antibiotics","Bactericidal antibiotics that bind the 30S ribosome and cause misreading of m-RNA; mainly active against aerobic Gram-negative bacilli.",[["Systemic (parenteral)","Streptomycin, Gentamicin, Kanamycin, Amikacin, Sisomicin, Netilmicin, Tobramycin"],["Mainly topical / oral","Neomycin, Framycetin, Paromomycin"]],1],
+[10,"Tetracyclines","Broad-spectrum bacteriostatic antibiotics that inhibit protein synthesis at the 30S ribosome.",[["Short acting","Tetracycline, Oxytetracycline, Chlortetracycline"],["Intermediate acting","Demeclocycline"],["Long acting","Doxycycline, Minocycline"],["Glycylcycline","Tigecycline"]],1],
+[10,"Chloramphenicol","Broad-spectrum bacteriostatic antibiotic (nitrobenzene derivative) that inhibits protein synthesis at the 50S ribosome.",[["Amphenicols","Chloramphenicol, Thiamphenicol"]],1],
+[10,"Macrolide antibiotics","Antibiotics with a large lactone ring that inhibit protein synthesis at the 50S ribosome; used for respiratory, skin and atypical infections.",[["Macrolides","Erythromycin, Roxithromycin, Clarithromycin, Azithromycin, Spiramycin"],["Ketolide","Telithromycin"]],1],
+[10,"Lincosamide antibiotics","50S ribosome inhibitors with good activity against Gram-positive cocci and anaerobes.",[["Lincosamides","Lincomycin, Clindamycin"]],1],
+[10,"Aminocyclitol antibiotic","Ribosome-inhibiting antibiotic related to the aminoglycosides, used mainly for gonorrhoea.",[["Aminocyclitol","Spectinomycin"]],1],
+[10,"Glycopeptide antibiotics","Antibiotics that block cell wall synthesis by binding peptidoglycan precursors; used against resistant Gram-positive bacteria such as MRSA.",[["Glycopeptides","Vancomycin, Teicoplanin"]],1],
+[10,"Oxazolidinone antibiotics","Synthetic antibiotics that block initiation of protein synthesis; active against resistant Gram-positive bacteria.",[["Oxazolidinones","Linezolid, Tedizolid"]],1],
+[10,"Polypeptide antibiotics","Peptide antibiotics that act on bacterial cell membranes; mostly used topically or for resistant Gram-negative infections.",[["Polymyxins","Polymyxin B, Colistin"],["Others","Bacitracin, Tyrothricin"]],1],
+[10,"Urinary antiseptics","Drugs that reach high concentration in urine and act as antibacterials only in the urinary tract.",[["Nitrofuran derivative","Nitrofurantoin"],["Formaldehyde-releasing","Methenamine (hexamine) mandelate, Methenamine hippurate"],["Quinolone","Nalidixic acid"]],1],
+[10,"Antitubercular and antileprotic drugs","Drugs used in combination to treat tuberculosis or leprosy and prevent resistance.",[["First line drugs","Isoniazid, Rifampin, Pyrazinamide, Ethambutol, Streptomycin"],["Second line › Fluoroquinolones","Ofloxacin, Levofloxacin, Moxifloxacin, Ciprofloxacin"],["Second line › Other oral drugs","Ethionamide, Prothionamide, Cycloserine, Terizidone, Para-aminosalicylic acid (PAS), Rifabutin, Thiacetazone"],["Second line › Injectable drugs","Kanamycin, Amikacin, Capreomycin"],["Alternative › Group I: First line oral","Isoniazid, Rifampin, Pyrazinamide, Ethambutol"],["Alternative › Group II: Injectable","Streptomycin, Kanamycin, Amikacin, Capreomycin"],["Alternative › Group III: Fluoroquinolones","Ofloxacin, Levofloxacin, Moxifloxacin, Ciprofloxacin"],["Alternative › Group IV: Second line oral","Ethionamide, Prothionamide, Cycloserine, Terizidone, Para amino-salicylic acid"],["Alternative › Group V: Unclear efficacy","Thiacetazone, Clarithromycin, Clofazimine, Linezolid"],["Antileprotic › Sulfone","Dapsone"],["Antileprotic › Phenazine derivative","Clofazimine"],["Antileprotic › Antitubercular drugs","Rifampin, Ethionamide"],["Antileprotic › Other antibiotics","Ofloxacin, Moxifloxacin, Minocycline, Clarithromycin"]]],
+
+[11,"Antifungal drugs","Drugs that treat superficial and systemic fungal infections.",[["Antibiotics › Polyenes","Amphotericin B, Nystatin, Hamycin"],["Antibiotics › Echinocandins","Caspofungin, Micafungin, Anidulafungin"],["Antibiotics › Heterocyclic benzofuran","Griseofulvin"],["Antimetabolite","Flucytosine"],["Azoles › Imidazoles › Topical","Clotrimazole, Econazole, Miconazole, Oxiconazole, Butoconazole, Tioconazole"],["Azoles › Imidazoles › Systemic","Ketoconazole"],["Azoles › Triazoles","Fluconazole, Itraconazole, Voriconazole, Posaconazole, Terconazole"],["Allylamine","Terbinafine, Naftifine"],["Topical agents","Tolnaftate, Undecylenic acid, Benzoic acid, Ciclopirox olamine, Butenafine, Quiniodochlor, Sod. thiosulfate"]]],
+[11,"Antiviral drugs (non-retroviral)","Drugs that inhibit replication of herpes, influenza, hepatitis and coronaviruses.",[["Anti-herpes virus drugs","Idoxuridine, Trifluridine, Acyclovir, Valacyclovir, Famciclovir, Ganciclovir, Valganciclovir, Cidofovir, Foscarnet, Fomivirsen"],["Anti-influenza virus drugs","Amantadine, Rimantadine, Oseltamivir, Zanamivir"],["Anti-hepatitis virus › For hepatitis B","Lamivudine, Adefovir dipivoxil, Tenofovir"],["Anti-hepatitis virus › For hepatitis C","Ribavirin, Interferon α"],["Anti-coronavirus (Covid-19) drugs › Oral protease inhibitor combination","Nirmatrelvir + Ritonavir (Paxlovid)"],["Anti-coronavirus (Covid-19) drugs › Oral RNA polymerase inhibitor (mutagen)","Molnupiravir"],["Anti-coronavirus (Covid-19) drugs › Parenteral RNA polymerase inhibitor","Remdesivir"],["Anti-coronavirus (Covid-19) drugs › Monoclonal antibodies (pre-exposure prophylaxis)","Tixagevimab + Cilgavimab (Evusheld)"]]],
+[11,"Antiretrovirus drugs","Drugs that block steps in the HIV life cycle; used in combination.",[["Nucleoside reverse transcriptase inhibitors (NRTIs)","Zidovudine, Didanosine, Stavudine, Zalcitabine, Lamivudine, Abacavir, Emtricitabine, Tenofovir"],["Non-nucleoside reverse transcriptase inhibitors (NNRTIs)","Nevirapine, Efavirenz, Delavirdine, Loviride"],["Protease inhibitors (PIs)","Ritonavir, Atazanavir, Indinavir, Nelfinavir, Saquinavir, Amprenavir, Lopinavir"],["Entry inhibitor","Enfuvirtide"],["CCR-5 receptor inhibitor","Maraviroc"],["Integrase inhibitor","Raltegravir"]]],
+[11,"Antimalarial drugs","Drugs that prevent or treat malaria by acting on different stages of the Plasmodium life cycle.",[["4-Aminoquinolines","Chloroquine, Amodiaquine, Piperaquine"],["Quinoline-methanol","Mefloquine"],["Cinchona alkaloid","Quinine, Quinidine"],["Biguanide","Proguanil (Chloroguanide), Cycloguanil"],["Diaminopyrimidine","Pyrimethamine"],["Acridine","Quinacrine (Mepacrine)"],["8-Aminoquinolines","Primaquine, Pamaquine, Tafenoquine"],["Sulfonamide/Sulfone","Sulfadoxine, Sulfamethopyrazine, Dapsone"],["Antibiotics","Doxycycline, Clindamycin"],["Sesquiterpine-lactones","Artesunate, Artemether, Arteether, Arterolane"],["Amino-alcohols","Halofantrine, Lumefantrine"],["Naphthoquinone","Atovaquone"],["Naphthyridine","Pyronaridine"]]],
+[11,"Antiamoebic drugs","Drugs that treat amoebiasis in the gut lumen and in tissues.",[["Tissue amoebicides › Intestinal + extraintestinal › Nitroimidazoles","Metronidazole, Tinidazole, Secnidazole, Ornidazole, Satranidazole"],["Tissue amoebicides › Intestinal + extraintestinal › Alkaloid","Emetine, Dehydroemetine"],["Tissue amoebicides › Extraintestinal only","Chloroquine"],["Luminal amoebicides › Amides","Diloxanide furoate, Nitazoxanide"],["Luminal amoebicides › Antibiotics","Tetracycline, Paromomycin"],["Luminal amoebicides › 8-Hydroxyquinolines","Quiniodochlor (Iodochlorohydroxyquin), Diiodohydroxyquin (Iodoquinol)"]]],
+[11,"Drugs for giardiasis","Drugs that eradicate Giardia lamblia, the flagellate causing giardiasis (diarrhoea and malabsorption).",[["Nitroimidazoles (preferred)","Metronidazole, Tinidazole, Secnidazole"],["Others","Nitazoxanide, Quiniodochlor, Furazolidone, Albendazole"]],1],
+[11,"Drugs for trichomoniasis","Drugs that treat Trichomonas vaginalis infection; both sexual partners should be treated.",[["Nitroimidazoles","Metronidazole, Tinidazole, Secnidazole"],["Local application","Quiniodochlor, Clotrimazole, Natamycin, Povidone iodine"]],1],
+[11,"Drugs for African trypanosomiasis","Drugs that treat sleeping sickness caused by Trypanosoma brucei; choice depends on stage of disease and subspecies.",[["Early (haemolymphatic) stage","Suramin, Pentamidine"],["Late (CNS) stage › Organoarsenical","Melarsoprol"],["Late (CNS) stage › Ornithine decarboxylase inhibitor","Eflornithine"],["Adjunct","Nifurtimox (with eflornithine, for T.b. gambiense)"]],1],
+[11,"Drugs for leishmaniasis","Drugs that treat kala-azar (visceral), cutaneous and mucocutaneous leishmaniasis caused by Leishmania species.",[["Pentavalent antimonials","Sodium stibogluconate, Meglumine antimoniate"],["Antifungals","Amphotericin B (conventional and liposomal), Ketoconazole"],["Others","Miltefosine, Paromomycin, Pentamidine, Allopurinol"]],1],
+[11,"Anthelmintic drugs","Drugs that expel or kill parasitic worms.",[["Roundworm, Hookworm, Pinworm","Albendazole, Mebendazole, Thiabendazole, Pyrantel pamoate, Piperazine, Levamisole"],["Whipworm, Trichinella spiralis","Albendazole, Mebendazole"],["Tapeworms","Praziquantel, Niclosamide, Albendazole"],["Schistosomiasis","Praziquantel, Oxamniquine"],["Hydatid disease","Albendazole, Mebendazole"],["Threadworm","Ivermectin, Albendazole"],["Filariasis","Diethylcarbamazine, Ivermectin, Albendazole"]]],
+
+[12,"Anticancer drugs: cytotoxic","Drugs that kill or slow the growth of rapidly dividing cancer cells by damaging DNA or blocking cell division.",[["Alkylating agents › Nitrogen mustards","Mechlorethamine, Cyclophosphamide, Ifosphamide, Chlorambucil, Melphalan"],["Alkylating agents › Ethylenimine","Thiotepa"],["Alkylating agents › Alkylsulfonate","Busulfan"],["Alkylating agents › Nitrosoureas","Carmustine, Lomustine"],["Alkylating agents › Triazine","Dacarbazine, Temozolomide"],["Alkylating agents › Methyl hydrazine","Procarbazine"],["Platinum coordination complexes","Cisplatin, Carboplatin, Oxaliplatin"],["Antimetabolites › Folate antagonists","Methotrexate, Pemetrexed"],["Antimetabolites › Purine antagonists","6-Mercaptopurine, 6-Thioguanine, Azathioprine, Fludarabine"],["Antimetabolites › Pyrimidine antagonists","5-Fluorouracil, Floxuridine, Capecitabine, Cytarabine"],["Microtubule damaging › Vinca alkaloids","Vincristine (oncovin), Vinblastine, Vinorelbine"],["Microtubule damaging › Taxanes","Paclitaxel, Docetaxel"],["Microtubule damaging › Other","Estramustine"],["Topoisomerase-2 inhibitor","Etoposide"],["Topoisomerase-1 inhibitors","Topotecan, Irinotecan"],["Antibiotics","Actinomycin D, Doxorubicin, Daunorubicin, Epirubicin, Mitoxantrone, Bleomycins, Mitomycin C"],["Miscellaneous","Hydroxyurea, L-Asparaginase, Tretinoin, Arsenic trioxide, Mitotane"]]],
+[12,"Anticancer drugs: targeted and hormonal","Targeted drugs act on molecules specific to cancer cells or harness the immune system against them; hormonal drugs deprive hormone-dependent tumours of their stimulus.",[["Targeted › Tyrosine protein kinase inhibitors","Imatinib, Nilotinib"],["Targeted › EGF receptor inhibitors","Gefitinib, Erlotinib, Cetuximab"],["Targeted › Angiogenesis inhibitors","Sunitinib, Bevacizumab"],["Targeted › Proteasome inhibitor","Bortezomib"],["Targeted › Monoclonal antibody","Rituximab"],["Targeted › Immune checkpoint inhibitors (PD-1)","Pembrolizumab, Nivolumab, Cemiplimab"],["Targeted › Immune checkpoint inhibitors (PD-L1)","Atezolizumab, Durvalumab, Avelumab"],["Targeted › Immune checkpoint inhibitor (CTLA-4)","Ipilimumab"],["Targeted › Bispecific T-cell engager (BiTE)","Blinatumomab"],["Targeted › CAR-T cell therapies","Tisagenlecleucel, Axicabtagene ciloleucel"],["Hormonal › Glucocorticoids","Prednisolone (others)"],["Hormonal › Estrogens","Ethinyl estradiol, Fosfestrol"],["Hormonal › SERMs","Tamoxifen, Toremifene"],["Hormonal › SER-down regulator","Fulvestrant"],["Hormonal › Aromatase inhibitors","Letrozole, Anastrozole, Exemestane"],["Hormonal › Antiandrogens","Flutamide, Bicalutamide"],["Hormonal › 5α-reductase inhibitors","Finasteride, Dutasteride"],["Hormonal › GnRH analogues","Nafarelin, Leuprorelin, Triptorelin"],["Hormonal › Progestins","Hydroxyprogesterone acetate (others)"]]],
+
+[13,"Immunosuppressant drugs","Drugs that dampen immune responses; used in transplantation and autoimmune disease.",[["Calcineurin inhibitors","Cyclosporine (Ciclosporin), Tacrolimus"],["m-TOR inhibitors","Sirolimus, Everolimus"],["Antiproliferative drugs","Azathioprine, Methotrexate, Cyclophosphamide, Chlorambucil, Mycophenolate mofetil"],["Glucocorticoids","Prednisolone (others)"],["Biological › TNFα inhibitors","Etanercept, Infliximab, Adalimumab"],["Biological › IL-1 receptor antagonist","Anakinra"],["Biological › IL-2 receptor antagonists","Daclizumab, Basiliximab"],["Biological › Anti-CD3 antibody","Muromonab CD3"],["Biological › Polyclonal antibodies","Antithymocyte antibody (ATG), Rho(D) immune globulin"]]],
+[13,"Chelating agents","Drugs that bind heavy metals to form water-soluble, non-toxic complexes that are excreted in urine; used in metal poisoning and overload.",[["Arsenic, gold, mercury","Dimercaprol (BAL), Unithiol (DMPS)"],["Lead","Edetate calcium disodium (CaNa2 EDTA), Succimer (DMSA)"],["Copper (Wilson disease)","Penicillamine, Trientine"],["Iron","Desferrioxamine (Deferoxamine), Deferiprone, Deferasirox"],["Calcium (hypercalcaemia)","Disodium edetate (Na2 EDTA)"]],1],
+[13,"Locally acting drugs on skin and mucous membranes","Topical agents that act at the site of application to protect, soothe, soften, dry, irritate or peel the skin and mucosa.",[["Demulcents","Glycerine, Gum acacia, Liquorice, Starch"],["Emollients","Soft paraffin, Lanolin, Cold cream"],["Protectives and adsorbents","Zinc oxide, Calamine, Talc, Kaolin"],["Astringents","Tannic acid, Alum, Zinc sulfate, Silver nitrate"],["Irritants and counterirritants","Methyl salicylate, Turpentine oil, Camphor, Menthol"],["Keratolytics","Salicylic acid, Resorcinol, Coal tar, Benzoyl peroxide"],["Antipruritics","Calamine, Menthol, Camphor, Crotamiton"],["Sunscreens","PABA, Oxybenzone, Zinc oxide, Titanium dioxide"],["Caustics","Silver nitrate, Podophyllin, Trichloroacetic acid"]],1],
+[13,"Drugs for acne vulgaris","Topical and systemic agents that reduce comedones, sebum and acne bacteria.",[["Topical › Antimicrobials","Benzoylperoxide, Erythromycin, Clindamycin, Nadifloxacin"],["Topical › Retinoids","Tretinoin (all trans-retinoic acid), Adapalene, Tazarotene"],["Topical › Other","Azelaic acid"],["Systemic › Antibiotics","Doxycycline, Minocycline, Erythromycin"],["Systemic › Retinoid","Isotretinoin (13-cis retinoic acid)"]]],
+[13,"Antiseptics and disinfectants","Chemicals that kill or inhibit microbes on living tissue (antiseptics) or on inanimate objects (disinfectants).",[["1. Phenol derivatives","Phenol, Cresol, Hexylresorcinol, Chloroxylenol, Hexachlorophene"],["2. Oxidizing agents","Pot. permangnate, Hydrogen peroxide, Benzoyl peroxide"],["3. Halogens","Iodine, Iodophores, Chlorine, Chlorophores"],["4. Biguanide","Chlorhexidine"],["5. Quaternary ammonium (cationic)","Cetrimide, Benzalkonium chloride (Zephiran), Dequalinium chloride"],["6. Soaps","Soaps of Sod. and Pot."],["7. Alcohols","Ethanol, Isopropanol"],["8. Aldehydes","Formaldehyde, Glutaraldehyde"],["9. Acids","Boric acid, Acetic acid"],["10. Metallic salts","Silver nitrate, Silver sulfadiazine, Mild silver protein, Zinc sulfate, Calamine, Zinc oxide"],["11. Dyes","Gentian violet, Brilliant green, Acriflavine, Proflavine"],["12. Furan derivative","Nitrofurazone"]]],
+[13,"Ectoparasiticides","Drugs that kill parasites living on the body surface, such as scabies mites and lice.",[["Pyrethroid (first choice)","Permethrin"],["Organochlorines","Gamma benzene hexachloride (Lindane), Dicophane (DDT)"],["Other topical drugs","Benzyl benzoate, Crotamiton, Sulfur, Malathion, Spinosad, Benzyl alcohol"],["Oral","Ivermectin"]],1],
+[13,"Vaccines","Preparations that stimulate active immunity against an infectious disease.",[["Killed (inactivated) › Bacterial","Typhoid-paratyphoid (TAB), Vi Typhoid polysaccharide, Cholera, Whooping cough (Pertussis), Meningococcal, Haemophilus influenzae type B, Plague"],["Killed (inactivated) › Viral","Poliomyelitis inactivated (IPV; Salk vaccine), Rabies (Neural tissue), Rabies (chick embryo cell; PCEV), Rabies (Human diploid cell; HDCV), Rabies (Vero cell; PVRV), Influenza, Hepatitis B, Hepatitis A"],["Live attenuated › Bacterial","Bacillus Calmette-Guerin (BCG), Typhoid Ty 21a (oral)"],["Live attenuated › Viral","Poliomyelitis oral vaccine (OPV, Sabin), Mumps, Measles, Rubella, Varicella"],["Toxoids","Tetanus (fluid/adsorbed), Diphtheria (adsorbed)"],["Combined vaccines","Double antigen: Diphtheria toxoid + tetanus toxoid (DT-DA); Triple antigen: DPT; Pentavalent: DPT + Hepatitis B + H. influenzae type B; MMR: Measles + mumps + rubella"],["Subunit, conjugate & polysaccharide","Pneumococcal conjugate (PCV13/PCV15/PCV20), Pneumococcal polysaccharide (PPSV23), HPV (Gardasil 9), Hepatitis B (recombinant), Acellular pertussis (aP), Typhoid conjugate (TCV)"],["mRNA vaccines","Covid-19 mRNA vaccines (Tozinameran/BNT162b2, Elasomeran/mRNA-1273)"],["Viral vector vaccines","Covid-19 adenoviral vector vaccines (ChAdOx1, Ad26.COV2.S)"],["Protein subunit (newer)","Covid-19 recombinant spike protein vaccine (Novavax, NVX-CoV2373), Respiratory syncytial virus (RSV) vaccines (Arexvy, Abrysvo)"]]],
+[13,"Antisera and immune globulins","Preparations that give passive, immediate immunity.",[["Antisera (from horse)","Tetanus antitoxin (ATS), Gas gangrene antitoxin (AGS), Diphtheria antitoxin (ADS), Antirabies serum (ARS), Antisnake venom polyvalent"],["Immune globulins (human)","Normal human gamma globulin, Rho(D) immune globulin, Tetanus immune globulin, Rabies immune globulin, Hepatitis-B immune globulin"]]],
+
+[3,"Drugs for osteoporosis","Agents that reduce bone resorption or stimulate new bone formation to lower fracture risk.",[["Bisphosphonates","Alendronate, Risedronate, Ibandronate, Zoledronic acid"],["RANKL inhibitor (antiresorptive, monoclonal antibody)","Denosumab"],["Selective estrogen receptor modulator","Raloxifene"],["Parathyroid hormone analogues (anabolic)","Teriparatide, Abaloparatide"],["Sclerostin inhibitor (anabolic, monoclonal antibody)","Romosozumab"],["Calcitonin","Salmon calcitonin"],["Adjuvant","Calcium, Vitamin D3 (Cholecalciferol), Calcitriol"]]],
+[3,"Antiobesity drugs","Drugs used as an adjunct to diet and exercise for chronic weight management, acting via gut hormone pathways, lipase inhibition or central appetite suppression.",[["GLP-1 receptor agonists","Liraglutide, Semaglutide (injectable and oral)"],["Dual GIP/GLP-1 receptor agonist","Tirzepatide"],["Pancreatic/gastric lipase inhibitor","Orlistat"],["Sympathomimetic + anticonvulsant combination","Phentermine-topiramate"],["Opioid antagonist + aminoketone combination","Naltrexone-bupropion"]]],
+
+[6,"Drugs for pulmonary arterial hypertension","Vasodilators that act on the endothelin, nitric oxide-cGMP or prostacyclin pathways to reduce pulmonary vascular resistance.",[["Endothelin receptor antagonists","Bosentan, Ambrisentan, Macitentan, Tezosentan"],["Phosphodiesterase-5 inhibitors","Sildenafil, Tadalafil"],["Soluble guanylate cyclase stimulator","Riociguat"],["Prostacyclin analogues/agonists","Epoprostenol, Treprostinil, Iloprost, Selexipag"]]]
+];
+const $=s=>document.querySelector(s),out=$("#out"),qEl=$("#q");
+let sys=-1,q="",open=new Set();
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rx=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const hl=t=>{t=esc(t);return q?t.replace(new RegExp("("+rx(esc(q))+")","gi"),"<mark>$1</mark>"):t};
+function splitDrugs(s){const out=[];let depth=0,cur="";for(let i=0;i<s.length;i++){const c=s[i];if(c==="("){depth++;cur+=c;continue}if(c===")"){depth--;cur+=c;continue}if(depth<=0&&(s.slice(i,i+2)===", "||s.slice(i,i+2)==="; ")){out.push(cur);cur="";i++;continue}cur+=c}if(cur)out.push(cur);return out}
+function buildForest(groups){
+ const roots=[],map=new Map();
+ groups.forEach(([label,drugs])=>{
+  const parts=label.split("›").map(p=>p.trim());
+  let sibs=roots,path="",node;
+  parts.forEach(part=>{
+   path=path?path+"›"+part:part;
+   node=map.get(path);
+   if(!node){node={label:part,children:[]};map.set(path,node);sibs.push(node)}
+   sibs=node.children;
+  });
+  node.drugs=drugs;
+ });
+ return roots;
+}
+function renderNode(node,depth){
+ let h=`<li><span class="g lvl${depth}">${hl(node.label)}</span>`;
+ if(node.drugs)h+=`<div class="d">${splitDrugs(node.drugs).map(x=>`<em tabindex="0" role="button" class="${(saved.has(dkey(x))?"sv ":"")+(learned.has(dkey(x))?"lr":"")}" data-drug="${esc(x)}">${hl(x)}</em>`).join("")}</div>`;
+ if(node.children.length)h+=`<ul class="tr">${node.children.map(n=>renderNode(n,depth+1)).join("")}</ul>`;
+ return h+"</li>"
+}
+function chart(c){return `<div class="tree-scroll"><ul class="tr">`+buildForest(c[3]).map(n=>renderNode(n,0)).join("")+"</ul></div>"}
+function synSlash(t){
+ return t.replace(/\(([^)]+)\)\s*$/,(m,inner)=>{
+  const parts=inner.split(/,\s*/).map(p=>p.trim()).filter(Boolean);
+  if(parts.length<2)return m;
+  return "("+parts.join(" / ")+")";
+ });
+}
+function render(){
+ const ql=q.toLowerCase();let n=0,h="";const U=new Set();
+ if(sys===-2){
+  allDrugs();
+  const list=[...saved].map(k=>DISP.get(k)||k).filter(x=>!ql||x.toLowerCase().includes(ql));
+  out.innerHTML=list.length?`<section class="cls open"><div class="bd" style="padding-top:18px"><p class="def"><strong>Saved drugs: </strong>Tap a drug to open it. Use the star in the popup to remove it.</p><div class="d" style="margin-left:0;border-left:none;padding-left:0">${list.map(x=>`<em tabindex="0" role="button" data-drug="${esc(x)}">${hl(x)}</em>`).join("")}</div></div></section>`:'<p class="none">No saved drugs yet. Open a drug and tap Save to keep it here.</p>';
+  $("#meta").textContent=list.length+" saved drug"+(list.length==1?"":"s");
+  return;
+ }
+ SYS.forEach((s,si)=>{
+  if(sys>=0&&sys!==si)return;
+  const items=D.map((c,i)=>[c,i]).filter(([c])=>c[0]===si&&(!ql||(c[1]+" "+c[2]+" "+c[3].map(g=>g[0]+" "+g[1]).join(" ")).toLowerCase().includes(ql)));
+  if(!items.length)return;
+  h+=`<h2 class="sys" style="--h:${HUE[si]}">${esc(s)}</h2>`;
+  items.forEach(([c,i])=>{n++;c[3].forEach(g=>splitDrugs(g[1]).forEach(x=>{const k=dkey(x);if(!GENERIC.test(k))U.add(k)}));const o=ql||open.has(i);
+   h+=`<section class="cls${o?" open":""}" style="--h:${HUE[si]}"><div class="ch" tabindex="0" role="button" data-i="${i}" aria-expanded="${!!o}"><div class="ch-row"><div class="ch-title-scroll"><span class="ch-title">${hl(synSlash(c[1]))}</span></div><span class="grp-count">${c[3].length} groups</span></div><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="bd"><p class="def"><strong>Definition: </strong>${hl(c[2])}</p>${chart(c)}</div></section>`});
+ });
+ out.innerHTML=h||'<p class="none">No drug or class matches your search.</p>';
+ $("#meta").textContent=n+" drug class"+(n==1?"":"es")+" \u00b7 "+U.size+" unique drug"+(U.size==1?"":"s")+(sys>=0?" in "+SYS[sys]:"")+(q?' matching “'+q+'”':"");
+}
+$("#chips").innerHTML=['<button class="btn on" data-s="-1">All systems</button>','<button class="btn" data-s="-2" id="savedChip">Saved</button>'].concat(SYS.map((s,i)=>`<button class="btn" data-s="${i}">${esc(s)}</button>`)).join("");
+$("#chips").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;sys=+b.dataset.s;document.querySelectorAll("#chips .btn").forEach(x=>x.classList.toggle("on",x===b));render()};
+function toggleCh(b){const i=+b.dataset.i,s=b.parentElement;s.classList.toggle("open");const o=s.classList.contains("open");b.setAttribute("aria-expanded",o);if(!q)o?open.add(i):open.delete(i)}
+out.onclick=e=>{
+ const b=e.target.closest(".ch");if(!b)return;
+ toggleCh(b);
+};
+out.addEventListener("keydown",e=>{
+ const b=e.target.closest(".ch");
+ if(b&&(e.key==="Enter"||e.key===" ")){e.preventDefault();toggleCh(b)}
+});
+out.addEventListener("pointerdown",e=>{const t=e.target.closest(".ch-title-scroll");if(t)t.classList.add("scrolling")});
+$("#exp").onclick=()=>{D.forEach((c,i)=>{if(sys<0||c[0]===sys)open.add(i)});document.querySelectorAll(".cls").forEach(s=>s.classList.add("open"));if(!q)render()};
+$("#col").onclick=()=>{open.clear();q="";qEl.value="";render()};
+qEl.oninput=()=>{q=qEl.value.trim();render()};
+const SUNI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>',MOONI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.2A8 8 0 0 1 9.8 4a8 8 0 1 0 10.2 10.2z"/></svg>';
+function syncTheme(){const dk=document.documentElement.getAttribute("data-theme")==="dark";const b=document.getElementById("themeItem");if(b)b.innerHTML=(dk?SUNI:MOONI)+"<span>"+(dk?"Light mode":"Dark mode")+"</span>"}
+const root=document.documentElement,tb=$("#themeItem");
+function prefersReducedMotion(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
+function themeOrigin(){const r=tb&&tb.getBoundingClientRect();return r&&r.width?{x:r.left+r.width/2,y:r.top+r.height/2}:{x:innerWidth/2,y:innerHeight/2}}
+function applyTheme(t){root.setAttribute("data-theme",t);syncTheme()}
+let themeAnimating=false;
+function transitionTheme(t,origin){
+ if(prefersReducedMotion()){applyTheme(t);return}
+ if(document.startViewTransition){
+  const o=origin||themeOrigin(),r=Math.hypot(Math.max(o.x,innerWidth-o.x),Math.max(o.y,innerHeight-o.y));
+  themeAnimating=true;
+  const vt=document.startViewTransition(()=>applyTheme(t));
+  vt.ready.then(()=>{
+   root.animate({clipPath:["circle(0px at "+o.x+"px "+o.y+"px)","circle("+r+"px at "+o.x+"px "+o.y+"px)"]},{duration:700,easing:"cubic-bezier(.65,0,.35,1)",pseudoElement:"::view-transition-new(root)"});
+  }).catch(()=>{});
+  vt.finished.then(()=>{themeAnimating=false},()=>{themeAnimating=false});
+  return;
+ }
+ root.classList.add("theme-fade");
+ applyTheme(t);
+ setTimeout(()=>root.classList.remove("theme-fade"),500);
+}
+function setTheme(t,origin){try{localStorage.setItem("vps-theme",t)}catch(e){}if(root.getAttribute("data-theme")===t){syncTheme();return}transitionTheme(t,origin)}
+tb.onclick=()=>setTheme(root.getAttribute("data-theme")==="dark"?"light":"dark",themeOrigin());
+window.addEventListener("storage",e=>{if(themeAnimating)return;if(e.key==="vps-theme"&&e.newValue&&root.getAttribute("data-theme")!==e.newValue){transitionTheme(e.newValue)}});
+syncTheme();
+updateSavedChip();
+updateProgress();
+render();
+
+const PUG="https://pubchem.ncbi.nlm.nih.gov/rest/pug";
+const dmBackdrop=$("#dmBackdrop"),dmScroll=$("#dmScroll"),dmClose=$("#dmClose");
+const drugCache=new Map();
+let lastFocus=null,fetchToken=0,curDrug="",navEls=[],navIdx=-1,needRender=false;
+const ABBR=[[/\bSod\.\s*/gi,"Sodium "],[/\bPot\.\s*/gi,"Potassium "],[/\bMag\.\s*/gi,"Magnesium "],[/\bCal\.\s*/gi,"Calcium "],[/\bAlumin\.\s*/gi,"Aluminum "],[/\bBismuth subcitrate \(CBS\)/i,"Bismuth subcitrate"]];
+function cleanDrugName(raw){
+ let s=raw.trim();
+ s=s.replace(/^\d+\.\s*/,"");
+ s=s.split(/\s*\+\s*/)[0];
+ s=s.split(/\s*\/\s*/)[0];
+ ABBR.forEach(([re,rep])=>{s=s.replace(re,rep)});
+ s=s.replace(/\s*\([^)]*\)\s*$/,"").trim();
+ return s||raw.trim();
+}
+async function pug(path){
+ const r=await fetch(PUG+path);
+ if(!r.ok)throw new Error("pubchem_"+r.status);
+ return r.json();
+}
+async function fetchDrugDetails(rawName){
+ const key=rawName.toLowerCase();
+ if(drugCache.has(key))return drugCache.get(key);
+ const name=cleanDrugName(rawName);
+ const p=(async()=>{
+  const cidData=await pug(`/compound/name/${encodeURIComponent(name)}/cids/JSON`);
+  const cidList=(cidData&&cidData.IdentifierList&&cidData.IdentifierList.CID)||[];
+  const cid=cidList[0];
+  if(!cid)throw new Error("not_found");
+  const propFields="IUPACName,MolecularFormula,MolecularWeight,CanonicalSMILES,InChIKey,ExactMass,Charge,XLogP,TPSA,HBondDonorCount,HBondAcceptorCount,RotatableBondCount";
+  const [propData,descData,synData,xrefData]=await Promise.all([
+   pug(`/compound/cid/${cid}/property/${propFields}/JSON`),
+   pug(`/compound/cid/${cid}/description/JSON`).catch(()=>null),
+   pug(`/compound/cid/${cid}/synonyms/JSON`).catch(()=>null),
+   pug(`/compound/cid/${cid}/xrefs/RegistryID/JSON`).catch(()=>null)
+  ]);
+  const propsList=(propData&&propData.PropertyTable&&propData.PropertyTable.Properties)||[];
+  const props=propsList[0]||{};
+  const descInfo=(descData&&descData.InformationList&&descData.InformationList.Information)||[];
+  const descMatch=descInfo.filter(i=>i.Description)[0];
+  let desc=(descMatch&&descMatch.Description)||"";
+  const synInfo=(synData&&synData.InformationList&&synData.InformationList.Information)||[];
+  const synRaw=(synInfo[0]&&synInfo[0].Synonym)||[];
+  const synList=synRaw.filter(s=>s.toLowerCase()!==name.toLowerCase()).slice(0,8);
+  const xrefInfo=(xrefData&&xrefData.InformationList&&xrefData.InformationList.Information)||[];
+  const regIds=(xrefInfo[0]&&xrefInfo[0].RegistryID)||[];
+  const cas=regIds.find(function(r){return /^\d{2,7}-\d{2}-\d$/.test(r)})||null;
+  return {cid,name,props,desc,syn:synList,cas,
+   img:`${PUG}/compound/cid/${cid}/PNG?record_type=2d&image_size=1400x1400`,
+   imgBig:`${PUG}/compound/cid/${cid}/PNG?record_type=2d&image_size=2000x2000`,
+   imgFb:`https://pubchem.ncbi.nlm.nih.gov/image/imgsrv.fcgi?cid=${cid}&width=1000&height=1000`};
+ })();
+ drugCache.set(key,p);
+ p.catch(()=>drugCache.delete(key));
+ return p;
+}
+function skeleton(){
+ return `<div class="dm-skel">
+  <div class="dm-skel-head"><div class="sk sk2"></div><div class="sk sk3"></div></div>
+  <div class="sk dm-skel-struct"></div>
+  <div class="dm-skel-body"><div class="sk sk4"></div><div class="sk sk5"></div><div class="sk sk6"></div></div>
+ </div>`;
+}
+function errCard(rawName){
+ const q=encodeURIComponent(rawName);
+ return `<div class="dm-err"><div class="ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><p><strong>${esc(rawName)}</strong></p><p>No PubChem record was found automatically for this name.</p><p><a href="https://pubchem.ncbi.nlm.nih.gov/#query=${q}" target="_blank" rel="noopener">Search PubChem manually <svg class="ext-ic" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p></div>`;
+}
+function fmtNum(n,d=2){return (typeof n==="number")?(Math.round(n*Math.pow(10,d))/Math.pow(10,d)).toString():"—"}
+function subFormula(f){return esc(f).replace(/(\d+)/g,"<sub>$1</sub>")}
+const copyIcon=`<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>`;
+function copyField(label,value){return `<div class="dm-copyfield"><code>${esc(value)}</code><button class="dm-copy" type="button" data-copy="${esc(value)}" aria-label="Copy ${esc(label)}">${copyIcon}</button></div>`}
+function renderDetail(rawName,d){
+ const p=d.props||{};
+ const stats=[["Mol. weight",p.MolecularWeight?fmtNum(+p.MolecularWeight,1)+" g/mol":null],["Formula",p.MolecularFormula?subFormula(p.MolecularFormula):null,true],["Exact mass",p.ExactMass?fmtNum(+p.ExactMass,4)+" Da":null],["XLogP",p.XLogP!=null?fmtNum(p.XLogP):null],["TPSA",p.TPSA!=null?fmtNum(p.TPSA)+" Å²":null],["H-bond donors",p.HBondDonorCount!=null?p.HBondDonorCount:null],["H-bond acceptors",p.HBondAcceptorCount!=null?p.HBondAcceptorCount:null],["Rotatable bonds",p.RotatableBondCount!=null?p.RotatableBondCount:null]].filter(function(pair){return pair[1]!=null&&pair[1]!=="—"});
+ const zoomIcon=`<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg>`;
+ const structureBlock=d.cid?`<div class="dm-structure" data-cid="${d.cid}"><div class="dm-tabs" role="tablist" aria-label="Structure view"><button type="button" class="on" data-view="2d" role="tab">2D</button><button type="button" data-view="3d" role="tab">3D</button></div><div class="dm-structure-box loading" data-img="${d.imgBig}" data-fb="${d.imgFb}" data-alt="${esc(d.name)} structure"><div class="sk"></div><img crossorigin="anonymous" src="${d.img}" alt="${esc(d.name)} structure" onload="imgLoaded(this)" onerror="imgFail(this)"><span class="dm-tag2d">2D structure</span>${zbarHtml(false)}<span class="dm-structure-noimg">No structure image available</span></div><div class="dm-3dwrap" hidden><div class="dm-3dview"></div><div class="zbar" role="group" aria-label="3D controls"><button class="zbtn" type="button" data-v3="spin" aria-label="Auto-rotate" title="Auto-rotate"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></button><button class="zbtn" type="button" data-v3="style" aria-label="Change style" title="Ball &amp; stick / sticks / space-filling"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12 4 7.5"/></svg></button><button class="zbtn" type="button" data-v3="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button></div></div><a class="dm-3d" href="https://pubchem.ncbi.nlm.nih.gov/compound/${d.cid}#section=3D-Conformer" target="_blank" rel="noopener">Open 3D on PubChem<svg class="ext-ic" viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>`:"";
+ return `
+  <div class="dm-hero">
+   <h3 class="dm-name" id="dmName">${esc(rawName)}</h3>
+   ${p.IUPACName?`<div class="dm-sub">${esc(p.IUPACName)}</div>`:""}
+   <div class="dm-idrow">
+    ${d.cid?`<span class="dm-cid">PubChem CID ${d.cid}</span>`:""}
+    ${d.cas?`<span class="dm-cid">CAS ${esc(d.cas)}</span>`:""}
+   </div>
+   ${actionsHtml(rawName)}
+  </div>
+  ${structureBlock}
+  <div class="dm-content">
+   ${stats.length?`<div class="dm-grid">${stats.map(function(s){return `<div class="dm-stat"><b>${s[2]?s[1]:esc(String(s[1]))}</b><span>${esc(s[0])}</span></div>`}).join("")}</div>`:""}
+   ${d.desc?`<div class="dm-section"><h4>Overview</h4><p class="dm-desc">${esc(d.desc)}<span class="src">Source: PubChem</span></p></div>`:""}
+   ${d.syn.length?`<div class="dm-section"><h4>Also known as</h4><div class="dm-syn">${d.syn.map(s=>`<span>${esc(s)}</span>`).join("")}</div></div>`:""}
+   ${p.CanonicalSMILES?`<div class="dm-section"><h4>SMILES</h4>${copyField("SMILES",p.CanonicalSMILES)}</div>`:""}
+   ${p.InChIKey?`<div class="dm-section"><h4>InChIKey</h4>${copyField("InChIKey",p.InChIKey)}</div>`:""}
+   <p class="dm-disc">For education only. Not medical advice; verify details in a current authoritative source.</p><div class="dm-foot"><a href="https://pubchem.ncbi.nlm.nih.gov/compound/${d.cid||""}" target="_blank" rel="noopener">View full record on PubChem<svg class="ext-ic" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
+  </div>`;
+}
+const A_STAR='<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>',A_DL='<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',A_PREV='<path d="M15 6l-6 6 6 6"/>',A_NEXT='<path d="M9 6l6 6-6 6"/>';
+const A_LINK='<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>';
+const A_CHECK='<path d="M5 13l4 4L19 7"/>';
+function actionsHtml(name){
+ const on=saved.has(dkey(name)),lr=learned.has(dkey(name)),cur=navEls[navIdx]&&navEls[navIdx].dataset.drug===name;
+ const hasP=cur&&navIdx>0,hasN=cur&&navIdx<navEls.length-1;
+ const ic=d=>`<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+ return `<div class="dm-actions"><button class="dm-act${on?" on":""}" type="button" data-act="star" aria-pressed="${on}">${ic(A_STAR)}<span>${on?"Saved":"Save"}</span></button><button class="dm-act" type="button" data-act="dl" title="Download 2D structure">${ic(A_DL)}<span>PNG</span></button><button class="dm-act" type="button" data-act="link" title="Copy link to this drug">${ic(A_LINK)}<span>Link</span></button><button class="dm-act${lr?" on":""}" type="button" data-act="learn" aria-pressed="${lr}">${ic(A_CHECK)}<span>${lr?"Learned":"Mark learned"}</span></button><span class="sp"></span><button class="dm-act dm-nav" type="button" data-act="prev" aria-label="Previous drug" title="Previous (\u2190)"${hasP?"":" disabled"}>${ic(A_PREV)}</button><button class="dm-act dm-nav" type="button" data-act="next" aria-label="Next drug" title="Next (\u2192)"${hasN?"":" disabled"}>${ic(A_NEXT)}</button></div>`;
+}
+function navDrug(d){
+ const t=navEls[navIdx+d];if(!t)return;
+ navIdx+=d;
+ try{t.scrollIntoView({block:"center"})}catch(e){}
+ openModal(t.dataset.drug);
+}
+function setHash(n){try{history.replaceState(null,"",n?"#drug="+encodeURIComponent(n):location.pathname+location.search)}catch(e){}}
+function openModal(rawName,srcEl){
+ curDrug=rawName;setHash(rawName);
+ if(srcEl){navEls=[...out.querySelectorAll('.d em')];navIdx=navEls.indexOf(srcEl)}
+ if(dmBackdrop.hidden)lastFocus=document.activeElement;
+ dmBackdrop.hidden=false;
+ document.body.style.overflow="hidden";
+ dispose3D();
+ dmScroll.innerHTML=skeleton();
+ dmScroll.scrollTop=0;
+ const myToken=++fetchToken;
+ fetchDrugDetails(rawName).then(d=>{
+  if(myToken!==fetchToken)return;
+  dmScroll.innerHTML=renderDetail(rawName,d);
+  initZoom();
+ }).catch(()=>{
+  if(myToken!==fetchToken)return;
+  dmScroll.innerHTML=errCard(rawName);
+ });
+ dmClose.focus();
+}
+function closeModal(){
+ fetchToken++;
+ setHash("");
+ dispose3D();
+ if(needRender){needRender=false;if(sys===-2)render()}
+ dmBackdrop.hidden=true;
+ document.body.style.overflow="";
+ if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+out.addEventListener("click",e=>{
+ const em=e.target.closest(".d em");
+ if(em){if(document.body.classList.contains("selftest")&&!em.classList.contains("rv")){em.classList.add("rv");return}openModal(em.dataset.drug,em);return}
+});
+out.addEventListener("keydown",e=>{
+ const em=e.target.closest(".d em");
+ if(em&&(e.key==="Enter"||e.key===" ")){e.preventDefault();if(document.body.classList.contains("selftest")&&!em.classList.contains("rv")){em.classList.add("rv");return}openModal(em.dataset.drug,em)}
+});
+dmClose.onclick=closeModal;
+dmBackdrop.addEventListener("click",e=>{if(e.target===dmBackdrop)closeModal()});
+
+const lbBackdrop=$("#lbBackdrop"),lbImg=$("#lbImg"),lbClose=$("#lbClose");
+const lbZ=makeZoom(lbBackdrop,()=>lbImg,{wheel:true});
+function trimCanvas(im,padFrac){
+ const w=im.naturalWidth,h=im.naturalHeight;
+ const c=document.createElement('canvas');c.width=w;c.height=h;
+ const x=c.getContext('2d',{willReadFrequently:true});
+ x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0);
+ const d=x.getImageData(0,0,w,h).data;
+ let x0=w,y0=h,x1=-1,y1=-1;
+ for(let y=0;y<h;y++){for(let i=0;i<w;i++){const k=(y*w+i)*4;
+  if(d[k]<244||d[k+1]<244||d[k+2]<244){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}}
+ if(x1<0)return null;
+ const bw=x1-x0+1,bh=y1-y0+1;
+ const pad=Math.round(Math.max(bw,bh)*0.03);
+ const ow=bw+2*pad,oh=bh+2*pad;
+ const k=Math.min(1,1800/Math.max(ow,oh));
+ const o=document.createElement('canvas');o.width=Math.round(ow*k);o.height=Math.round(oh*k);
+ const ox=o.getContext('2d');ox.fillStyle='#fff';ox.fillRect(0,0,o.width,o.height);
+ ox.imageSmoothingQuality='high';
+ ox.drawImage(c,x0,y0,bw,bh,Math.round(pad*k),Math.round(pad*k),Math.round(bw*k),Math.round(bh*k));
+ return o.toDataURL('image/png');
+}
+function imgLoaded(img){
+ const box=img.parentElement;
+ if(!img.dataset.trimmed&&img.naturalWidth<500&&!img.dataset.tried&&box.dataset.fb){imgFail(img);return}
+ if(!img.dataset.trimmed){
+  img.dataset.trimmed="1";
+  try{const u=trimCanvas(img,.08);if(u){img.src=u;return}}catch(e){}
+ }
+ box.classList.remove('loading');
+ const sk=box.querySelector('.sk');if(sk)sk.remove();
+}
+function trimUrl(url,padFrac){
+ return new Promise((res,rej)=>{
+  const im=new Image();im.crossOrigin='anonymous';
+  im.onload=()=>{try{const u=trimCanvas(im,padFrac);u?res(u):rej()}catch(e){rej(e)}};
+  im.onerror=rej;im.src=url;
+ });
+}
+
+const ZI={out:'<path d="M5 12h14"/>',in:'<path d="M12 5v14M5 12h14"/>',reset:'<path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/>',full:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>'};
+function zb(a,t,sz){return `<button class="zbtn" type="button" data-z="${a}" aria-label="${t}" title="${t}"><svg viewBox="0 0 24 24" width="${sz||16}" height="${sz||16}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${ZI[a]}</svg></button>`}
+function zbarHtml(full){return `<div class="zbar" role="group" aria-label="Zoom">${zb('out','Zoom out')}<span class="zlvl">100%</span>${zb('in','Zoom in')}${zb('reset','Reset zoom',15)}${full?zb('full','Full screen',15):''}</div>`}
+function makeZoom(view,getImg,o){
+ o=o||{};
+ const LV=[1,1.5,2,3,4,6,8],MAX=8;
+ const st={s:1,x:0,y:0,moved:false};
+ const ptrs=new Map();let drag=null,pd=0,ps=1;
+ const lvl=view.querySelector('.zlvl'),bin=view.querySelector('[data-z="in"]'),bout=view.querySelector('[data-z="out"]'),brs=view.querySelector('[data-z="reset"]');
+ function clampPan(){const im=getImg();if(!im)return;const mx=(st.s-1)*im.offsetWidth/2,my=(st.s-1)*im.offsetHeight/2;st.x=Math.max(-mx,Math.min(mx,st.x));st.y=Math.max(-my,Math.min(my,st.y))}
+ function paint(smooth){
+  const im=getImg();if(!im)return;
+  clampPan();
+  im.classList.toggle('smooth',!!smooth);
+  im.style.transform=(st.s===1&&!st.x&&!st.y)?'':`translate(${st.x}px,${st.y}px) scale(${st.s})`;
+  view.classList.toggle('zoomed',st.s>1.001);
+  if(lvl)lvl.textContent=Math.round(st.s*100)+'%';
+  if(bin)bin.disabled=st.s>=MAX-.001;
+  if(bout)bout.disabled=st.s<=1.001;
+  if(brs)brs.disabled=st.s<=1.001&&!st.x&&!st.y;
+ }
+ function zoomTo(ns,cx,cy,smooth){
+  ns=Math.max(1,Math.min(MAX,ns));
+  const r=view.getBoundingClientRect();
+  const px=cx==null?0:cx-(r.left+r.width/2),py=cy==null?0:cy-(r.top+r.height/2);
+  const k=ns/st.s;
+  st.x=px-(px-st.x)*k;st.y=py-(py-st.y)*k;st.s=ns;
+  if(ns===1){st.x=0;st.y=0}
+  paint(smooth);
+ }
+ function step(d){
+  const c=st.s;
+  const n=d>0?(LV.find(v=>v>c+.01)||MAX):([...LV].reverse().find(v=>v<c-.01)||1);
+  zoomTo(n,null,null,true);
+ }
+ function reset(){st.s=1;st.x=0;st.y=0;paint(true)}
+ view.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.zbar,.lb-close'))return;
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  st.moved=false;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pd=Math.hypot(a.x-b.x,a.y-b.y);ps=st.s;drag=null}
+  else if(st.s>1.001){drag={x:e.clientX,y:e.clientY,tx:st.x,ty:st.y}}
+  if(st.s>1.001||ptrs.size===2){try{view.setPointerCapture(e.pointerId)}catch(_){}}
+ });
+ view.addEventListener('pointermove',e=>{
+  const p=ptrs.get(e.pointerId);if(!p)return;
+  p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2&&pd){const [a,b]=[...ptrs.values()];st.moved=true;zoomTo(ps*Math.hypot(a.x-b.x,a.y-b.y)/pd,(a.x+b.x)/2,(a.y+b.y)/2)}
+  else if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)st.moved=true;st.x=drag.tx+dx;st.y=drag.ty+dy;paint()}
+ });
+ const up=e=>{
+  ptrs.delete(e.pointerId);pd=0;drag=null;
+  if(ptrs.size===1&&st.s>1.001){const q=[...ptrs.values()][0];drag={x:q.x,y:q.y,tx:st.x,ty:st.y}}
+ };
+ view.addEventListener('pointerup',up);
+ view.addEventListener('pointercancel',up);
+ view.addEventListener('wheel',e=>{
+  if(!(o.wheel||e.ctrlKey))return;
+  e.preventDefault();
+  zoomTo(st.s*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY);
+ },{passive:false});
+ view.addEventListener('dblclick',e=>{
+  if(e.target.closest('.zbar,.lb-close'))return;
+  if(st.s>1.001)reset();else zoomTo(2.5,e.clientX,e.clientY,true);
+ });
+ paint();
+ return {st,step,reset,paint};
+}
+function initZoom(){
+ const box=dmScroll.querySelector('.dm-structure-box');
+ if(!box)return;
+ box._z=makeZoom(box,()=>box.querySelector('img'));
+}
+
+const M3D_URL="https://cdnjs.cloudflare.com/ajax/libs/3Dmol/2.0.4/3Dmol-min.js";
+let m3dLoad=null;
+function load3Dmol(){
+ if(window.$3Dmol)return Promise.resolve();
+ if(m3dLoad)return m3dLoad;
+ m3dLoad=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=M3D_URL;sc.onload=res;sc.onerror=()=>{m3dLoad=null;rej(new Error("3dmol"))};document.head.appendChild(sc)});
+ return m3dLoad;
+}
+function applyStyle3D(v,i){
+ const c={colorscheme:"Jmol"};
+ if(i===0)v.setStyle({},{stick:{radius:.15,colorscheme:"Jmol"},sphere:{scale:.28,colorscheme:"Jmol"}});
+ else if(i===1)v.setStyle({},{stick:{radius:.2,colorscheme:"Jmol"}});
+ else v.setStyle({},{sphere:c});
+}
+async function show3D(wrap){
+ const host=wrap.querySelector(".dm-3dview");
+ if(!host||host._v||host.dataset.busy)return;
+ host.dataset.busy="1";
+ const cid=wrap.dataset.cid;
+ host.innerHTML='<div class="dm-3dmsg">Loading 3D model…</div>';
+ try{
+  await load3Dmol();
+  const r=await fetch(`${PUG}/compound/cid/${cid}/SDF?record_type=3d`);
+  if(!r.ok)throw new Error("no3d");
+  const sdf=await r.text();
+  if(!sdf||sdf.indexOf("V2000")<0&&sdf.indexOf("V3000")<0)throw new Error("no3d");
+  if(!host.isConnected)return;
+  host.innerHTML="";
+  const v=$3Dmol.createViewer(host,{backgroundAlpha:0});
+  v.addModel(sdf,"sdf");
+  applyStyle3D(v,0);
+  v.zoomTo();v.render();
+  host._v=v;host._st=0;host._spin=false;
+ }catch(e){
+  if(host.isConnected)host.innerHTML=`<div class="dm-3dmsg"><span>No 3D model could be loaded.</span><a href="https://pubchem.ncbi.nlm.nih.gov/compound/${cid}#section=3D-Conformer" target="_blank" rel="noopener">Open on PubChem</a></div>`;
+ }finally{delete host.dataset.busy}
+}
+function dispose3D(){
+ const h=dmScroll.querySelector(".dm-3dview");
+ if(h&&h._v){try{h._v.spin(false);h._v.clear()}catch(e){}h._v=null}
+}
+
+function imgFail(img){
+ const box=img.parentElement,t=img.dataset.tried||"0";
+ if(t==="0"&&box.dataset.fb){img.dataset.tried="1";box.dataset.img=box.dataset.fb;img.src=box.dataset.fb;return}
+ if(t==="1"){img.dataset.tried="2";img.dataset.trimmed="1";img.removeAttribute("crossorigin");img.src=box.dataset.fb;return}
+ box.classList.add('dm-structure-fallback');box.classList.remove('loading');box.removeAttribute('data-img');
+ const sk=box.querySelector('.sk');if(sk)sk.remove();
+ img.remove();
+}
+let lbFallback="";
+function openLightbox(src,alt,fb){
+ lbFallback=fb||"";lbZ.reset();
+ lbImg.onerror=()=>{if(lbFallback){const f=lbFallback;lbFallback="";lbImg.src=f}};
+ lbImg.src=src;
+ lbImg.alt=alt||"Drug structure, enlarged";
+ lbBackdrop.hidden=false;
+}
+function closeLightbox(){
+ lbBackdrop.hidden=true;
+ lbImg.src="";
+}
+dmScroll.addEventListener("click",e=>{
+ const vt=e.target.closest("[data-view]");
+ if(vt){
+  const wrap=vt.closest(".dm-structure"),to3=vt.dataset.view==="3d";
+  wrap.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("on",b===vt));
+  wrap.querySelector(".dm-structure-box").style.display=to3?"none":"";
+  wrap.querySelector(".dm-3dwrap").hidden=!to3;
+  if(to3)show3D(wrap);
+  return;
+ }
+ const v3=e.target.closest("[data-v3]");
+ if(v3){
+  const host=dmScroll.querySelector(".dm-3dview"),v=host&&host._v;
+  if(!v)return;
+  const a=v3.dataset.v3;
+  if(a==="spin"){host._spin=!host._spin;v.spin(host._spin?"y":false);v3.classList.toggle("on",host._spin)}
+  else if(a==="style"){host._st=((host._st||0)+1)%3;applyStyle3D(v,host._st);v.render()}
+  else if(a==="reset"){v.zoomTo();v.render()}
+  return;
+ }
+ const act=e.target.closest("[data-act]");
+ if(act){
+  const a=act.dataset.act;
+  if(a==="star"){
+   const kk=dkey(curDrug);if(saved.has(kk))saved.delete(kk);else saved.add(kk);
+   persistSaved();updateSavedChip();
+   const on=saved.has(kk);
+   act.classList.toggle("on",on);act.setAttribute("aria-pressed",on);act.querySelector("span").textContent=on?"Saved":"Save";
+   if(sys===-2)needRender=true;
+   else document.querySelectorAll("#out .d em").forEach(x=>{if(dkey(x.dataset.drug)===kk)x.classList.toggle("sv",on)});
+  }else if(a==="dl"){
+   const im=dmScroll.querySelector(".dm-structure-box img");
+   if(im){const l=document.createElement("a");l.href=im.src;l.download=curDrug.replace(/[^a-z0-9]+/gi,"-").replace(/^-|-$/g,"").toLowerCase()+"-2d.png";l.target="_blank";l.rel="noopener";document.body.appendChild(l);l.click();l.remove()}
+  }else if(a==="link"){
+   const l=act.querySelector("span");
+   copyText(location.href.split("#")[0]+"#drug="+encodeURIComponent(curDrug)).then(()=>flash(l,"Copied","Link")).catch(()=>flash(l,"Failed","Link"));
+  }else if(a==="learn"){
+   const kl=dkey(curDrug);if(learned.has(kl))learned.delete(kl);else learned.add(kl);
+   persistLearned();updateProgress();
+   const on=learned.has(kl);
+   act.classList.toggle("on",on);act.setAttribute("aria-pressed",on);act.querySelector("span").textContent=on?"Learned":"Mark learned";
+   document.querySelectorAll("#out .d em").forEach(x=>{if(dkey(x.dataset.drug)===kl)x.classList.toggle("lr",on)});
+  }else if(a==="prev")navDrug(-1);
+  else if(a==="next")navDrug(1);
+  return;
+ }
+ const zbtn=e.target.closest("[data-z]");
+ if(zbtn){
+  const box=zbtn.closest(".dm-structure-box"),z=box&&box._z;
+  if(!z)return;
+  const a=zbtn.dataset.z;
+  if(a==="in")z.step(1);
+  else if(a==="out")z.step(-1);
+  else if(a==="reset")z.reset();
+  else if(a==="full"&&box.dataset.img){
+   const im=box.querySelector("img");
+   const cur=im?(im.currentSrc||im.src):box.dataset.img;
+   openLightbox(cur,box.dataset.alt,box.dataset.fb);
+   if(im&&im.dataset.trimmed&&!im.dataset.tried){trimUrl(box.dataset.img,.06).then(u=>{if(!lbBackdrop.hidden)lbImg.src=u}).catch(()=>{})}
+  }
+  return;
+ }
+ const copyBtn=e.target.closest(".dm-copy");
+ if(copyBtn)copyToClipboard(copyBtn);
+});
+const checkIcon=`<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>`;
+function copyToClipboard(btn){
+ const text=btn.dataset.copy||"";
+ const done=()=>{
+  const prev=btn.innerHTML;
+  btn.innerHTML=checkIcon;
+  btn.classList.add("copied");
+  setTimeout(()=>{btn.innerHTML=prev;btn.classList.remove("copied")},1400);
+ };
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+ }else{
+  fallbackCopy(text,done);
+ }
+}
+function fallbackCopy(text,done){
+ const ta=document.createElement("textarea");
+ ta.value=text;
+ ta.style.position="fixed";
+ ta.style.opacity="0";
+ document.body.appendChild(ta);
+ ta.focus();ta.select();
+ try{document.execCommand("copy")}catch(e){}
+ document.body.removeChild(ta);
+ done();
+}
+lbClose.onclick=closeLightbox;
+lbBackdrop.addEventListener("click",e=>{
+ const b=e.target.closest("[data-z]");
+ if(b){const a=b.dataset.z;if(a==="in")lbZ.step(1);else if(a==="out")lbZ.step(-1);else if(a==="reset")lbZ.reset();return}
+ if(e.target===lbBackdrop&&!lbZ.st.moved)closeLightbox();
+});
+window.addEventListener("keydown",e=>{
+ if(lbBackdrop.hidden)return;
+ if(e.key==="+"||e.key==="=")lbZ.step(1);
+ else if(e.key==="-"||e.key==="_")lbZ.step(-1);
+ else if(e.key==="0")lbZ.reset();
+});
+window.addEventListener("keydown",e=>{
+ if(e.key!=="Escape")return;
+ if(!lbBackdrop.hidden){closeLightbox();return}
+ if(!dmBackdrop.hidden)closeModal();
+});
+
+$("#rand").onclick=()=>{
+ const all=allDrugs(),pool=all.filter(x=>!learned.has(dkey(x))),l=pool.length?pool:all;
+ navEls=[];navIdx=-1;
+ openModal(l[Math.floor(Math.random()*l.length)]);
+};
+$("#resetLr").onclick=()=>{
+ if(!learned.size)return;
+ if(!confirm("Clear all drugs marked as learned?"))return;
+ learned.clear();persistLearned();updateProgress();
+ document.querySelectorAll("#out .d em.lr").forEach(x=>x.classList.remove("lr"));
+};
+
+const menuBtn=$("#menuBtn"),menuPanel=$("#menuPanel");
+function setMenu(o){menuPanel.hidden=!o;menuBtn.setAttribute("aria-expanded",o);menuBtn.classList.toggle("on",o)}
+menuBtn.onclick=e=>{e.stopPropagation();setMenu(menuPanel.hidden)};
+document.addEventListener("click",e=>{if(!menuPanel.hidden&&!e.target.closest(".menu-wrap"))setMenu(false)});
+menuPanel.addEventListener("click",e=>{if(e.target.closest("#rand"))setMenu(false)});
+window.addEventListener("keydown",e=>{if(e.key==="Escape"&&!menuPanel.hidden){setMenu(false);menuBtn.focus()}});
+function copyText(t){
+ if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t);
+ return new Promise((res,rej)=>{const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{document.execCommand("copy")?res():rej()}catch(e){rej()}a.remove()});
+}
+function flash(el,txt,orig){el.textContent=txt;setTimeout(()=>{el.textContent=orig},1400)}
+const stBtn=$("#selfTest");
+function setSelf(on){document.body.classList.toggle("selftest",on);stBtn.setAttribute("aria-checked",on);stBtn.classList.toggle("on",on);try{localStorage.setItem("vps-selftest",on?"1":"0")}catch(e){}}
+stBtn.onclick=()=>{setSelf(!document.body.classList.contains("selftest"));setMenu(false)};
+try{if(localStorage.getItem("vps-selftest")==="1")setSelf(true)}catch(e){}
+$("#copySaved").onclick=()=>{
+ allDrugs();
+ const t=[...saved].map(k=>DISP.get(k)||k).join("\n"),l=$("#copySavedTxt");
+ if(!t){flash(l,"No saved drugs yet","Copy saved list");return}
+ copyText(t).then(()=>flash(l,"Copied "+saved.size+" drugs","Copy saved list")).catch(()=>flash(l,"Copy failed","Copy saved list"));
+};
+const ftYear=$("#ftYear");
+ftYear.textContent=new Date().getFullYear();
+
+const toTop=$("#toTop");
+window.addEventListener("scroll",()=>toTop.classList.toggle("show",window.scrollY>600),{passive:true});
+toTop.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+window.addEventListener("keydown",e=>{
+ const tag=(document.activeElement&&document.activeElement.tagName||"").toLowerCase();
+ const typing=tag==="input"||tag==="textarea";
+ if(e.key==="/"&&!typing&&dmBackdrop.hidden&&lbBackdrop.hidden){e.preventDefault();qEl.focus();qEl.select()}
+ else if(!dmBackdrop.hidden&&lbBackdrop.hidden&&!typing){
+  if(e.key==="ArrowLeft"){navDrug(-1)}
+  else if(e.key==="ArrowRight"){navDrug(1)}
+ }
+});
+if(location.hash.indexOf("#drug=")===0){try{openModal(decodeURIComponent(location.hash.slice(6)))}catch(e){}}
+</script>
+</body>
+</html>

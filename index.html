@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <meta name="bingbot" content="index, follow">
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" />
+  <meta name="description" content="Static file directory and shared asset browser for psv.im — organized access to documents, notes, media, and resources." />
+  <meta name="author" content="psv.im" />
+  <meta name="theme-color" content="#f4f4f8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0a0a09" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="psv.im" />
+  <meta property="og:title" content="psv.im — Shared Files & Resources" />
+  <meta property="og:description" content="Static file directory and shared asset browser for psv.im — organized access to documents, notes, media, and resources." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="psv.im — Shared Files & Resources" />
+  <meta name="twitter:description" content="Static file directory and shared asset browser for psv.im." />
+  <meta name="github-repo" content="psvim/res" />
+  <title>psv.im — Shared Files & Resources</title>
+  <link rel="icon" href="https://psv.im/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"DM Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('vps-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.toggle('dark', t === 'dark');
+      } catch (e) {}
+    })();
+  </script>
+  <link id="hljs-light" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css" />
+  <link id="hljs-dark" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" disabled />
+  <style>
+    :root {
+      --bg-canvas: #f4f4f8;
+      --bg-surface: #ffffff;
+      --bg-subtle: #ececea;
+      --bg-hover: #f0f0ec;
+      --border-color: #e0dfd8;
+      --border-strong: #d0cfc8;
+      --text-primary: #111110;
+      --text-secondary: #2a2a28;
+      --text-muted: #6f6f69;
+      --accent-bg: #0f172a;
+      --accent-fg: #ffffff;
+      --header-glass: rgba(244, 244, 248, 0.85);
+    }
+
+    html[data-theme="dark"],
+    html.dark {
+      --bg-canvas: #0a0a09;
+      --bg-surface: #161614;
+      --bg-subtle: #1a1a18;
+      --bg-hover: #1f1f1d;
+      --border-color: #232321;
+      --border-strong: #2c2c29;
+      --text-primary: #f2f2ef;
+      --text-secondary: #d8d8d4;
+      --text-muted: #82827c;
+      --accent-bg: #f2f2ef;
+      --accent-fg: #0a0a09;
+      --header-glass: rgba(10, 10, 9, 0.85);
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal }
+    ::view-transition-old(root) { z-index: 1 }
+    ::view-transition-new(root) { z-index: 2 }
+    .theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after { transition: background-color .45s ease, color .45s ease, border-color .45s ease, fill .45s ease, stroke .45s ease, box-shadow .45s ease !important }
+
+    h1, h2, h3, .font-display {
+      font-family: 'DM Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    code, pre, kbd, input, button {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .t-surface {
+      background-color: var(--bg-surface);
+      border-color: var(--border-color);
+    }
+
+    .t-subtle {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-color);
+    }
+
+    .t-border {
+      border-color: var(--border-color);
+    }
+
+    /* Row divider lines in the list view (own rule, not Tailwind's divide-y) */
+    :root { --row-divider: #e4e4e7; --row-hover: rgba(15, 23, 42, 0.065); --row-hover-border: rgba(15, 23, 42, 0.12); }
+    html[data-theme="dark"], html.dark { --row-divider: #232326; --row-hover: rgba(242, 242, 239, 0.09); --row-hover-border: rgba(242, 242, 239, 0.18); }
+    #list-view > * + * {
+      border-top: 1px solid var(--row-divider) !important;
+    }
+
+    .t-row {
+      position: relative;
+      border-left: 2px solid transparent;
+    }
+    .t-row:hover {
+      background-color: var(--row-hover);
+      border-left-color: var(--row-hover-border);
+    }
+    #grid-view [data-open-dir],
+    #grid-view [data-preview-path] {
+      transition: box-shadow .2s ease, border-color .2s ease, transform .15s ease;
+    }
+    #grid-view [data-open-dir]:hover,
+    #grid-view [data-preview-path]:hover {
+      border-color: var(--row-hover-border);
+      box-shadow: 0 6px 16px rgba(17, 17, 16, 0.08);
+      transform: translateY(-2px);
+    }
+    html[data-theme="dark"] #grid-view [data-open-dir]:hover,
+    html.dark #grid-view [data-open-dir]:hover,
+    html[data-theme="dark"] #grid-view [data-preview-path]:hover,
+    html.dark #grid-view [data-preview-path]:hover {
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    }
+
+    .t-text-primary { color: var(--text-primary); }
+    .t-text-secondary { color: var(--text-secondary); }
+    .t-text-muted { color: var(--text-muted); }
+
+    .t-btn-primary {
+      background-color: var(--accent-bg);
+      color: var(--accent-fg);
+    }
+    .t-btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .t-glass {
+      background-color: var(--header-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ---------- Code preview ---------- */
+    .code-wrap pre, .md-body code, .md-body pre {
+      font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    }
+    .pv-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 0.75rem;
+      max-height: 62vh;
+      overflow: auto;
+    }
+    .code-wrap { display: flex; width: max-content; min-width: 100%; font-size: 12px; line-height: 1.6; }
+    .code-gutter {
+      position: sticky; left: 0; flex: none; margin: 0; padding: 12px 10px 12px 14px;
+      text-align: right; color: var(--text-muted); background: var(--bg-subtle);
+      border-right: 1px solid var(--border-color); user-select: none;
+    }
+    .code-pre { margin: 0; padding: 12px 16px; flex: 1; white-space: pre; tab-size: 2; }
+    .code-pre code.hljs, .md-body pre code.hljs { background: transparent !important; padding: 0 !important; font-size: inherit; }
+
+    /* ---------- Rendered markdown ---------- */
+    .md-body { padding: 20px 24px; font-size: 14px; line-height: 1.7; color: var(--text-primary); overflow-wrap: anywhere; }
+    .md-body > *:first-child { margin-top: 0; }
+    .md-body > *:last-child { margin-bottom: 0; }
+    .md-body h1, .md-body h2, .md-body h3, .md-body h4, .md-body h5, .md-body h6 {
+      font-family: 'DM Sans', 'Inter', system-ui, sans-serif; font-weight: 700; line-height: 1.25; margin: 1.6em 0 0.6em;
+    }
+    .md-body h1 { font-size: 1.7em; padding-bottom: .3em; border-bottom: 1px solid var(--border-color); }
+    .md-body h2 { font-size: 1.4em; padding-bottom: .3em; border-bottom: 1px solid var(--border-color); }
+    .md-body h3 { font-size: 1.2em; }
+    .md-body h4 { font-size: 1.05em; }
+    .md-body h5, .md-body h6 { font-size: .95em; color: var(--text-secondary); }
+    .md-body p, .md-body ul, .md-body ol, .md-body blockquote, .md-body pre, .md-body table, .md-body details { margin: 0 0 1em; }
+    .md-body ul { list-style: disc; padding-left: 1.6em; }
+    .md-body ol { list-style: decimal; padding-left: 1.6em; }
+    .md-body li + li { margin-top: .25em; }
+    .md-body li > ul, .md-body li > ol { margin: .25em 0 0; }
+    .md-body li.task-item, .md-body li:has(> input[type=checkbox]) { list-style: none; margin-left: -1.2em; }
+    .md-body a { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; }
+    html.dark .md-body a { color: #60a5fa; }
+    .md-body blockquote { padding: .2em 1em; border-left: 3px solid var(--border-strong); color: var(--text-secondary); }
+    .md-body :not(pre) > code { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 6px; padding: .1em .4em; font-size: .88em; }
+    .md-body pre { background: var(--bg-subtle); border: 1px solid var(--border-color); border-radius: 10px; padding: 14px 16px; overflow: auto; font-size: 12.5px; line-height: 1.55; }
+    .md-body table { border-collapse: collapse; display: block; overflow: auto; width: max-content; max-width: 100%; }
+    .md-body th, .md-body td { border: 1px solid var(--border-color); padding: 6px 12px; }
+    .md-body th { background: var(--bg-subtle); font-weight: 600; }
+    .md-body img { max-width: 100%; border-radius: 8px; }
+    .md-body hr { border: 0; border-top: 1px solid var(--border-color); margin: 1.5em 0; }
+    .md-body input[type=checkbox] { margin-right: .4em; }
+
+    /* ---------- Layout: pin footer to bottom ---------- */
+    .app-body { min-height: 100vh; min-height: 100dvh; }
+
+    /* ---------- Table preview (sheets / csv) ---------- */
+    .tbl { border-collapse: separate; border-spacing: 0; font-size: 12px; width: max-content; min-width: 100%; }
+    .tbl th, .tbl td { padding: 4px 10px; border-bottom: 1px solid var(--border-color); border-right: 1px solid var(--border-color); white-space: nowrap; max-width: 360px; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+    .tbl thead th { position: sticky; top: 0; background: var(--bg-subtle); color: var(--text-muted); font-weight: 600; z-index: 1; }
+    .tbl .rn { position: sticky; left: 0; background: var(--bg-subtle); color: var(--text-muted); text-align: right; z-index: 1; }
+    .tbl thead .rn { z-index: 2; }
+    .tbl tbody tr:hover td { background: var(--bg-hover); }
+
+    /* ---------- PDF viewer ---------- */
+    .pdf-page { margin: 0 auto 12px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+    .pdf-page canvas { display: block; width: 100%; height: auto; }
+  </style>
+</head>
+<body class="app-body flex flex-col antialiased selection:bg-zinc-500 selection:text-white">
+
+  <header class="sticky top-0 z-30 border-b t-border t-glass">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-3">
+      <div id="header-brand" class="flex items-center gap-2.5 min-w-0">
+        <a href="https://psv.im" class="flex items-center gap-2.5 shrink-0 group">
+          <img
+            src="https://psv.im/favicon.ico"
+            alt="psv.im"
+            onerror="this.style.display='none'"
+            class="w-5 h-5 rounded object-contain shrink-0 transition-transform group-hover:scale-105"
+          />
+          <span class="font-display font-semibold tracking-tight text-sm sm:text-base t-text-primary">psv.im</span>
+        </a>
+        <span id="repo-desc-sep" class="hidden sm:inline t-text-muted text-sm">/</span>
+        <span id="repo-description" class="hidden sm:inline text-xs sm:text-sm t-text-secondary truncate max-w-xs md:max-w-md"></span>
+      </div>
+
+      <div id="header-actions" class="flex items-center gap-2 sm:gap-2.5 flex-1 sm:flex-initial justify-end sm:max-w-lg">
+        <button
+          id="mobile-search-btn"
+          type="button"
+          aria-label="Search files"
+          class="sm:hidden p-1.5 rounded-lg t-surface border t-text-secondary hover:t-text-primary transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <div id="search-wrapper" class="hidden sm:block relative flex-1 w-full sm:w-52 md:w-64">
+          <svg class="w-4 h-4 t-text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search files & folders..."
+            autocomplete="off"
+            spellcheck="false"
+            class="w-full pl-9 pr-8 py-1.5 rounded-lg t-surface border text-[13px] t-text-primary placeholder:opacity-50 focus:outline-none focus:ring-2 focus:ring-zinc-400/30 transition-all"
+          />
+          <button
+            id="mobile-search-close"
+            type="button"
+            aria-label="Close search"
+            class="sm:hidden p-1 t-text-muted hover:t-text-primary absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+          <kbd class="hidden md:inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] t-text-muted t-subtle border rounded absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">/</kbd>
+        </div>
+
+        <button
+          id="header-repo-btn"
+          type="button"
+          title="Connect or Switch Repository"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg t-surface border text-xs font-medium t-text-secondary hover:t-text-primary transition-colors cursor-pointer shrink-0"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+          <span id="header-repo-label" class="hidden sm:inline max-w-[140px] truncate">Repo</span>
+        </button>
+
+        <button
+          id="theme-btn"
+          type="button"
+          aria-label="Toggle Light and Dark Theme"
+          class="p-1.5 rounded-lg t-surface border t-text-secondary hover:t-text-primary transition-colors cursor-pointer shrink-0"
+          title="Switch Theme"
+        >
+          <svg id="icon-sun" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg id="icon-moon" class="w-4 h-4" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 space-y-3">
+
+    <div class="flex items-center justify-between gap-3">
+      <div id="filter-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5"></div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="mobile-folders-btn"
+          type="button"
+          aria-expanded="false"
+          class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl t-surface border text-xs font-medium t-text-secondary hover:t-text-primary cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Folders</span>
+        </button>
+
+        <div class="inline-flex rounded-xl t-surface border p-0.5">
+          <button
+            id="view-list-btn"
+            type="button"
+            title="List View"
+            class="p-1.5 rounded-lg t-btn-primary transition-colors cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+          </button>
+          <button
+            id="view-grid-btn"
+            type="button"
+            title="Grid View"
+            class="p-1.5 rounded-lg t-text-muted hover:t-text-primary transition-colors cursor-pointer"
+          >
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative flex flex-col lg:flex-row gap-5 items-start">
+
+      <aside id="folder-sidebar" class="hidden lg:block absolute right-0 top-0 z-20 lg:static w-64 max-w-[82vw] lg:w-56 shrink-0 lg:sticky lg:top-16 t-surface border rounded-2xl shadow-xl lg:shadow-none overflow-hidden">
+        <button
+          id="folder-panel-toggle"
+          type="button"
+          aria-expanded="true"
+          class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-left hover:bg-zinc-500/5 transition-colors cursor-pointer"
+        >
+          <span class="flex items-center gap-1.5">
+            <svg id="folder-panel-caret" class="w-3.5 h-3.5 t-text-muted transition-transform duration-200 rotate-90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+            <span class="text-[11px] font-semibold uppercase tracking-wider t-text-muted">Folders</span>
+          </span>
+          <span id="folder-total-badge" class="text-[11px] font-medium px-2 py-0.5 rounded-full t-subtle border t-text-secondary">0</span>
+        </button>
+        <div id="folder-tree-container" class="px-2 pb-2 pt-1 border-t t-border max-h-72 lg:max-h-[calc(100dvh-9rem)] overflow-y-auto space-y-0.5 text-sm"></div>
+      </aside>
+
+      <section class="flex-1 min-w-0 w-full t-surface border rounded-2xl overflow-hidden">
+        <div class="px-4 sm:px-5 py-3 border-b t-border t-surface flex items-center justify-between gap-3 flex-wrap">
+          <nav id="breadcrumbs" aria-label="Breadcrumb" class="flex items-center flex-wrap gap-1.5 text-xs sm:text-sm"></nav>
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 text-xs t-text-muted cursor-pointer select-none">
+              <input id="show-system-toggle" type="checkbox" class="rounded border-zinc-400 cursor-pointer" />
+              <span>System files</span>
+            </label>
+            <span id="dir-item-count" class="text-xs t-text-muted"></span>
+          </div>
+        </div>
+
+        <div id="status-box" class="py-12 sm:py-16 px-4 sm:px-6 text-center">
+          <div id="status-spinner" class="inline-block w-5 h-5 border-2 border-current border-t-transparent rounded-full animate-spin t-text-muted mb-3"></div>
+          <p id="status-text" class="text-sm t-text-secondary"></p>
+
+          <div id="setup-card" class="hidden max-w-md mx-auto mt-2 p-5 sm:p-6 rounded-2xl t-surface border text-left space-y-4 overflow-hidden">
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-9 h-9 rounded-xl t-subtle border flex items-center justify-center shrink-0 t-text-primary">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+              </div>
+              <div class="min-w-0 flex-1">
+                <h2 class="text-sm font-semibold t-text-primary">Connect GitHub Repository</h2>
+                <p id="setup-card-sub" class="text-xs t-text-secondary mt-0.5 break-words overflow-hidden">
+                  Enter your public GitHub repository (username/repo) to load your folders and files.
+                </p>
+              </div>
+            </div>
+
+            <form id="inline-connect-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+              <input
+                id="inline-repo-input"
+                type="text"
+                placeholder="username/repo"
+                autocomplete="off"
+                spellcheck="false"
+                class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl t-subtle border text-xs sm:text-sm t-text-primary focus:outline-none focus:ring-2 focus:ring-zinc-400/30"
+              />
+              <button type="submit" class="px-4 py-2.5 rounded-xl t-btn-primary text-xs sm:text-sm font-medium cursor-pointer shrink-0">
+                Load Repository
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div id="list-view" class="hidden"></div>
+
+        <div id="grid-view" class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 hidden"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="mt-auto shrink-0 border-t t-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex flex-row items-center justify-between gap-2 text-[11px] leading-5 t-text-muted">
+      <span>© <span id="year"></span> psv.im</span>
+      <a href="mailto:vops@tuta.io" class="hover:t-text-primary transition-colors truncate">vops@tuta.io</a>
+    </div>
+  </footer>
+
+  <div id="source-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="t-surface border rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold t-text-primary">Repository Source</h3>
+        <button id="close-source-modal" type="button" class="p-1.5 rounded-lg t-text-muted hover:t-text-primary cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <form id="source-form" class="space-y-3">
+        <input
+          id="source-repo-input"
+          type="text"
+          placeholder="username/repository"
+          class="w-full px-3.5 py-2.5 rounded-xl t-subtle border text-xs sm:text-sm t-text-primary focus:outline-none focus:ring-2 focus:ring-zinc-400/30"
+        />
+        <div class="flex items-center justify-end gap-2">
+          <button id="cancel-source-btn" type="button" class="px-3.5 py-2 rounded-xl t-subtle border text-xs font-medium t-text-secondary cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl t-btn-primary text-xs font-medium cursor-pointer">
+            Load Files
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="preview-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6">
+    <div class="t-surface border rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-4 sm:px-5 py-2.5 border-b t-border flex flex-wrap items-center justify-between gap-y-2 gap-x-3">
+        <div class="flex items-center gap-2.5 min-w-0 flex-1">
+          <span id="modal-ext-badge" class="px-2 py-0.5 rounded-md text-[11px] font-medium uppercase t-subtle border shrink-0"></span>
+          <div class="min-w-0">
+            <h3 id="modal-file-name" class="text-sm font-semibold t-text-primary truncate"></h3>
+            <p id="modal-file-meta" class="text-[11px] t-text-muted truncate"></p>
+          </div>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close Preview" class="order-2 sm:order-3 shrink-0 p-1.5 rounded-xl t-subtle border t-text-secondary hover:t-text-primary cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <div class="order-3 sm:order-2 w-full sm:w-auto flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar sm:justify-end">
+          <button id="modal-prev" type="button" aria-label="Previous file" title="Previous file (←)" class="shrink-0 inline-flex p-1.5 rounded-lg t-subtle border t-text-secondary hover:t-text-primary cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button id="modal-next" type="button" aria-label="Next file" title="Next file (→)" class="shrink-0 inline-flex p-1.5 rounded-lg t-subtle border t-text-secondary hover:t-text-primary cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+          <button id="modal-copy-link" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg t-btn-primary text-xs font-medium cursor-pointer whitespace-nowrap">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            <span class="hidden sm:inline">Copy Link</span>
+          </button>
+          <button id="modal-download-btn" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg t-subtle border text-xs font-medium t-text-primary hover:opacity-85 transition-opacity cursor-pointer whitespace-nowrap">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span class="hidden sm:inline">Download</span>
+          </button>
+          <a id="modal-open-direct" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg t-subtle border text-xs font-medium t-text-primary hover:opacity-85 transition-opacity whitespace-nowrap">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            <span class="hidden sm:inline">Open</span>
+          </a>
+        </div>
+      </div>
+
+      <div id="modal-stage" class="flex-1 overflow-auto p-4 sm:p-6 flex items-center justify-center min-h-[260px] t-subtle"></div>
+
+      <div class="px-4 sm:px-5 py-1.5 border-t t-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <code id="modal-public-url" class="t-text-secondary truncate select-all"></code>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div class="px-3.5 py-2 rounded-xl t-btn-primary shadow-lg text-xs font-medium flex items-center gap-2">
+      <svg class="w-3.5 h-3.5 text-emerald-400 dark:text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+      <span id="toast-message">Copied</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PUBLIC_DOMAIN = 'https://psv.im';
+      const SYSTEM_ROOT_FILES = new Set(['index.html', 'CNAME', '.gitignore', '.nojekyll', '404.html']);
+
+      const state = {
+        owner: '',
+        repo: '',
+        branch: 'main',
+        description: '',
+        rawEntries: [],
+        files: [],
+        folders: [],
+        currentDir: '',
+        searchQuery: '',
+        activeFilter: 'all',
+        showSystemFiles: false,
+        viewMode: 'list',
+        expandedDirs: new Set(['']),
+        previewFile: null,
+      };
+
+      const els = {
+        year: document.getElementById('year'),
+        headerBrand: document.getElementById('header-brand'),
+        repoDescription: document.getElementById('repo-description'),
+        repoDescSep: document.getElementById('repo-desc-sep'),
+        mobileSearchBtn: document.getElementById('mobile-search-btn'),
+        mobileSearchClose: document.getElementById('mobile-search-close'),
+        searchWrapper: document.getElementById('search-wrapper'),
+        searchInput: document.getElementById('search-input'),
+        headerRepoBtn: document.getElementById('header-repo-btn'),
+        headerRepoLabel: document.getElementById('header-repo-label'),
+        themeBtn: document.getElementById('theme-btn'),
+        filterChips: document.getElementById('filter-chips'),
+        mobileFoldersBtn: document.getElementById('mobile-folders-btn'),
+        folderSidebar: document.getElementById('folder-sidebar'),
+        folderPanelToggle: document.getElementById('folder-panel-toggle'),
+        folderPanelCaret: document.getElementById('folder-panel-caret'),
+        folderTotalBadge: document.getElementById('folder-total-badge'),
+        folderTreeContainer: document.getElementById('folder-tree-container'),
+        viewListBtn: document.getElementById('view-list-btn'),
+        viewGridBtn: document.getElementById('view-grid-btn'),
+        breadcrumbs: document.getElementById('breadcrumbs'),
+        showSystemToggle: document.getElementById('show-system-toggle'),
+        dirItemCount: document.getElementById('dir-item-count'),
+        statusBox: document.getElementById('status-box'),
+        statusSpinner: document.getElementById('status-spinner'),
+        statusText: document.getElementById('status-text'),
+        setupCard: document.getElementById('setup-card'),
+        setupCardSub: document.getElementById('setup-card-sub'),
+        inlineConnectForm: document.getElementById('inline-connect-form'),
+        inlineRepoInput: document.getElementById('inline-repo-input'),
+        listView: document.getElementById('list-view'),
+        gridView: document.getElementById('grid-view'),
+        sourceModal: document.getElementById('source-modal'),
+        sourceForm: document.getElementById('source-form'),
+        sourceRepoInput: document.getElementById('source-repo-input'),
+        closeSourceModal: document.getElementById('close-source-modal'),
+        cancelSourceBtn: document.getElementById('cancel-source-btn'),
+        previewModal: document.getElementById('preview-modal'),
+        modalExtBadge: document.getElementById('modal-ext-badge'),
+        modalFileName: document.getElementById('modal-file-name'),
+        modalFileMeta: document.getElementById('modal-file-meta'),
+        modalCopyLink: document.getElementById('modal-copy-link'),
+        modalDownloadBtn: document.getElementById('modal-download-btn'),
+        modalPrev: document.getElementById('modal-prev'),
+        modalNext: document.getElementById('modal-next'),
+        modalOpenDirect: document.getElementById('modal-open-direct'),
+        modalClose: document.getElementById('modal-close'),
+        modalStage: document.getElementById('modal-stage'),
+        modalPublicUrl: document.getElementById('modal-public-url'),
+        toast: document.getElementById('toast'),
+        toastMessage: document.getElementById('toast-message'),
+      };
+
+      els.year.textContent = new Date().getFullYear();
+
+      function getTheme() {
+        return document.documentElement.getAttribute('data-theme') ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      }
+
+      function updateThemeIcon() {
+        const dark = getTheme() === 'dark';
+        const hl = document.getElementById('hljs-light');
+        const hd = document.getElementById('hljs-dark');
+        if (hl) hl.disabled = dark;
+        if (hd) hd.disabled = !dark;
+        const sun = document.getElementById('icon-sun');
+        const moon = document.getElementById('icon-moon');
+        if (sun) sun.style.display = dark ? 'none' : '';
+        if (moon) moon.style.display = dark ? '' : 'none';
+      }
+
+      function applyTheme(t) {
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.classList.toggle('dark', t === 'dark');
+        updateThemeIcon();
+      }
+
+      function prefersReducedMotion() {
+        return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+      }
+
+      function themeOrigin() {
+        const b = els.themeBtn, r = b && b.getBoundingClientRect();
+        return r && r.width ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: innerWidth / 2, y: innerHeight / 2 };
+      }
+
+      let themeAnimating = false;
+      function transitionTheme(t, origin) {
+        const root = document.documentElement;
+        if (prefersReducedMotion()) { applyTheme(t); return; }
+        if (document.startViewTransition) {
+          const o = origin || themeOrigin();
+          const r = Math.hypot(Math.max(o.x, innerWidth - o.x), Math.max(o.y, innerHeight - o.y));
+          themeAnimating = true;
+          const vt = document.startViewTransition(function () { applyTheme(t); });
+          vt.ready.then(function () {
+            root.animate(
+              { clipPath: ['circle(0px at ' + o.x + 'px ' + o.y + 'px)', 'circle(' + r + 'px at ' + o.x + 'px ' + o.y + 'px)'] },
+              { duration: 700, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' }
+            );
+          }).catch(function () {});
+          vt.finished.then(function () { themeAnimating = false; }, function () { themeAnimating = false; });
+          return;
+        }
+        root.classList.add('theme-fade');
+        applyTheme(t);
+        setTimeout(function () { root.classList.remove('theme-fade'); }, 500);
+      }
+
+      function setTheme(t, origin) {
+        try { localStorage.setItem('vps-theme', t); } catch (e) {}
+        if (document.documentElement.getAttribute('data-theme') === t) { updateThemeIcon(); return; }
+        transitionTheme(t, origin);
+      }
+
+      updateThemeIcon();
+
+      els.themeBtn.addEventListener('click', function () {
+        setTheme(getTheme() === 'dark' ? 'light' : 'dark', themeOrigin());
+      });
+
+      window.addEventListener('storage', function (e) {
+        if (themeAnimating) return;
+        if (e.key === 'vps-theme' && e.newValue && document.documentElement.getAttribute('data-theme') !== e.newValue) {
+          transitionTheme(e.newValue);
+        }
+      });
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toastMessage.textContent = msg;
+        els.toast.classList.remove('opacity-0', 'translate-y-2');
+        els.toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.remove('opacity-100', 'translate-y-0');
+          els.toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2000);
+      }
+
+      function copyText(text, label = 'Copied to clipboard') {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast(label);
+        } catch (err) {
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(() => showToast(label));
+          }
+        }
+        document.body.removeChild(textarea);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes && bytes !== 0) return '—';
+        if (bytes < 1024) return bytes + ' B';
+        const units = ['KB', 'MB', 'GB'];
+        let i = -1;
+        let size = bytes;
+        do {
+          size /= 1024;
+          i++;
+        } while (size >= 1024 && i < units.length - 1);
+        return (size >= 10 ? size.toFixed(0) : size.toFixed(1)) + ' ' + units[i];
+      }
+
+      function getExtension(name) {
+        const idx = name.lastIndexOf('.');
+        return idx > 0 ? name.slice(idx + 1).toLowerCase() : '';
+      }
+
+      const CATEGORY_META = {
+        pdf: { label: 'PDF', order: 1 },
+        docs: { label: 'Docs', order: 2 },
+        html: { label: 'HTML', order: 3 },
+        sheets: { label: 'Sheets', order: 4 },
+        slides: { label: 'Slides', order: 5 },
+        images: { label: 'Images', order: 6 },
+        videos: { label: 'Videos', order: 7 },
+        audio: { label: 'Audio', order: 8 },
+        code: { label: 'Code', order: 9 },
+        fonts: { label: 'Fonts', order: 10 },
+        archives: { label: 'Archives', order: 11 },
+        other: { label: 'Files', order: 12 },
+      };
+
+      const SEARCH_ALIASES = {
+        pdf: 'pdf portable document',
+        docs: 'doc docx word document note notes text markdown readme rtf odt epub',
+        html: 'html htm webpage web page note notes',
+        sheets: 'xls xlsx csv tsv ods spreadsheet excel sheet sheets table',
+        slides: 'ppt pptx odp presentation slide slides powerpoint deck',
+        images: 'png jpg jpeg gif webp svg ico avif bmp tiff heic image images photo picture icon',
+        videos: 'mp4 webm mov mkv avi m4v flv video videos movie clip',
+        audio: 'mp3 wav ogg m4a flac aac opus wma audio sound music voice',
+        code: 'php js jsx ts tsx py java c cpp h hpp cs go rs rb sh bash zsh ps1 css scss less json xml yaml yml toml sql ini env vue svelte astro dart kt swift lua r m code script',
+        fonts: 'woff woff2 ttf otf eot font fonts typeface',
+        archives: 'zip tar gz tgz bz2 xz rar 7z dmg iso apk deb rpm archive compressed',
+        other: 'file binary asset',
+      };
+
+      function classifyExt(ext) {
+        if (!ext) return 'other';
+        if (ext === 'pdf') return 'pdf';
+        if (['html', 'htm', 'xhtml', 'mhtml'].includes(ext)) return 'html';
+        if (['doc', 'docx', 'docm', 'dot', 'dotx', 'odt', 'rtf', 'txt', 'md', 'markdown', 'mdx', 'tex', 'epub', 'pages', 'log', 'srt', 'vtt', 'nfo'].includes(ext)) return 'docs';
+        if (['xls', 'xlsx', 'xlsm', 'xlsb', 'csv', 'tsv', 'ods', 'numbers'].includes(ext)) return 'sheets';
+        if (['ppt', 'pptx', 'pptm', 'pps', 'ppsx', 'odp', 'key'].includes(ext)) return 'slides';
+        if (['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico', 'avif', 'bmp', 'tiff', 'tif', 'heic', 'heif', 'psd', 'ai', 'eps'].includes(ext)) return 'images';
+        if (['mp4', 'webm', 'mov', 'mkv', 'avi', 'm4v', 'flv', 'wmv', '3gp', 'ogv'].includes(ext)) return 'videos';
+        if (['mp3', 'wav', 'ogg', 'm4a', 'flac', 'aac', 'opus', 'wma', 'mid', 'midi'].includes(ext)) return 'audio';
+        if ([
+          'php', 'phtml', 'php3', 'php4', 'php5', 'phps',
+          'js', 'mjs', 'cjs', 'jsx', 'ts', 'mts', 'cts', 'tsx',
+          'py', 'pyw', 'ipynb', 'java', 'kt', 'kts', 'scala', 'groovy',
+          'c', 'cpp', 'cc', 'cxx', 'h', 'hpp', 'hh', 'cs', 'fs',
+          'go', 'rs', 'rb', 'erb', 'pl', 'pm', 'lua', 'r', 'rmd', 'swift', 'dart',
+          'sh', 'bash', 'zsh', 'fish', 'ps1', 'bat', 'cmd',
+          'css', 'scss', 'sass', 'less', 'styl',
+          'vue', 'svelte', 'astro',
+          'json', 'jsonc', 'json5', 'xml', 'xsl', 'yaml', 'yml', 'toml', 'ini', 'cfg', 'conf', 'env', 'properties',
+          'jsonl', 'ndjson', 'diff', 'patch', 'sql', 'sqlite', 'db', 'graphql', 'gql', 'prisma', 'proto', 'dockerfile', 'makefile', 'gradle'
+        ].includes(ext)) return 'code';
+        if (['woff', 'woff2', 'ttf', 'otf', 'eot'].includes(ext)) return 'fonts';
+        if (['zip', 'tar', 'gz', 'tgz', 'bz2', 'xz', 'rar', '7z', 'dmg', 'iso', 'apk', 'aab', 'ipa', 'deb', 'rpm', 'jar', 'war'].includes(ext)) return 'archives';
+        return 'other';
+      }
+
+      function buildPublicUrl(path) {
+        const encoded = path.split('/').map(encodeURIComponent).join('/');
+        const isPrimaryResRepo =
+          state.owner.toLowerCase() === 'psvim' &&
+          state.repo.toLowerCase() === 'res';
+        if (isPrimaryResRepo) {
+          return `${PUBLIC_DOMAIN}/res/${encoded}`;
+        }
+        return `https://raw.githubusercontent.com/${encodeURIComponent(state.owner)}/${encodeURIComponent(state.repo)}/${encodeURIComponent(state.branch)}/${encoded}`;
+      }
+
+      function buildRawUrl(path) {
+        const encoded = path.split('/').map(encodeURIComponent).join('/');
+        return `https://raw.githubusercontent.com/${encodeURIComponent(state.owner)}/${encodeURIComponent(state.repo)}/${encodeURIComponent(state.branch)}/${encoded}`;
+      }
+
+      function isSystemPath(path) {
+        const segments = path.split('/');
+        if (segments.some((seg) => seg.startsWith('.'))) return true;
+        if (segments.length === 1 && SYSTEM_ROOT_FILES.has(segments[0])) return true;
+        return false;
+      }
+
+      function getScopeFiles() {
+        const prefix = state.currentDir ? state.currentDir + '/' : '';
+        return state.files.filter((f) => {
+          if (!state.currentDir) return true;
+          return f.path.startsWith(prefix);
+        });
+      }
+
+      function renderFilterChips() {
+        const scopeFiles = getScopeFiles();
+        const counts = { all: scopeFiles.length };
+        for (const f of scopeFiles) {
+          counts[f.category] = (counts[f.category] || 0) + 1;
+        }
+
+        const keys = ['all', ...Object.keys(CATEGORY_META).filter((k) => counts[k] > 0)];
+        if (!keys.includes(state.activeFilter)) {
+          state.activeFilter = 'all';
+        }
+
+        els.filterChips.innerHTML = keys
+          .map((key) => {
+            const active = state.activeFilter === key;
+            const label = key === 'all' ? 'All' : CATEGORY_META[key].label;
+            const count = counts[key] || 0;
+            const cls = active
+              ? 't-subtle border font-semibold t-text-primary shadow-2xs'
+              : 't-surface border t-text-secondary hover:t-text-primary';
+            return `
+              <button type="button" data-filter="${key}" class="px-3 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors cursor-pointer inline-flex items-center gap-1.5 ${cls}">
+                <span>${label}</span>
+                <span class="text-[11px] t-text-muted">${count}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        els.filterChips.querySelectorAll('button[data-filter]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeFilter = btn.getAttribute('data-filter');
+            renderFilterChips();
+            renderContent();
+          });
+        });
+      }
+
+      function renderFolderTree() {
+        const folderSet = new Set(['']);
+        for (const dir of state.folders) {
+          const parts = dir.split('/');
+          for (let i = 1; i <= parts.length; i++) {
+            folderSet.add(parts.slice(0, i).join('/'));
+          }
+        }
+
+        const allFolders = Array.from(folderSet).sort((a, b) => a.localeCompare(b));
+        els.folderTotalBadge.textContent = String(Math.max(0, allFolders.length - 1));
+
+        const childrenMap = new Map();
+        for (const f of allFolders) {
+          if (f === '') continue;
+          const idx = f.lastIndexOf('/');
+          const parent = idx === -1 ? '' : f.slice(0, idx);
+          if (!childrenMap.has(parent)) childrenMap.set(parent, []);
+          childrenMap.get(parent).push(f);
+        }
+
+        function countDirectAndNestedFiles(dirPath) {
+          if (!dirPath) return state.files.length;
+          const prefix = dirPath + '/';
+          return state.files.filter((file) => file.path.startsWith(prefix)).length;
+        }
+
+        function renderNode(dirPath, depth) {
+          const isRoot = dirPath === '';
+          const name = isRoot ? 'All Files' : dirPath.split('/').pop();
+          const kids = childrenMap.get(dirPath) || [];
+          const hasKids = kids.length > 0;
+          const isExpanded = state.expandedDirs.has(dirPath);
+          const isActive = state.currentDir === dirPath;
+          const fileCount = countDirectAndNestedFiles(dirPath);
+
+          const rowCls = isActive
+            ? 't-subtle border font-medium t-text-primary'
+            : 'border border-transparent t-text-secondary hover:t-text-primary hover:bg-zinc-500/5';
+
+          const paddingLeft = 8 + depth * 12;
+          let html = `
+            <div class="flex items-center rounded-xl transition-colors ${rowCls}" style="padding-left:${paddingLeft}px">
+              ${
+                hasKids && !isRoot
+                  ? `<button type="button" data-toggle-dir="${escapeHtml(dirPath)}" class="p-1 t-text-muted hover:t-text-primary cursor-pointer" aria-label="Expand folder">
+                      <svg class="w-3 h-3 transition-transform ${isExpanded ? 'rotate-90' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polyline points="9 18 15 12 9 6"></polyline>
+                      </svg>
+                    </button>`
+                  : `<span class="w-5 shrink-0"></span>`
+              }
+              <button type="button" data-nav-dir="${escapeHtml(dirPath)}" class="flex-1 min-w-0 py-1.5 pr-2.5 flex items-center justify-between gap-2 text-left text-xs cursor-pointer">
+                <span class="flex items-center gap-2 min-w-0">
+                  <svg class="w-3.5 h-3.5 shrink-0 ${isActive ? 't-text-primary' : 't-text-muted'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    ${
+                      isRoot
+                        ? '<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>'
+                        : '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>'
+                    }
+                  </svg>
+                  <span class="truncate">${escapeHtml(name)}</span>
+                </span>
+                <span class="text-[11px] t-text-muted shrink-0">${fileCount}</span>
+              </button>
+            </div>
+          `;
+
+          if (hasKids && (isRoot || isExpanded)) {
+            for (const kid of kids) {
+              html += renderNode(kid, isRoot ? 0 : depth + 1);
+            }
+          }
+          return html;
+        }
+
+        els.folderTreeContainer.innerHTML = renderNode('', 0);
+
+        els.folderTreeContainer.querySelectorAll('[data-toggle-dir]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const d = btn.getAttribute('data-toggle-dir');
+            if (state.expandedDirs.has(d)) state.expandedDirs.delete(d);
+            else state.expandedDirs.add(d);
+            renderFolderTree();
+          });
+        });
+
+        els.folderTreeContainer.querySelectorAll('[data-nav-dir]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            navigateTo(btn.getAttribute('data-nav-dir'));
+            if (window.innerWidth < 1024) {
+              els.folderSidebar.classList.add('hidden');
+              els.mobileFoldersBtn.setAttribute('aria-expanded', 'false');
+            }
+          });
+        });
+      }
+
+      function renderBreadcrumbs() {
+        const parts = state.currentDir ? state.currentDir.split('/') : [];
+        let html = `
+          <button type="button" data-crumb="" class="font-medium ${parts.length === 0 ? 't-text-primary' : 't-text-secondary hover:t-text-primary'} cursor-pointer">
+            psv.im
+          </button>
+        `;
+
+        let acc = '';
+        parts.forEach((part, idx) => {
+          acc = acc ? `${acc}/${part}` : part;
+          const isLast = idx === parts.length - 1;
+          html += `
+            <span class="t-text-muted">/</span>
+            <button type="button" data-crumb="${escapeHtml(acc)}" class="${isLast ? 'font-medium t-text-primary' : 't-text-secondary hover:t-text-primary'} truncate max-w-[140px] sm:max-w-[200px] cursor-pointer">
+              ${escapeHtml(part)}
+            </button>
+          `;
+        });
+
+        els.breadcrumbs.innerHTML = html;
+        els.breadcrumbs.querySelectorAll('[data-crumb]').forEach((btn) => {
+          btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-crumb')));
+        });
+      }
+
+      function getFilteredEntries() {
+        const q = state.searchQuery.trim().toLowerCase();
+        const isFiltering = Boolean(q) || state.activeFilter !== 'all';
+
+        if (isFiltering) {
+          const scopeFiles = getScopeFiles();
+          const terms = q.split(/\s+/).filter(Boolean);
+
+          const matchedFiles = scopeFiles.filter((f) => {
+            if (state.activeFilter !== 'all' && f.category !== state.activeFilter) return false;
+            if (!terms.length) return true;
+            const catLabel = CATEGORY_META[f.category]?.label.toLowerCase() || '';
+            const aliases = SEARCH_ALIASES[f.category] || '';
+            const haystack = `${f.name.toLowerCase()} ${f.path.toLowerCase()} ${f.ext} ${catLabel} ${aliases}`;
+            return terms.every((t) => haystack.includes(t));
+          });
+
+          return { dirs: [], files: matchedFiles, isFlatSearch: true };
+        }
+
+        const prefix = state.currentDir ? state.currentDir + '/' : '';
+        const directDirs = new Set();
+        for (const folder of state.folders) {
+          if (!folder.startsWith(prefix)) continue;
+          const rest = folder.slice(prefix.length);
+          if (!rest) continue;
+          const nextSeg = rest.split('/')[0];
+          directDirs.add(prefix + nextSeg);
+        }
+
+        const directFiles = state.files.filter((f) => f.dir === state.currentDir);
+        const sortedDirs = Array.from(directDirs)
+          .sort((a, b) => a.localeCompare(b))
+          .map((d) => ({ path: d, name: d.split('/').pop() }));
+
+        return { dirs: sortedDirs, files: directFiles, isFlatSearch: false };
+      }
+
+      function renderContent() {
+        renderBreadcrumbs();
+        const { dirs, files, isFlatSearch } = getFilteredEntries();
+        const total = dirs.length + files.length;
+
+        els.dirItemCount.textContent = `${total} ${total === 1 ? 'item' : 'items'}`;
+
+        if (total === 0) {
+          els.listView.classList.add('hidden');
+          els.gridView.classList.add('hidden');
+          els.statusBox.classList.remove('hidden');
+          els.statusSpinner.classList.add('hidden');
+          els.setupCard.classList.add('hidden');
+          els.statusText.classList.remove('hidden');
+          els.statusText.textContent =
+            state.files.length === 0
+              ? 'This repository has no published files yet.'
+              : 'No matching files or folders found.';
+          return;
+        }
+
+        els.statusBox.classList.add('hidden');
+
+        if (state.viewMode === 'list') {
+          els.gridView.classList.add('hidden');
+          els.listView.classList.remove('hidden');
+
+          let html = '';
+
+          for (const d of dirs) {
+            const subCount = state.files.filter((f) => f.path.startsWith(d.path + '/')).length;
+            html += `
+              <div data-open-dir="${escapeHtml(d.path)}" class="t-row px-4 sm:px-5 py-3 flex items-center justify-between gap-3 cursor-pointer transition-colors">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-medium t-text-primary truncate">${escapeHtml(d.name)}</p>
+                    <p class="text-[11px] t-text-muted">${subCount} ${subCount === 1 ? 'file' : 'files'}</p>
+                  </div>
+                </div>
+                <svg class="w-4 h-4 t-text-muted shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            `;
+          }
+
+          for (const f of files) {
+            const pubUrl = buildPublicUrl(f.path);
+            const extLabel = (f.ext || 'FILE').slice(0, 4).toUpperCase();
+            html += `
+              <div data-preview-path="${escapeHtml(f.path)}" class="t-row px-4 sm:px-5 py-3 flex items-center justify-between gap-3 cursor-pointer transition-colors group">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-8 h-8 rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 flex items-center justify-center text-[10px] font-semibold tracking-tight shrink-0">
+                    ${escapeHtml(extLabel)}
+                  </div>
+                  <div class="min-w-0">
+                    <p class="text-sm font-medium t-text-primary truncate">${escapeHtml(f.name)}</p>
+                    <p class="text-[11px] t-text-muted truncate">
+                      ${isFlatSearch && f.dir ? `${escapeHtml(f.dir)} · ` : ''}${formatBytes(f.size)}
+                    </p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-copy-url="${escapeHtml(pubUrl)}" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg t-subtle border text-xs font-medium t-text-secondary hover:t-text-primary transition-colors cursor-pointer whitespace-nowrap">
+                    Copy Link
+                  </button>
+                  <a href="${escapeHtml(pubUrl)}" target="_blank" rel="noopener noreferrer" data-stop-prop class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg t-subtle border text-xs font-medium t-text-secondary hover:t-text-primary transition-colors whitespace-nowrap">
+                    Open
+                  </a>
+                  <button type="button" data-download-path="${escapeHtml(f.path)}" title="Download" aria-label="Download ${escapeHtml(f.name)}" class="inline-flex items-center justify-center p-1.5 rounded-lg t-subtle border t-text-secondary hover:t-text-primary transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          els.listView.innerHTML = html;
+        } else {
+          els.listView.classList.add('hidden');
+          els.gridView.classList.remove('hidden');
+
+          let html = '';
+
+          for (const d of dirs) {
+            const subCount = state.files.filter((f) => f.path.startsWith(d.path + '/')).length;
+            html += `
+              <div data-open-dir="${escapeHtml(d.path)}" class="t-surface border rounded-2xl p-4 flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="flex items-center justify-between">
+                  <div class="w-9 h-9 rounded-lg bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </div>
+                  <span class="text-[11px] t-text-muted shrink-0">${subCount} ${subCount === 1 ? 'file' : 'files'}</span>
+                </div>
+                <p class="text-sm font-semibold t-text-primary truncate">${escapeHtml(d.name)}</p>
+              </div>
+            `;
+          }
+
+          for (const f of files) {
+            const pubUrl = buildPublicUrl(f.path);
+            const rawUrl = buildRawUrl(f.path);
+            const extLabel = (f.ext || 'FILE').slice(0, 4).toUpperCase();
+            const thumb =
+              f.category === 'images'
+                ? `<img src="${escapeHtml(rawUrl)}" alt="${escapeHtml(f.name)}" loading="lazy" class="w-full h-24 object-cover rounded-lg mb-2.5 bg-zinc-500/10" onerror="this.style.display='none'" />`
+                : '';
+
+            html += `
+              <div data-preview-path="${escapeHtml(f.path)}" class="t-surface border rounded-2xl p-3.5 flex flex-col justify-between gap-3 cursor-pointer">
+                <div class="min-w-0">
+                  ${thumb}
+                  <div class="flex items-start justify-between gap-2 mb-2">
+                    <span class="px-2 py-0.5 rounded-md bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 text-[10px] font-semibold shrink-0">
+                      ${escapeHtml(extLabel)}
+                    </span>
+                    <span class="text-[11px] t-text-muted shrink-0 whitespace-nowrap">${formatBytes(f.size)}</span>
+                  </div>
+                  <p class="text-sm font-semibold t-text-primary truncate" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</p>
+                  ${isFlatSearch && f.dir ? `<p class="text-[11px] t-text-muted truncate mt-0.5">${escapeHtml(f.dir)}</p>` : ''}
+                </div>
+                <div class="grid grid-cols-[1fr_1fr_auto] gap-1.5">
+                  <button type="button" data-copy-url="${escapeHtml(pubUrl)}" class="w-full inline-flex items-center justify-center py-1.5 rounded-lg t-subtle border text-xs font-medium t-text-secondary hover:t-text-primary transition-colors cursor-pointer whitespace-nowrap">
+                    Copy Link
+                  </button>
+                  <a href="${escapeHtml(pubUrl)}" target="_blank" rel="noopener noreferrer" data-stop-prop class="w-full inline-flex items-center justify-center py-1.5 rounded-lg t-subtle border text-xs font-medium t-text-secondary hover:t-text-primary transition-colors whitespace-nowrap">
+                    Open
+                  </a>
+                  <button type="button" data-download-path="${escapeHtml(f.path)}" title="Download" aria-label="Download ${escapeHtml(f.name)}" class="inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg t-subtle border t-text-secondary hover:t-text-primary transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          els.gridView.innerHTML = html;
+        }
+
+        const activeContainer = state.viewMode === 'list' ? els.listView : els.gridView;
+
+        activeContainer.querySelectorAll('[data-open-dir]').forEach((el) => {
+          el.addEventListener('click', () => navigateTo(el.getAttribute('data-open-dir')));
+        });
+
+        activeContainer.querySelectorAll('[data-copy-url]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyText(btn.getAttribute('data-copy-url'), 'Link copied');
+          });
+        });
+
+        activeContainer.querySelectorAll('[data-download-path]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const f = state.files.find((item) => item.path === btn.getAttribute('data-download-path'));
+            if (f) downloadFile(f);
+          });
+        });
+
+        activeContainer.querySelectorAll('[data-stop-prop]').forEach((a) => {
+          a.addEventListener('click', (e) => e.stopPropagation());
+        });
+
+        activeContainer.querySelectorAll('[data-preview-path]').forEach((card) => {
+          card.addEventListener('click', () => {
+            const p = card.getAttribute('data-preview-path');
+            const file = state.files.find((item) => item.path === p);
+            if (file) openPreviewModal(file);
+          });
+        });
+      }
+
+      function navigateTo(dirPath) {
+        state.currentDir = dirPath || '';
+        if (state.currentDir) {
+          const parts = state.currentDir.split('/');
+          for (let i = 1; i <= parts.length; i++) {
+            state.expandedDirs.add(parts.slice(0, i).join('/'));
+          }
+        }
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            const nextHash = state.currentDir ? `#/${state.currentDir}` : '#';
+            window.history.replaceState(null, '', nextHash);
+          }
+        } catch (e) {}
+        renderFolderTree();
+        renderFilterChips();
+        renderContent();
+      }
+
+      /* ---------- Preview helpers ---------- */
+      const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
+      const LIBS = {
+        hljs: CDN + 'highlight.js/11.9.0/highlight.min.js',
+        marked: CDN + 'marked/12.0.2/marked.min.js',
+        purify: CDN + 'dompurify/3.1.6/purify.min.js',
+        pdf: CDN + 'pdf.js/3.11.174/pdf.min.js',
+        pdfWorker: CDN + 'pdf.js/3.11.174/pdf.worker.min.js',
+        xlsx: CDN + 'xlsx/0.18.5/xlsx.full.min.js',
+        mammoth: CDN + 'mammoth/1.6.0/mammoth.browser.min.js',
+        jszip: CDN + 'jszip/3.10.1/jszip.min.js',
+      };
+      const SHEET_EXTS = new Set(['xlsx', 'xlsm', 'xlsb', 'xls', 'ods', 'csv', 'tsv']);
+      const DOCX_EXTS = new Set(['docx', 'docm', 'dotx']);
+      const ZIP_EXTS = new Set(['zip', 'jar', 'war', 'apk', 'aab', 'ipa', 'epub']);
+      const NATIVE_IMG = new Set(['png', 'jpg', 'jpeg', 'gif', 'webp', 'avif', 'bmp', 'ico']);
+      const BIG_FILE_LIMIT = 40 * 1024 * 1024;
+      const OFFICE_EXTS = new Set(['doc', 'docx', 'docm', 'dot', 'dotx', 'odt', 'rtf', 'xls', 'xlsx', 'xlsm', 'xlsb', 'ods', 'ppt', 'pptx', 'pptm', 'pps', 'ppsx', 'odp']);
+      const BINARY_EXTS = new Set(['epub', 'pages', 'numbers', 'key', 'sqlite', 'db']);
+      const TEXT_LIMIT = 1000000;
+      const HIGHLIGHT_LIMIT = 300000;
+      const HLJS_ALIAS = {
+        mjs: 'javascript', cjs: 'javascript', jsx: 'javascript', mts: 'typescript', cts: 'typescript', tsx: 'typescript',
+        phtml: 'php', php3: 'php', php4: 'php', php5: 'php', phps: 'php', pyw: 'python',
+        sh: 'bash', zsh: 'bash', fish: 'bash', bat: 'dos', cmd: 'dos', ps1: 'powershell',
+        kt: 'kotlin', kts: 'kotlin', rs: 'rust', rb: 'ruby', yml: 'yaml',
+        html: 'xml', htm: 'xml', xhtml: 'xml', xsl: 'xml', svg: 'xml', vue: 'xml', svelte: 'xml', astro: 'xml',
+        jsonc: 'json', json5: 'json', ipynb: 'json', conf: 'ini', cfg: 'ini', env: 'ini', toml: 'ini',
+        cs: 'csharp', h: 'c', hpp: 'cpp', hh: 'cpp', cc: 'cpp', cxx: 'cpp', gql: 'graphql',
+        md: 'markdown', mdx: 'markdown', sass: 'scss', gradle: 'groovy', pl: 'perl', pm: 'perl', rmd: 'markdown',
+      };
+      const scriptCache = {};
+      let previewToken = 0;
+      let pdfState = null;
+      let previewFont = null;
+
+      function loadScript(src) {
+        if (!scriptCache[src]) {
+          scriptCache[src] = new Promise((resolve, reject) => {
+            const el = document.createElement('script');
+            el.src = src;
+            el.onload = resolve;
+            el.onerror = () => { delete scriptCache[src]; reject(new Error('Failed to load ' + src)); };
+            document.head.appendChild(el);
+          });
+        }
+        return scriptCache[src];
+      }
+
+      async function ensureHighlight() {
+        if (!window.hljs) await loadScript(LIBS.hljs);
+      }
+
+      async function ensureMarkdown() {
+        await Promise.all([ensureHighlight(), loadScript(LIBS.marked), loadScript(LIBS.purify)]);
+      }
+
+      function setStage(centered) {
+        els.modalStage.className =
+          'flex-1 overflow-auto p-3 sm:p-4 flex justify-center min-h-[260px] t-subtle ' +
+          (centered ? 'items-center' : 'items-start');
+      }
+
+      function langFor(file) {
+        const key = file.ext || file.name.toLowerCase();
+        return HLJS_ALIAS[key] || key;
+      }
+
+      function highlightText(txt, file) {
+        if (!window.hljs || txt.length > HIGHLIGHT_LIMIT) return escapeHtml(txt);
+        const lang = langFor(file);
+        try {
+          if (['txt', 'plaintext', 'log', 'srt', 'vtt', 'nfo', 'jsonl', 'ndjson'].includes(lang)) return escapeHtml(txt);
+          if (hljs.getLanguage(lang)) return hljs.highlight(txt, { language: lang, ignoreIllegals: true }).value;
+          return hljs.highlightAuto(txt).value;
+        } catch (e) {
+          return escapeHtml(txt);
+        }
+      }
+
+      function codeBlockHtml(txt, file) {
+        const body = txt.replace(/\r\n?/g, '\n').replace(/\n$/, '');
+        const lines = body.split('\n').length;
+        const gutter = Array.from({ length: lines }, (_, i) => i + 1).join('\n');
+        return `<div class="pv-box"><div class="code-wrap"><pre class="code-gutter" aria-hidden="true">${gutter}</pre><pre class="code-pre"><code class="hljs">${highlightText(body, file)}</code></pre></div></div>`;
+      }
+
+      function mountTabs(tabs, defaultKey, token) {
+        els.modalStage.innerHTML = '<div class="w-full space-y-3"><div id="pv-tabs" class="inline-flex max-w-full overflow-x-auto no-scrollbar rounded-xl t-surface border p-0.5"></div><div id="pv-body"></div></div>';
+        const tabBar = els.modalStage.querySelector('#pv-tabs');
+        const body = els.modalStage.querySelector('#pv-body');
+        tabBar.innerHTML = tabs
+          .map((t) => `<button type="button" data-pv-tab="${t.key}" class="px-3 py-1 rounded-lg text-xs font-medium whitespace-nowrap transition-colors cursor-pointer">${t.label}</button>`)
+          .join('');
+        const show = async (key) => {
+          tabBar.querySelectorAll('[data-pv-tab]').forEach((b) => {
+            const on = b.getAttribute('data-pv-tab') === key;
+            b.classList.toggle('t-btn-primary', on);
+            b.classList.toggle('t-text-muted', !on);
+          });
+          body.innerHTML = '<p class="text-xs t-text-muted">Loading…</p>';
+          try {
+            await tabs.find((t) => t.key === key).render(body);
+          } catch (e) {
+            if (token === previewToken) body.innerHTML = '<p class="text-xs t-text-secondary">Could not render this view.</p>';
+          }
+        };
+        tabBar.querySelectorAll('[data-pv-tab]').forEach((b) => b.addEventListener('click', () => show(b.getAttribute('data-pv-tab'))));
+        show(defaultKey);
+      }
+
+      async function renderMarkdownInto(body, txt, rawUrl) {
+        await ensureMarkdown();
+        const html = DOMPurify.sanitize(marked.parse(txt, { gfm: true }), { USE_PROFILES: { html: true } });
+        body.innerHTML = '<div class="pv-box"><article class="md-body"></article></div>';
+        const art = body.querySelector('.md-body');
+        art.innerHTML = html;
+
+        art.querySelectorAll('pre code').forEach((el) => {
+          const m = /language-([\w+-]+)/.exec(el.className);
+          const lang = m ? (HLJS_ALIAS[m[1]] || m[1]) : null;
+          const code = el.textContent;
+          try {
+            el.innerHTML = lang && hljs.getLanguage(lang)
+              ? hljs.highlight(code, { language: lang, ignoreIllegals: true }).value
+              : (code.length < 50000 && !lang ? hljs.highlightAuto(code).value : escapeHtml(code));
+          } catch (e) {}
+          el.classList.add('hljs');
+        });
+
+        const isAbsolute = (u) => /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(u);
+        art.querySelectorAll('img[src]').forEach((img) => {
+          const src = img.getAttribute('src');
+          if (!isAbsolute(src)) { try { img.src = new URL(src, rawUrl).href; } catch (e) {} }
+          img.setAttribute('referrerpolicy', 'no-referrer');
+          img.setAttribute('loading', 'lazy');
+        });
+        art.querySelectorAll('a[href]').forEach((a) => {
+          const href = a.getAttribute('href');
+          if (href.startsWith('#')) {
+            a.addEventListener('click', (e) => e.preventDefault());
+            return;
+          }
+          if (!isAbsolute(href)) { try { a.href = new URL(href, rawUrl).href; } catch (e) {} }
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        });
+      }
+
+      function renderHtmlPreviewInto(body, txt, rawUrl) {
+        const base = rawUrl.slice(0, rawUrl.lastIndexOf('/') + 1);
+        const frame = document.createElement('iframe');
+        frame.setAttribute('sandbox', 'allow-scripts');
+        frame.setAttribute('referrerpolicy', 'no-referrer');
+        frame.className = 'w-full h-[60vh] rounded-xl border t-border bg-white';
+        frame.srcdoc = `<base href="${base}">` + txt;
+        body.innerHTML = '';
+        body.appendChild(frame);
+      }
+
+      async function renderTextFile(file, rawUrl, token, sniff) {
+        setStage(false);
+        els.modalStage.innerHTML = '<p class="text-xs t-text-muted">Loading preview...</p>';
+        try {
+          const [res] = await Promise.all([fetch(rawUrl), ensureHighlight().catch(() => {})]);
+          if (!res.ok) throw new Error('fetch failed');
+          const txt = await res.text();
+          if (token !== previewToken) return;
+
+          if (sniff && (txt.indexOf('\u0000') !== -1 || (txt.match(/\uFFFD/g) || []).length > 20)) {
+            renderFallback(file);
+            return;
+          }
+
+          if (['md', 'markdown', 'mdx'].includes(file.ext)) {
+            mountTabs([
+              { key: 'rendered', label: 'Rendered', render: (b) => renderMarkdownInto(b, txt, rawUrl) },
+              { key: 'source', label: 'Source', render: (b) => { b.innerHTML = codeBlockHtml(txt, file); } },
+            ], 'rendered', token);
+          } else if (['html', 'htm', 'xhtml'].includes(file.ext)) {
+            mountTabs([
+              { key: 'source', label: 'Source', render: (b) => { b.innerHTML = codeBlockHtml(txt, file); } },
+              { key: 'preview', label: 'Live preview', render: (b) => renderHtmlPreviewInto(b, txt, rawUrl) },
+            ], 'source', token);
+          } else if (file.ext === 'json') {
+            let pretty = null;
+            try { pretty = JSON.stringify(JSON.parse(txt), null, 2); } catch (e) {}
+            if (pretty !== null && pretty !== txt.trim()) {
+              mountTabs([
+                { key: 'formatted', label: 'Formatted', render: (b) => { b.innerHTML = codeBlockHtml(pretty, file); } },
+                { key: 'raw', label: 'Raw', render: (b) => { b.innerHTML = codeBlockHtml(txt, file); } },
+              ], 'formatted', token);
+            } else {
+              els.modalStage.innerHTML = `<div class="w-full">${codeBlockHtml(txt, file)}</div>`;
+            }
+          } else {
+            els.modalStage.innerHTML = `<div class="w-full">${codeBlockHtml(txt, file)}</div>`;
+          }
+        } catch (e) {
+          if (token === previewToken) {
+            setStage(true);
+            els.modalStage.innerHTML = '<p class="text-xs t-text-secondary">Preview unavailable. Use Open or Download above.</p>';
+          }
+        }
+      }
+
+      function renderGoogleViewer(rawUrl, file) {
+        setStage(false);
+        const src = 'https://docs.google.com/gview?embedded=true&url=' + encodeURIComponent(rawUrl);
+        els.modalStage.innerHTML = '<div class="w-full"><iframe class="w-full h-[62vh] rounded-xl border t-border bg-white" title="Document viewer" sandbox="allow-scripts allow-same-origin allow-forms allow-popups" referrerpolicy="no-referrer"></iframe><p class="text-[11px] t-text-muted mt-2">Rendered by the Google Docs viewer using the raw file link.</p></div>';
+        els.modalStage.querySelector('iframe').src = src;
+      }
+
+      function cleanupPdf() {
+        if (!pdfState) return;
+        try { pdfState.observer && pdfState.observer.disconnect(); } catch (e) {}
+        try { pdfState.doc && pdfState.doc.destroy(); } catch (e) {}
+        pdfState = null;
+      }
+
+      async function renderPdf(file, rawUrl, token) {
+        setStage(false);
+        els.modalStage.innerHTML = '<p class="text-xs t-text-muted">Loading PDF...</p>';
+        try {
+          await loadScript(LIBS.pdf);
+          pdfjsLib.GlobalWorkerOptions.workerSrc = LIBS.pdfWorker;
+          const doc = await pdfjsLib.getDocument({ url: rawUrl }).promise;
+          if (token !== previewToken) { doc.destroy(); return; }
+
+          cleanupPdf();
+          els.modalStage.innerHTML = `
+            <div class="w-full space-y-2">
+              <p class="text-[11px] t-text-muted">${doc.numPages} ${doc.numPages === 1 ? 'page' : 'pages'}</p>
+              <div id="pdf-pages" class="w-full max-h-[62vh] overflow-auto rounded-xl border t-border p-3" style="background:rgba(113,113,122,.15)"></div>
+            </div>`;
+          const container = els.modalStage.querySelector('#pdf-pages');
+          const first = await doc.getPage(1);
+          const base = first.getViewport({ scale: 1 });
+          const avail = Math.max(240, container.clientWidth - 24);
+          const cssWidth = Math.min(avail, Math.max(base.width * 1.6, 480));
+          const cssScale = cssWidth / base.width;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const holder = entry.target;
+              observer.unobserve(holder);
+              const n = Number(holder.getAttribute('data-page'));
+              doc.getPage(n).then((page) => {
+                const vp = page.getViewport({ scale: cssScale * dpr });
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.floor(vp.width);
+                canvas.height = Math.floor(vp.height);
+                holder.style.height = (vp.height / dpr) + 'px';
+                holder.appendChild(canvas);
+                return page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+              }).catch(() => {});
+            });
+          }, { root: container, rootMargin: '600px 0px' });
+
+          pdfState = { doc, observer };
+          for (let i = 1; i <= doc.numPages; i++) {
+            const holder = document.createElement('div');
+            holder.className = 'pdf-page';
+            holder.setAttribute('data-page', String(i));
+            holder.style.width = cssWidth + 'px';
+            holder.style.height = (base.height * cssScale) + 'px';
+            container.appendChild(holder);
+            observer.observe(holder);
+          }
+        } catch (e) {
+          if (token === previewToken) {
+            cleanupPdf();
+            renderGoogleViewer(rawUrl, file);
+          }
+        }
+      }
+
+      /* ---------- Download (forces a real file save, never opens as text) ---------- */
+      async function downloadFile(file) {
+        const urls = [buildRawUrl(file.path), buildPublicUrl(file.path)];
+        showToast('Preparing download…');
+        for (const url of urls) {
+          try {
+            const res = await fetch(url, { referrerPolicy: 'no-referrer' });
+            if (!res.ok) continue;
+            const blob = await res.blob();
+            const objUrl = URL.createObjectURL(new Blob([blob], { type: 'application/octet-stream' }));
+            const a = document.createElement('a');
+            a.href = objUrl;
+            a.download = file.name;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(objUrl), 10000);
+            showToast('Download started');
+            return;
+          } catch (e) { /* try next URL */ }
+        }
+        window.open(buildRawUrl(file.path), '_blank', 'noopener');
+        showToast('Direct download failed — opened in a new tab');
+      }
+
+      /* ---------- Extra preview renderers ---------- */
+      function renderFallback(file, note) {
+        setStage(true);
+        els.modalStage.innerHTML = `
+          <div class="text-center space-y-3">
+            <p class="text-sm font-medium t-text-primary break-all">${escapeHtml(file.name)}</p>
+            <p class="text-xs t-text-muted">${formatBytes(file.size)} · ${escapeHtml(note || 'No preview available for this file type.')}</p>
+            <button type="button" id="fallback-download" class="px-3.5 py-1.5 rounded-xl t-btn-primary text-xs font-medium cursor-pointer">Download file</button>
+          </div>`;
+        els.modalStage.querySelector('#fallback-download').addEventListener('click', () => downloadFile(file));
+      }
+
+      function colName(i) {
+        let n = '';
+        i += 1;
+        while (i > 0) { const r = (i - 1) % 26; n = String.fromCharCode(65 + r) + n; i = Math.floor((i - 1) / 26); }
+        return n;
+      }
+
+      function tableHtml(rows) {
+        const MAX_ROWS = 1000, MAX_COLS = 80;
+        const shown = rows.slice(0, MAX_ROWS);
+        const cols = Math.min(MAX_COLS, shown.reduce((m, r) => Math.max(m, r.length), 0));
+        if (!shown.length || !cols) return '<p class="text-xs t-text-muted">This sheet is empty.</p>';
+        let h = '<div class="pv-box"><table class="tbl"><thead><tr><th class="rn">#</th>';
+        for (let c = 0; c < cols; c++) h += `<th>${colName(c)}</th>`;
+        h += '</tr></thead><tbody>';
+        shown.forEach((r, i) => {
+          h += `<tr><td class="rn">${i + 1}</td>`;
+          for (let c = 0; c < cols; c++) h += `<td>${escapeHtml(r[c] == null ? '' : r[c])}</td>`;
+          h += '</tr>';
+        });
+        h += '</tbody></table></div>';
+        if (rows.length > MAX_ROWS) h += `<p class="text-[11px] t-text-muted mt-2">Showing first ${MAX_ROWS} of ${rows.length} rows. Download the file to see everything.</p>`;
+        return h;
+      }
+
+      async function renderSheet(file, rawUrl, token) {
+        setStage(false);
+        els.modalStage.innerHTML = '<p class="text-xs t-text-muted">Loading spreadsheet...</p>';
+        try {
+          if (file.size > BIG_FILE_LIMIT) throw new Error('too large');
+          const [res] = await Promise.all([fetch(rawUrl), loadScript(LIBS.xlsx)]);
+          if (!res.ok) throw new Error('fetch failed');
+          const delimited = file.ext === 'csv' || file.ext === 'tsv';
+          const wb = delimited
+            ? XLSX.read(await res.text(), { type: 'string' })
+            : XLSX.read(await res.arrayBuffer(), { type: 'array', cellDates: true });
+          if (token !== previewToken) return;
+          const names = wb.SheetNames || [];
+          if (!names.length) throw new Error('empty');
+          const toRows = (n) => XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: false, defval: '', blankrows: false });
+          if (names.length === 1) {
+            els.modalStage.innerHTML = '<div class="w-full"></div>';
+            els.modalStage.firstChild.innerHTML = tableHtml(toRows(names[0]));
+          } else {
+            mountTabs(
+              names.map((n, i) => ({ key: 's' + i, label: escapeHtml(n), render: (b) => { b.innerHTML = tableHtml(toRows(n)); } })),
+              's0', token
+            );
+          }
+        } catch (e) {
+          if (token !== previewToken) return;
+          if (delimitedExt(file.ext)) renderTextFile(file, rawUrl, token);
+          else if (OFFICE_EXTS.has(file.ext)) renderGoogleViewer(rawUrl, file);
+          else renderFallback(file, 'This spreadsheet could not be previewed.');
+        }
+      }
+      function delimitedExt(ext) { return ext === 'csv' || ext === 'tsv'; }
+
+      async function renderDocx(file, rawUrl, token) {
+        setStage(false);
+        els.modalStage.innerHTML = '<p class="text-xs t-text-muted">Loading document...</p>';
+        try {
+          if (file.size > BIG_FILE_LIMIT) throw new Error('too large');
+          const [res] = await Promise.all([fetch(rawUrl), loadScript(LIBS.mammoth), loadScript(LIBS.purify)]);
+          if (!res.ok) throw new Error('fetch failed');
+          const out = await mammoth.convertToHtml({ arrayBuffer: await res.arrayBuffer() });
+          if (token !== previewToken) return;
+          const html = DOMPurify.sanitize(out.value, { USE_PROFILES: { html: true } });
+          els.modalStage.innerHTML = '<div class="w-full"><div class="pv-box"><article class="md-body"></article></div><p class="text-[11px] t-text-muted mt-2">Simplified preview. Download the file for exact formatting.</p></div>';
+          els.modalStage.querySelector('.md-body').innerHTML = html || '<p>This document has no text content.</p>';
+        } catch (e) {
+          if (token === previewToken) renderGoogleViewer(rawUrl, file);
+        }
+      }
+
+      async function renderZip(file, rawUrl, token) {
+        setStage(false);
+        els.modalStage.innerHTML = '<p class="text-xs t-text-muted">Reading archive...</p>';
+        try {
+          if (file.size > BIG_FILE_LIMIT * 1.5) throw new Error('too large');
+          const [res] = await Promise.all([fetch(rawUrl), loadScript(LIBS.jszip)]);
+          if (!res.ok) throw new Error('fetch failed');
+          const zip = await JSZip.loadAsync(await res.arrayBuffer());
+          if (token !== previewToken) return;
+          const entries = Object.values(zip.files).sort((a, b) => a.name.localeCompare(b.name));
+          const MAX = 1000;
+          const rows = entries.slice(0, MAX).map((en) => {
+            const size = en.dir ? '' : (en._data && typeof en._data.uncompressedSize === 'number' ? formatBytes(en._data.uncompressedSize) : '—');
+            return `<tr><td>${escapeHtml(en.name)}</td><td style="text-align:right">${size}</td></tr>`;
+          }).join('');
+          els.modalStage.innerHTML = `
+            <div class="w-full space-y-2">
+              <p class="text-[11px] t-text-muted">${entries.length} ${entries.length === 1 ? 'entry' : 'entries'} in archive</p>
+              <div class="pv-box"><table class="tbl"><thead><tr><th>Name</th><th style="text-align:right">Size</th></tr></thead><tbody>${rows}</tbody></table></div>
+              ${entries.length > MAX ? `<p class="text-[11px] t-text-muted">Showing first ${MAX} entries.</p>` : ''}
+            </div>`;
+        } catch (e) {
+          if (token === previewToken) renderFallback(file, 'Archive contents could not be read.');
+        }
+      }
+
+      function cleanupFont() {
+        if (previewFont) { try { document.fonts.delete(previewFont); } catch (e) {} previewFont = null; }
+      }
+
+      async function renderFont(file, rawUrl, token) {
+        setStage(false);
+        els.modalStage.innerHTML = '<p class="text-xs t-text-muted">Loading font...</p>';
+        try {
+          if (file.ext === 'eot') throw new Error('unsupported');
+          const family = 'pvfont' + token;
+          const face = new FontFace(family, `url("${rawUrl}")`);
+          await face.load();
+          if (token !== previewToken) return;
+          document.fonts.add(face);
+          previewFont = face;
+          const f = `font-family:'${family}', sans-serif`;
+          els.modalStage.innerHTML = `
+            <div class="w-full space-y-4 t-text-primary">
+              <div contenteditable="true" spellcheck="false" style="${f}" class="text-4xl sm:text-5xl leading-tight outline-none break-words">The quick brown fox jumps over the lazy dog</div>
+              <p style="${f}" class="text-2xl break-words">ABCDEFGHIJKLMNOPQRSTUVWXYZ</p>
+              <p style="${f}" class="text-2xl break-words">abcdefghijklmnopqrstuvwxyz</p>
+              <p style="${f}" class="text-2xl break-words">0123456789 !?@#$%&amp;*()</p>
+              <p class="text-[11px] t-text-muted">Click the large text to type your own sample.</p>
+            </div>`;
+        } catch (e) {
+          if (token === previewToken) renderFallback(file, 'This font could not be previewed.');
+        }
+      }
+
+      function renderSvg(file, rawUrl, token) {
+        setStage(false);
+        mountTabs([
+          { key: 'image', label: 'Image', render: (b) => {
+            b.innerHTML = `<div class="flex justify-center"><img src="${escapeHtml(rawUrl)}" alt="${escapeHtml(file.name)}" referrerpolicy="no-referrer" class="max-h-[60vh] max-w-full rounded-xl bg-white/90 p-3 object-contain" /></div>`;
+          } },
+          { key: 'source', label: 'Source', render: async (b) => {
+            await ensureHighlight().catch(() => {});
+            const r = await fetch(rawUrl);
+            if (!r.ok) throw new Error('fetch failed');
+            const t = await r.text();
+            if (token === previewToken) b.innerHTML = codeBlockHtml(t, file);
+          } },
+        ], 'image', token);
+      }
+
+      function stepPreview(dir) {
+        if (!state.previewFile) return;
+        const { files } = getFilteredEntries();
+        if (!files.length) return;
+        const i = files.findIndex((f) => f.path === state.previewFile.path);
+        const next = files[((i < 0 ? 0 : i) + dir + files.length) % files.length];
+        if (next) openPreviewModal(next);
+      }
+
+      function openPreviewModal(file) {
+        state.previewFile = file;
+        const pubUrl = buildPublicUrl(file.path);
+        const rawUrl = buildRawUrl(file.path);
+
+        const { files: siblingFiles } = getFilteredEntries();
+        const siblingCount = siblingFiles.length;
+        const siblingIndex = siblingFiles.findIndex((f) => f.path === file.path);
+        const hasMultiple = siblingCount > 1 && siblingIndex !== -1;
+
+        els.modalExtBadge.textContent = file.ext || 'FILE';
+        els.modalFileName.textContent = file.name;
+        els.modalFileMeta.textContent = `${file.path} · ${formatBytes(file.size)}` +
+          (hasMultiple ? ` · ${siblingIndex + 1} of ${siblingCount}` : '');
+        els.modalPublicUrl.textContent = pubUrl;
+        els.modalOpenDirect.href = pubUrl;
+
+        els.modalPrev.style.display = hasMultiple ? '' : 'none';
+        els.modalNext.style.display = hasMultiple ? '' : 'none';
+
+        const token = ++previewToken;
+        cleanupPdf();
+        cleanupFont();
+        setStage(true);
+        els.modalStage.innerHTML = '';
+
+        const ext = file.ext;
+        const isText =
+          ['code', 'docs', 'html'].includes(file.category) &&
+          !OFFICE_EXTS.has(ext) &&
+          !BINARY_EXTS.has(ext) &&
+          file.size < TEXT_LIMIT;
+        const canSniff = file.category === 'other' && file.size < TEXT_LIMIT;
+
+        if (file.category === 'images') {
+          if (ext === 'svg') {
+            renderSvg(file, rawUrl, token);
+          } else if (NATIVE_IMG.has(ext)) {
+            els.modalStage.innerHTML = `<img src="${escapeHtml(rawUrl)}" alt="${escapeHtml(file.name)}" referrerpolicy="no-referrer" class="max-h-[62vh] max-w-full rounded-xl object-contain" />`;
+            els.modalStage.querySelector('img').addEventListener('error', () => {
+              if (token === previewToken) renderFallback(file, 'Image could not be loaded.');
+            });
+          } else {
+            renderFallback(file, 'This image format cannot be previewed in the browser.');
+          }
+        } else if (ext === 'pdf') {
+          renderPdf(file, rawUrl, token);
+        } else if (SHEET_EXTS.has(ext)) {
+          renderSheet(file, rawUrl, token);
+        } else if (DOCX_EXTS.has(ext)) {
+          renderDocx(file, rawUrl, token);
+        } else if (OFFICE_EXTS.has(ext)) {
+          renderGoogleViewer(rawUrl, file);
+        } else if (ZIP_EXTS.has(ext)) {
+          renderZip(file, rawUrl, token);
+        } else if (file.category === 'fonts') {
+          renderFont(file, rawUrl, token);
+        } else if (file.category === 'videos') {
+          els.modalStage.innerHTML = `<video src="${escapeHtml(rawUrl)}" controls referrerpolicy="no-referrer" class="max-h-[62vh] max-w-full rounded-xl"></video>`;
+          els.modalStage.querySelector('video').addEventListener('error', () => {
+            if (token === previewToken) renderFallback(file, 'Your browser cannot play this video format.');
+          }, true);
+        } else if (file.category === 'audio') {
+          els.modalStage.innerHTML = `<audio src="${escapeHtml(rawUrl)}" controls referrerpolicy="no-referrer" class="w-full max-w-md"></audio>`;
+          els.modalStage.querySelector('audio').addEventListener('error', () => {
+            if (token === previewToken) renderFallback(file, 'Your browser cannot play this audio format.');
+          }, true);
+        } else if (isText) {
+          renderTextFile(file, rawUrl, token);
+        } else if (canSniff) {
+          renderTextFile(file, rawUrl, token, true);
+        } else {
+          renderFallback(file);
+        }
+
+        els.previewModal.classList.remove('hidden');
+      }
+
+      function closePreviewModal() {
+        previewToken++;
+        cleanupPdf();
+        cleanupFont();
+        els.previewModal.classList.add('hidden');
+        els.modalStage.innerHTML = '';
+        state.previewFile = null;
+      }
+
+      els.modalClose.addEventListener('click', closePreviewModal);
+      els.previewModal.addEventListener('click', (e) => {
+        if (e.target === els.previewModal) closePreviewModal();
+      });
+
+      els.modalCopyLink.addEventListener('click', () => {
+        if (state.previewFile) copyText(buildPublicUrl(state.previewFile.path), 'Link copied');
+      });
+
+      els.modalDownloadBtn.addEventListener('click', () => {
+        if (state.previewFile) downloadFile(state.previewFile);
+      });
+      els.modalPrev.addEventListener('click', () => stepPreview(-1));
+      els.modalNext.addEventListener('click', () => stepPreview(1));
+
+      document.addEventListener('keydown', (e) => {
+        if (els.previewModal.classList.contains('hidden')) return;
+        const t = e.target;
+        if (t && (t.isContentEditable || ['INPUT', 'TEXTAREA', 'VIDEO', 'AUDIO'].includes(t.tagName))) return;
+        if (e.key === 'ArrowRight') { e.preventDefault(); stepPreview(1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); stepPreview(-1); }
+      });
+
+
+      function rebuildTreeIndex() {
+        const visible = state.rawEntries.filter((entry) => {
+          if (state.showSystemFiles) return true;
+          return !isSystemPath(entry.path);
+        });
+
+        state.folders = visible.filter((e) => e.type === 'tree').map((e) => e.path);
+        state.files = visible
+          .filter((e) => e.type === 'blob')
+          .map((e) => {
+            const idx = e.path.lastIndexOf('/');
+            const dir = idx === -1 ? '' : e.path.slice(0, idx);
+            const name = idx === -1 ? e.path : e.path.slice(idx + 1);
+            const ext = getExtension(name);
+            return {
+              path: e.path,
+              dir,
+              name,
+              ext,
+              category: classifyExt(ext),
+              size: e.size || 0,
+            };
+          });
+
+        renderFolderTree();
+        renderFilterChips();
+        renderContent();
+      }
+
+      function parseRepoSlug(input) {
+        const cleaned = String(input || '')
+          .trim()
+          .replace(/^https?:\/\/github\.com\//i, '')
+          .replace(/\.git$/i, '')
+          .replace(/^\/+|\/+$/g, '');
+        const parts = cleaned.split('/');
+        if (parts.length >= 2 && parts[0] && parts[1]) {
+          return { owner: parts[0], repo: parts[1] };
+        }
+        return null;
+      }
+
+      async function loadRepository(owner, repo) {
+        state.owner = owner;
+        state.repo = repo;
+        state.currentDir = '';
+        state.expandedDirs = new Set(['']);
+        els.headerRepoLabel.textContent = `${owner}/${repo}`;
+        els.inlineRepoInput.value = `${owner}/${repo}`;
+        els.sourceRepoInput.value = `${owner}/${repo}`;
+
+        els.listView.classList.add('hidden');
+        els.gridView.classList.add('hidden');
+        els.statusBox.classList.remove('hidden');
+        els.setupCard.classList.add('hidden');
+        els.statusSpinner.classList.remove('hidden');
+        els.statusText.classList.remove('hidden');
+        els.statusText.textContent = `Loading ${owner}/${repo}...`;
+
+        try {
+          const metaRes = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
+          if (!metaRes.ok) {
+            throw new Error(`Repository "${owner}/${repo}" not found (${metaRes.status}).`);
+          }
+          const meta = await metaRes.json();
+          state.branch = meta.default_branch || 'main';
+          state.description = meta.description || '';
+
+          if (state.description) {
+            els.repoDescription.textContent = state.description;
+            els.repoDescription.classList.remove('hidden');
+            els.repoDescSep.classList.remove('hidden');
+          } else {
+            els.repoDescription.textContent = '';
+            els.repoDescription.classList.add('hidden');
+            els.repoDescSep.classList.add('hidden');
+          }
+
+          const treeRes = await fetch(
+            `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/trees/${encodeURIComponent(state.branch)}?recursive=1`
+          );
+
+          if (treeRes.status === 409) {
+            state.rawEntries = [];
+            rebuildTreeIndex();
+            return;
+          }
+
+          if (!treeRes.ok) {
+            throw new Error(`Could not load repository files (${treeRes.status}).`);
+          }
+
+          const treeData = await treeRes.json();
+          state.rawEntries = Array.isArray(treeData.tree) ? treeData.tree : [];
+
+          const hashDir = window.location.hash.replace(/^#\/?/, '');
+          if (hashDir) {
+            state.currentDir = decodeURIComponent(hashDir);
+            const parts = state.currentDir.split('/');
+            for (let i = 1; i <= parts.length; i++) {
+              state.expandedDirs.add(parts.slice(0, i).join('/'));
+            }
+          }
+
+          rebuildTreeIndex();
+        } catch (err) {
+          els.statusSpinner.classList.add('hidden');
+          els.statusText.classList.add('hidden');
+          els.setupCard.classList.remove('hidden');
+          els.setupCardSub.textContent = err.message || 'Unable to load repository.';
+        }
+      }
+
+      function openMobileSearch() {
+        if (window.innerWidth < 640) {
+          els.headerBrand.classList.add('hidden');
+          els.headerRepoBtn.classList.add('hidden');
+          els.themeBtn.classList.add('hidden');
+        }
+        els.mobileSearchBtn.classList.add('hidden');
+        els.searchWrapper.classList.remove('hidden');
+        els.searchInput.focus();
+      }
+
+      function restoreMobileHeader() {
+        els.headerBrand.classList.remove('hidden');
+        els.headerRepoBtn.classList.remove('hidden');
+        els.themeBtn.classList.remove('hidden');
+        els.searchWrapper.classList.add('hidden');
+        els.mobileSearchBtn.classList.remove('hidden');
+      }
+
+      function closeMobileSearch() {
+        if (window.innerWidth < 640 && !els.searchInput.value.trim()) {
+          restoreMobileHeader();
+        }
+      }
+
+      els.mobileSearchBtn.addEventListener('click', openMobileSearch);
+
+      els.mobileSearchClose.addEventListener('click', () => {
+        els.searchInput.value = '';
+        state.searchQuery = '';
+        renderContent();
+        restoreMobileHeader();
+      });
+
+      els.searchInput.addEventListener('blur', () => {
+        setTimeout(closeMobileSearch, 120);
+      });
+
+      els.searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderContent();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== els.searchInput && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+          e.preventDefault();
+          if (window.innerWidth < 640) openMobileSearch();
+          else els.searchInput.focus();
+        } else if (e.key === 'Escape') {
+          if (!els.previewModal.classList.contains('hidden')) closePreviewModal();
+          if (!els.sourceModal.classList.contains('hidden')) els.sourceModal.classList.add('hidden');
+          if (window.innerWidth < 640 && !els.searchWrapper.classList.contains('hidden')) {
+            els.searchInput.value = '';
+            state.searchQuery = '';
+            renderContent();
+            restoreMobileHeader();
+          }
+          if (window.innerWidth < 1024 && !els.folderSidebar.classList.contains('hidden')) {
+            els.folderSidebar.classList.add('hidden');
+            els.mobileFoldersBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      });
+
+      els.showSystemToggle.addEventListener('change', (e) => {
+        state.showSystemFiles = e.target.checked;
+        rebuildTreeIndex();
+      });
+
+      els.viewListBtn.addEventListener('click', () => {
+        state.viewMode = 'list';
+        els.viewListBtn.classList.add('t-btn-primary');
+        els.viewListBtn.classList.remove('t-text-muted');
+        els.viewGridBtn.classList.remove('t-btn-primary');
+        els.viewGridBtn.classList.add('t-text-muted');
+        renderContent();
+      });
+
+      els.viewGridBtn.addEventListener('click', () => {
+        state.viewMode = 'grid';
+        els.viewGridBtn.classList.add('t-btn-primary');
+        els.viewGridBtn.classList.remove('t-text-muted');
+        els.viewListBtn.classList.remove('t-btn-primary');
+        els.viewListBtn.classList.add('t-text-muted');
+        renderContent();
+      });
+
+      els.folderPanelToggle.addEventListener('click', () => {
+        const expanded = els.folderPanelToggle.getAttribute('aria-expanded') === 'true';
+        els.folderPanelToggle.setAttribute('aria-expanded', String(!expanded));
+        els.folderTreeContainer.classList.toggle('hidden', expanded);
+        els.folderPanelCaret.classList.toggle('rotate-90', !expanded);
+      });
+
+      els.mobileFoldersBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isHidden = els.folderSidebar.classList.toggle('hidden');
+        els.mobileFoldersBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (
+          window.innerWidth < 1024 &&
+          !els.folderSidebar.classList.contains('hidden') &&
+          !els.folderSidebar.contains(e.target) &&
+          !els.mobileFoldersBtn.contains(e.target)
+        ) {
+          els.folderSidebar.classList.add('hidden');
+          els.mobileFoldersBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      els.headerRepoBtn.addEventListener('click', () => {
+        els.sourceRepoInput.value = state.owner && state.repo ? `${state.owner}/${state.repo}` : '';
+        els.sourceModal.classList.remove('hidden');
+        els.sourceRepoInput.focus();
+      });
+
+      els.closeSourceModal.addEventListener('click', () => els.sourceModal.classList.add('hidden'));
+      els.cancelSourceBtn.addEventListener('click', () => els.sourceModal.classList.add('hidden'));
+      els.sourceModal.addEventListener('click', (e) => {
+        if (e.target === els.sourceModal) els.sourceModal.classList.add('hidden');
+      });
+
+      els.sourceForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const parsed = parseRepoSlug(els.sourceRepoInput.value);
+        if (!parsed) {
+          showToast('Enter username/repo');
+          return;
+        }
+        els.sourceModal.classList.add('hidden');
+        loadRepository(parsed.owner, parsed.repo);
+      });
+
+      els.inlineConnectForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const parsed = parseRepoSlug(els.inlineRepoInput.value);
+        if (!parsed) {
+          showToast('Enter username/repo');
+          return;
+        }
+        loadRepository(parsed.owner, parsed.repo);
+      });
+
+      (function init() {
+        const params = new URLSearchParams(window.location.search);
+        const queryRepo = parseRepoSlug(params.get('repo'));
+        const metaTag = document.querySelector('meta[name="github-repo"]');
+        const metaRepo = parseRepoSlug(metaTag ? metaTag.getAttribute('content') : '');
+        const target = queryRepo || metaRepo || { owner: 'psvim', repo: 'res' };
+        loadRepository(target.owner, target.repo);
+      })();
+    })();
+  </script>
+</body>
+</html>
